@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preloader concept · Ashek Rabbani</title>
+<style>
+@font-face{font-family:Onest;src:url(../public/fonts/onest-latin.woff2) format('woff2');font-weight:100 900;font-display:block}
+
+:root{--page:#EEEAE6;--fg:#1A1818;--muted:rgba(26,24,24,.42);--soft:rgba(26,24,24,.05);--line:rgba(26,24,24,.1);--card:#FBF9F6;
+  --gold:#B8935A;--navy:#22304a;--plum:#4a3540;--sage:#7a8670;--rust:#a4552c;color-scheme:light}
+html[data-mode=dark]{--page:#171515;--fg:#EEE9E3;--muted:rgba(238,233,227,.42);--soft:rgba(238,233,227,.06);--line:rgba(238,233,227,.1);--card:#24201F;
+  --gold:#D6B477;--navy:#41609A;--plum:#93506F;--sage:#93A584;--rust:#D9733A;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:Onest,ui-sans-serif,system-ui,sans-serif;background:var(--page);color:var(--fg);-webkit-font-smoothing:antialiased;overflow:hidden}
+
+/* ---------- a stand-in of the real hero, so the hand-off can be judged ---------- */
+.hero{position:relative;height:100%;display:grid;grid-template-rows:auto 1fr auto;
+  background:radial-gradient(60rem 40rem at 70% 60%,rgba(255,255,255,.55),transparent 70%),var(--page)}
+html[data-mode=dark] .hero{background:radial-gradient(60rem 40rem at 70% 60%,rgba(255,255,255,.04),transparent 70%),var(--page)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.25rem clamp(1.25rem,7vw,6.5rem);font-size:.95rem}
+.nav ul{display:flex;gap:1.4rem;margin:0;padding:0;list-style:none}
+.nav li:nth-child(2) a{text-decoration:underline;text-underline-offset:.35em}
+.nav a{color:inherit;text-decoration:none}
+.chip{display:inline-flex;gap:.5rem;align-items:center;height:2.4rem;padding:0 1rem;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);font-size:.85rem;color:var(--muted)}
+.chip b{color:var(--fg)}
+.menu{display:none;height:2.6rem;width:2.6rem;border-radius:.8rem;box-shadow:inset 0 0 0 1px var(--line)}
+.hero__in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding:0 clamp(1.25rem,7vw,6.5rem);min-height:0}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.82rem;font-weight:500;color:var(--muted);margin:0 0 1.25rem}
+.eyebrow i{width:.4rem;height:.4rem;border-radius:50%;background:var(--fg)}
+.hero__h{margin:0;font-size:clamp(2.6rem,5.2vw,4.9rem);font-weight:600;line-height:1.02;letter-spacing:-.045em}
+.hero__h .hi{display:inline-block}
+.hero__h .muted{display:inline-block;color:var(--muted)}
+.name{display:inline-block;line-height:1;white-space:nowrap}
+.name .l,.pl__word .l{display:inline-block}
+.pdot{display:inline-block;width:.17em;height:.17em;margin-left:.035em;border-radius:50%;background:currentColor;position:relative}
+.cal{position:relative;display:inline-block;margin-top:1.4rem;perspective:600px}
+.cal__card{position:relative;padding:1.1rem 1.6rem 1rem;border-radius:.7rem;background:var(--card);box-shadow:0 0 0 1px var(--line),0 18px 30px -18px rgba(0,0,0,.35);transform-origin:top}
+.cal__rings{position:absolute;left:.8rem;right:.8rem;top:-.65rem;display:flex;justify-content:space-between}
+.cal__rings i{width:.38rem;height:1.2rem;border-radius:.3rem;background:linear-gradient(90deg,#8e8a85,#e9e5e0,#8e8a85)}
+.cal__card b{font-size:clamp(1.8rem,3.4vw,3.1rem);font-weight:700;letter-spacing:-.04em}
+.cal__card small{position:absolute;right:.7rem;bottom:.45rem;font-size:.62rem;color:var(--muted)}
+.cta{display:flex;gap:.6rem;margin-top:1.75rem}
+.btn{display:inline-flex;align-items:center;gap:.6rem;height:2.8rem;padding:0 .35rem 0 1.1rem;border-radius:999px;background:var(--fg);color:var(--page);font-size:.88rem;font-weight:600}
+.btn b{display:grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--page);color:var(--fg);font-size:.9rem}
+.ghost{display:inline-flex;align-items:center;height:2.8rem;padding:0 1.1rem;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);font-size:.88rem;font-weight:500}
+.fig{position:absolute;right:clamp(1rem,8vw,7rem);bottom:0;height:min(88%,46rem);width:auto;filter:grayscale(1) contrast(1.05)}
+.strip{display:flex;justify-content:space-between;gap:1rem;margin:0 clamp(1.25rem,7vw,6.5rem);padding:1rem 0 1.25rem;border-top:1px solid var(--line);font-size:.7rem;font-weight:600;letter-spacing:.14em;color:var(--muted)}
+@media (max-width:860px){
+  .nav ul,.nav .chip{display:none}.menu{display:block}
+  .hero__in{grid-template-columns:1fr;align-content:start;padding-top:1rem}
+  .fig{right:50%;transform:translateX(50%);height:46%;opacity:.95}
+  .strip span:nth-child(2){display:none}
+}
+
+/* ---------- the preloader ---------- */
+.pl{position:fixed;inset:0;z-index:100;display:grid;place-items:center;cursor:pointer}
+.pl__bg{position:absolute;inset:0;background:var(--page)}
+.pl__stage{position:relative}
+.pl__word{position:relative;display:inline-flex;align-items:baseline;line-height:1;white-space:nowrap;
+  font-size:clamp(2.6rem,10.4vw,8.6rem);font-weight:600;letter-spacing:-.045em;color:var(--fg);transform-origin:0 0}
+.pl__word .pdot{background:var(--gold)}
+.pl__i{position:relative;display:inline-block;line-height:0;transform-origin:50% calc(100% - .39em)}
+.pl__word .sp{display:inline-block;width:.24em}
+.pl__stem{position:absolute;left:0;bottom:calc(100% + .09em);width:100%;height:.52em;border-radius:.085em;background:var(--gold);transform-origin:0 100%}
+.pl__line{position:absolute;left:0;right:0;top:calc(100% + .06em);height:.045em;display:flex;gap:.035em}
+.pl__line i{flex:1;border-radius:1em;transform-origin:left}
+.pl__line i:nth-child(1){background:var(--navy)}.pl__line i:nth-child(2){background:var(--plum)}.pl__line i:nth-child(3){background:var(--sage)}.pl__line i:nth-child(4){background:var(--rust)}
+.pl__skip{position:absolute;left:50%;bottom:2rem;transform:translateX(-50%);font-size:.72rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.pl.done{pointer-events:none;visibility:hidden}
+
+/* ---------- mockup controls (not part of the design) ---------- */
+.tools{position:fixed;right:1rem;bottom:1rem;z-index:200;display:flex;gap:.35rem;padding:.35rem;border-radius:999px;background:color-mix(in srgb,var(--page) 80%,transparent);
+  box-shadow:0 0 0 1px var(--line),0 10px 30px -12px rgba(0,0,0,.35);backdrop-filter:blur(10px);font-size:.8rem}
+.tools button{height:2.2rem;padding:0 .9rem;border:0;border-radius:999px;background:none;color:var(--fg);font:inherit;font-weight:500;cursor:pointer}
+.tools button:hover{background:var(--soft)}
+.tools button.on{background:var(--fg);color:var(--page)}
+.capture .tools{display:none}
+</style>
+</head>
+<body>
+
+<main class="hero" aria-label="Hero (stand-in)">
+  <header class="nav" data-rise>
+    <ul><li><a href="#">Home</a></li><li><a href="#">Web Development</a></li><li><a href="#">App Development</a></li><li><a href="#">UI/UX Design</a></li><li><a href="#">Graphic Design</a></li><li><a href="#">My story</a></li><li><a href="#">Contact</a></li></ul>
+    <span class="chip">Local time <b>2:20pm</b> · 6 December, 2026</span>
+    <span class="menu"></span>
+  </header>
+  <div class="hero__in">
+    <div>
+      <p class="eyebrow" data-rise><i></i>Independent Freelancer</p>
+      <h1 class="hero__h"><span class="hi" data-rise>Hi, I'm&nbsp;</span><span class="name" id="heroName"><span class="l">A</span><span class="l">s</span><span class="l">h</span><span class="l">e</span><span class="l">k</span><i class="pdot"></i></span><br><span class="muted" data-rise>I am a</span></h1>
+      <div class="cal" data-cal><div class="cal__card"><div class="cal__rings"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b>App Developer</b><small>02 / 04</small></div></div>
+      <div class="cta" data-rise><span class="btn">Hire me<b>→</b></span><span class="ghost">See my work</span></div>
+    </div>
+    <img class="fig" src="../public/img/figure-bw.webp" alt="" data-fig>
+  </div>
+  <div class="strip" data-rise><span>AVAILABLE FOR WORK</span><span>DHAKA-BASED, WORKING WORLDWIDE</span><span>SCROLL TO EXPLORE ↓</span></div>
+</main>
+
+<div class="pl" id="pl" aria-hidden="true">
+  <div class="pl__bg"></div>
+  <div class="pl__stage">
+    <span class="pl__word" id="plWord" aria-label="Ashek Rabbani"><span class="l">A</span><span class="l">s</span><span class="l">h</span><span class="l">e</span><span class="l" id="plK">k</span><span class="sp"></span><span class="l r">R</span><span class="l r">a</span><span class="l r">b</span><span class="l r">b</span><span class="l r">a</span><span class="l r">n</span><span class="pl__i" id="plI"><i class="pdot" id="plDot"><span class="pl__stem" id="plStem"></span></i></span><span class="pl__line" id="plLine"><i></i><i></i><i></i><i></i></span></span>
+  </div>
+  <span class="pl__skip" id="plSkip">Click to skip</span>
+</div>
+
+<div class="tools">
+  <button id="replay">↻ Replay</button>
+  <button id="slow">Slow motion</button>
+  <button id="mode">Dark mode</button>
+</div>
+
+<script>
+/* The whole intro is one timeline: every step is created up front with its own start time,
+   so it can be replayed, slowed down, skipped, or (for the mockup pictures) paused at any moment. */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const root = document.documentElement;
+const params = new URLSearchParams(location.search);
+if (params.get('mode') === 'dark') root.dataset.mode = 'dark';
+if (params.has('capture')) root.classList.add('capture');
+
+const T = { dot: 0, stem: 560, flip: 1080, letters: 1250, line: 2150, fly: 2560, land: 3320, rise: 2910 };
+let anims = [], rate = 1;
+
+function A(el, frames, o) {
+  const a = el.animate(frames, { duration: o.d, delay: o.at || 0, easing: o.ease || 'linear', fill: o.fill || 'both' });
+  a.playbackRate = rate; anims.push(a); return a;
+}
+
+function build() {
+  anims.forEach(a => a.cancel()); anims = [];
+  const pl = $('#pl'); pl.classList.remove('done');
+  const word = $('#plWord'), dot = $('#plDot'), stem = $('#plStem'), line = $('#plLine');
+  const letters = $$('#plWord .l');
+  const from = word.getBoundingClientRect();
+
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    A(pl, [{ opacity: 1 }, { opacity: 0 }], { at: 300, d: 400 });
+    return finish(pl);
+  }
+
+  // the "!" starts in the middle of the screen; the word slides left into place as its letters come out
+  const d0 = dot.getBoundingClientRect(), shift = innerWidth / 2 - (d0.left + d0.width / 2);
+  A(word, [{ transform: `translateX(${shift}px)` }, { transform: 'none' }], { at: T.letters - 60, d: 1000, ease: 'cubic-bezier(.65,0,.25,1)' });
+
+  // 1 · a gold dot drops and bounces
+  A(dot, [
+    { transform: 'translateY(-70vh)', opacity: 1, easing: 'cubic-bezier(.55,0,.95,.45)' },
+    { transform: 'translateY(0) scale(1.35,.7)', offset: .5, easing: 'cubic-bezier(.2,.7,.4,1)' },
+    { transform: 'translateY(-.45em) scale(.92,1.1)', offset: .72, easing: 'cubic-bezier(.55,0,.95,.45)' },
+    { transform: 'translateY(0) scale(1.12,.88)', offset: .9, easing: 'ease-out' },
+    { transform: 'none' }], { at: T.dot, d: 640 });
+
+  // 2 · a bar falls onto it: "!"
+  A(stem, [
+    { transform: 'translateY(-75vh)', easing: 'cubic-bezier(.55,0,.95,.45)' },
+    { transform: 'translateY(.04em) scaleY(.9)', offset: .72, easing: 'ease-out' },
+    { transform: 'none' }], { at: T.stem, d: 420 });
+  A(dot, [{ transform: 'none' }, { transform: 'translateY(.05em) scale(1.15,.85)' }, { transform: 'none' }], { at: T.stem + 300, d: 220, fill: 'forwards' });
+
+  // 3 · the "!" flips over and becomes the gold "i" of Rabbani, and the name spills out of it
+  const iMark = $('#plI');
+  A(iMark, [
+    { transform: 'rotate(0deg)', easing: 'cubic-bezier(.5,0,.75,0)' },
+    { transform: 'rotate(205deg)', offset: .62, easing: 'cubic-bezier(.25,1,.5,1)' },
+    { transform: 'rotate(176deg)', offset: .82 },
+    { transform: 'rotate(180deg)' }], { at: T.flip, d: 560, fill: 'forwards' });
+  const order = [...letters].reverse();                       // nearest the "i" first
+  order.forEach((l, i) => A(l, [
+    { opacity: 0, transform: `translate(${.35 + i * .04}em,.55em) rotate(${18 - i * 5}deg) scale(.35)` },
+    { opacity: 1, transform: 'translate(0,-.14em) rotate(-3deg) scale(1.05)', offset: .58 },
+    { opacity: 1, transform: 'none' }], { at: T.letters + i * 50, d: 640, ease: 'cubic-bezier(.2,.8,.25,1)' }));
+
+  // 4 · the door colours draw a line underneath
+  $$('#plLine i').forEach((s, i) => A(s, [{ transform: 'scaleX(0)' }, { transform: 'none' }], { at: T.line + i * 90, d: 420, ease: 'cubic-bezier(.65,0,.35,1)' }));
+  A(line, [{ opacity: 1 }, { opacity: 0 }], { at: T.fly - 40, d: 260, fill: 'forwards' });
+
+  // 5 · the word flies into the hero title, the dot turns into its full stop
+  // the hero says "Hi, I'm Ashek." : "Rabban" steps back, the "i" swings down and its dot becomes the full stop
+  const fs = parseFloat(getComputedStyle(word).fontSize), k = $('#plK');
+  const kRight = k.offsetLeft + k.offsetWidth, dx = kRight - iMark.offsetLeft;
+  const ashekW = kRight + .205 * fs;                          // "Ashek" + the full stop, as in the hero
+  const to = $('#heroName').getBoundingClientRect();
+  const s = to.width / ashekW, tx = to.left - from.left, ty = to.top - from.top;
+  $$('#plWord .r').forEach((l, i) => A(l, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(.25em)' }], { at: T.fly - 200 + i * 20, d: 240, ease: 'ease-in', fill: 'forwards' }));
+  A(stem, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scaleY(0)' }], { at: T.fly - 160, d: 220, ease: 'ease-in', fill: 'forwards' });
+  A(iMark, [{ transform: 'translateX(0px) rotate(180deg)' }, { transform: `translateX(${dx}px) rotate(360deg)` }], { at: T.fly - 150, d: 500, ease: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
+  A(word, [{ transform: 'none' }, { transform: `translate(${tx}px,${ty}px) scale(${s})` }], { at: T.fly, d: 760, ease: 'cubic-bezier(.75,0,.2,1)', fill: 'forwards' });
+  A(dot, [{ backgroundColor: getComputedStyle(root).getPropertyValue('--gold') }, { backgroundColor: getComputedStyle(root).getPropertyValue('--fg') }], { at: T.fly + 200, d: 500, fill: 'forwards' });
+  A($('.pl__bg'), [{ opacity: 1 }, { opacity: 0 }], { at: T.fly + 150, d: 600, ease: 'ease-out', fill: 'forwards' });
+  A($('#plSkip'), [{ opacity: 1 }, { opacity: 0 }], { at: T.fly - 200, d: 300, fill: 'forwards' });
+
+  // the hero's own name appears exactly as the flying word lands, then the loader steps away
+  A($('#heroName'), [{ opacity: 0 }, { opacity: 1 }], { at: T.land, d: 1 });
+  A(pl, [{ opacity: 1 }, { opacity: 0 }], { at: T.land + 10, d: 1, fill: 'forwards' });
+
+  // the rest of the hero rises in around it
+  $$('[data-rise]').forEach((el, i) => A(el, [{ opacity: 0, transform: 'translateY(1.2rem)' }, { opacity: 1, transform: 'none' }], { at: T.rise + i * 70, d: 800, ease: 'cubic-bezier(.16,1,.3,1)' }));
+  A($('[data-fig]'), [{ opacity: 0, transform: 'translateY(2.5rem)' }, { opacity: 1, transform: 'none' }], { at: T.rise + 120, d: 1100, ease: 'cubic-bezier(.16,1,.3,1)' });
+  A($('[data-cal] .cal__card'), [{ opacity: 0, transform: 'rotateX(-95deg)' }, { opacity: 1, transform: 'rotateX(12deg)', offset: .7 }, { opacity: 1, transform: 'none' }], { at: T.land + 150, d: 900, ease: 'cubic-bezier(.2,.8,.25,1)' });
+
+  finish(pl);
+}
+
+function finish(pl) {
+  Promise.all(anims.map(a => a.finished.catch(() => {}))).then(() => pl.classList.add('done'));
+}
+
+// for the mockup pictures: hold the whole timeline at one moment
+window.__seek = t => anims.forEach(a => { a.pause(); a.currentTime = t; });
+
+$('#pl').addEventListener('click', () => anims.forEach(a => a.finish()));
+addEventListener('keydown', e => { if (e.key === 'Escape') anims.forEach(a => a.finish()); });
+$('#replay').onclick = build;
+$('#slow').onclick = e => { rate = rate === 1 ? .3 : 1; e.currentTarget.classList.toggle('on', rate !== 1); build(); };
+$('#mode').onclick = () => { if (root.dataset.mode === 'dark') delete root.dataset.mode; else root.dataset.mode = 'dark'; build(); };
+
+const img = $('[data-fig]');
+Promise.all([document.fonts.ready, img.decode ? img.decode().catch(() => {}) : 0]).then(() => { build(); window.__ready = true; });
+</script>
+</body>
+</html>

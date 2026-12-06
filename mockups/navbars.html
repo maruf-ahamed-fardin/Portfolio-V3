@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navbar concepts · Ashek Rabbani</title>
+<style>
+@font-face{font-family:Onest;src:url(../public/fonts/onest-latin.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Onest;src:url(../public/fonts/onest-latin-ext.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0100-02AF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Fraunces;src:url(fonts/fraunces-italic.woff2) format('woff2');font-style:italic;font-weight:100 900;font-display:swap}
+
+:root{
+  --page:#EEEAE6;--panel:#F7F4F0;--card:#FFFFFF;--fg:#1A1818;--rgb:26,24,24;--line:rgba(26,24,24,.09);--muted:rgba(26,24,24,.56);--soft:rgba(26,24,24,.04);--soft2:rgba(26,24,24,.07);
+  --navy:#22304a;--plum:#4a3540;--sage:#7a8670;--rust:#a4552c;--gold:#B8935A;--ok:#4F9A44;--amber:#FFB547;
+  --ease:cubic-bezier(.16,1,.3,1);--spring:cubic-bezier(.22,1.2,.36,1);
+  color-scheme:light}
+html[data-mode=dark]{
+  --page:#141212;--panel:#1E1B1A;--card:#262220;--fg:#EEE9E3;--rgb:238,233,227;--line:rgba(238,233,227,.09);--muted:rgba(238,233,227,.56);--soft:rgba(238,233,227,.04);--soft2:rgba(238,233,227,.07);
+  --navy:#41609A;--plum:#93506F;--sage:#93A584;--rust:#D9733A;--gold:#D6B477;--ok:#8FC77A;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--page);transition:background .4s}
+body{margin:0 0 6rem;font-family:Onest,ui-sans-serif,system-ui,sans-serif;color:var(--fg);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul{margin:0;padding:0}ul{list-style:none}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* ---------- the mockup page ---------- */
+.top{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 2rem;
+  background:color-mix(in srgb,var(--page) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top h1{font-size:1rem;font-weight:600;letter-spacing:-.01em}.top h1 span{color:var(--muted);font-weight:400}
+.mode{display:inline-flex;padding:.25rem;border-radius:999px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
+.mode button{height:2rem;padding:0 .9rem;border-radius:999px;font-size:.8125rem;font-weight:500;color:var(--muted)}
+html:not([data-mode=dark]) .mode [data-m=light],html[data-mode=dark] .mode [data-m=dark]{background:var(--fg);color:var(--page)}
+.demo{padding:3.5rem 0 0}
+.demo__h{display:flex;align-items:baseline;gap:1rem;max-width:90rem;margin:0 auto;padding:0 2rem 1.25rem}
+.demo__h .n{font-size:.8125rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.demo__h h2{font-size:1.25rem;font-weight:600;letter-spacing:-.02em}
+.demo__h p{font-size:.875rem;color:var(--muted);margin-left:auto;max-width:44rem;text-align:right}
+.stage{padding:0 1rem}
+
+/* ---------- shared parts ---------- */
+.f{--h:20rem;position:relative;isolation:isolate;overflow:hidden;max-width:90rem;height:var(--h);margin:0 auto;border-radius:1.75rem;
+  background:radial-gradient(110% 90% at 65% 20%,var(--panel),var(--page) 85%);color:var(--fg);box-shadow:0 0 0 1px var(--line),0 30px 60px -45px rgba(0,0,0,.45)}
+.ghost{position:absolute;left:3rem;bottom:2.25rem;z-index:0;pointer-events:none}
+.ghost__e{display:flex;align-items:center;gap:.5rem;margin-bottom:.75rem;font-size:.8125rem;color:var(--muted)}
+.ghost__e::before{content:"";width:.35rem;height:.35rem;border-radius:50%;background:currentColor}
+.ghost__h{font-size:clamp(3rem,7vw,5.25rem);font-weight:700;letter-spacing:-.045em;line-height:.9;color:rgba(var(--rgb),.09)}
+.bar{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:1.5rem 2.25rem}
+.wm{font-size:1rem;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.muted{color:var(--muted)}
+.tnum{font-variant-numeric:tabular-nums}
+.mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+.ok{display:inline-flex;align-items:center;gap:.45rem}
+.ok i{position:relative;width:.45rem;height:.45rem;border-radius:50%;background:var(--ok)}
+.ok i::after{content:"";position:absolute;inset:0;border-radius:inherit;background:inherit;animation:ping 2.4s var(--ease) infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.7}70%,100%{transform:scale(3);opacity:0}}
+.arch{display:inline-block;flex:none;width:var(--aw,.7rem);height:calc(var(--aw,.7rem) * 1.4);border-radius:999px 999px .12rem .12rem;background:currentColor}
+.ink-btn{display:inline-flex;align-items:center;gap:.5rem;height:2.6rem;padding:0 1.1rem;border-radius:999px;background:var(--fg);color:var(--page);font-size:.875rem;font-weight:500;white-space:nowrap;transition:transform .4s var(--spring)}
+.ink-btn:hover{transform:translateY(-1px)}
+.ink-btn:active{transform:scale(.97)}
+
+/* =========================================================================
+   01 · Editorial index
+   ========================================================================= */
+.n1{padding-block:1.6rem 1.4rem;border-bottom:1px solid var(--line)}
+.n1 .wm sup{margin-left:.2rem;font-size:.6rem;font-weight:500;color:var(--muted)}
+.n1__list{display:flex;gap:2.1rem}
+.n1__a{display:flex;align-items:flex-start;gap:.2rem;font-size:.9375rem;font-weight:500}
+.n1__a sup{font-size:.6rem;font-weight:600;color:var(--muted);transition:color .3s}
+.roll{display:inline-block;overflow:hidden;line-height:1.25;vertical-align:top}
+.roll>span{position:relative;display:block;transition:transform .55s var(--ease)}
+.roll>span::after{content:attr(data-t);position:absolute;left:0;top:100%;color:var(--c,var(--fg))}
+.n1__a:hover .roll>span{transform:translateY(-100%)}
+.n1__a:hover sup{color:var(--c)}
+.n1__a:not(.on) .roll>span{color:rgba(var(--rgb),.66)}
+.n1__ind{position:absolute;left:0;bottom:-1px;height:2px;width:var(--w,0);transform:translateX(var(--x,0));background:var(--c,var(--fg));
+  transition:transform .6s var(--ease),width .6s var(--ease),background-color .4s}
+.n1__r{display:flex;align-items:center;gap:1.4rem;font-size:.875rem}
+.n1__cta{display:inline-flex;align-items:center;gap:.4rem;font-weight:600}
+.n1__cta span{display:inline-block;transition:transform .45s var(--spring)}
+.n1__cta:hover span{transform:translate(2px,-2px) rotate(45deg)}
+.n1__cta{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-bottom:2px;transition:background-size .45s var(--ease)}
+.n1__cta:hover{background-size:100% 1px}
+
+/* =========================================================================
+   02 · Dynamic island
+   ========================================================================= */
+.n2__wrap{position:absolute;left:50%;top:1.1rem;z-index:5;translate:-50% 0}
+.n2{--bg:#141212;--tx:#EEE9E3;position:relative;width:20rem;height:2.9rem;border-radius:1.45rem;background:var(--bg);color:var(--tx);overflow:hidden;cursor:pointer;
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);
+  transition:width .65s var(--spring),height .65s var(--spring),border-radius .65s var(--ease)}
+html[data-mode=dark] .n2{--bg:#050404;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 18px 40px -18px rgba(0,0,0,.8)}
+.n2:hover,.n2:focus-within,.n2.open{width:40rem;height:14.25rem;border-radius:1.9rem}
+.n2__mini{position:absolute;inset:0 0 auto;height:2.9rem;display:flex;align-items:center;justify-content:center;gap:.7rem;padding:0 .45rem;font-size:.8125rem;font-weight:500;white-space:nowrap}
+.n2__av{display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:linear-gradient(135deg,var(--gold),#7a5a33);color:#1a1414;font-size:.7rem;font-weight:700;letter-spacing:.02em}
+.n2__sep{width:1px;height:.9rem;background:rgba(255,255,255,.18)}
+.n2 .ok{color:rgba(238,233,227,.75)}
+.n2__t{color:rgba(238,233,227,.6)}
+.n2__full{position:absolute;inset:3.4rem .6rem .6rem;display:flex;flex-direction:column;gap:.6rem;opacity:0;transform:translateY(-6px) scale(.98);transition:opacity .25s ease,transform .5s var(--ease)}
+.n2:hover .n2__full,.n2:focus-within .n2__full,.n2.open .n2__full{opacity:1;transform:none;transition-delay:.15s}
+.n2__doors{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;flex:1}
+.n2__d{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:.75rem .8rem;border-radius:1.1rem;background:var(--c);color:#F3EEEC;transition:transform .45s var(--spring)}
+.n2__d:hover{transform:translateY(-3px)}
+.n2__d .arch{--aw:2.4rem;position:absolute;right:.7rem;top:.7rem;color:rgba(255,255,255,.13);transition:color .3s}
+.n2__d:hover .arch{color:rgba(255,221,150,.5)}
+.n2__d b{font-size:.95rem;font-weight:600}
+.n2__d small{font-size:.7rem;opacity:.65}
+.n2__row{display:flex;align-items:center;gap:.35rem;font-size:.8125rem;font-weight:500}
+.n2__row a{height:2.3rem;display:inline-flex;align-items:center;padding:0 .9rem;border-radius:999px;color:rgba(238,233,227,.75);transition:background .25s,color .25s}
+.n2__row a:hover{background:rgba(255,255,255,.08);color:#fff}
+.n2__row .sp{flex:1}
+.n2__row .n2__cta{background:#EEE9E3;color:#141212}
+.n2__row .n2__cta:hover{background:#fff;color:#141212}
+.n2__hint{position:absolute;left:50%;top:4.6rem;translate:-50% 0;z-index:1;font-size:.75rem;color:var(--muted);transition:opacity .3s}
+.n2__wrap:hover~.n2__hint,.n2__wrap:focus-within~.n2__hint{opacity:0}
+
+/* =========================================================================
+   03 · Door hangers
+   ========================================================================= */
+.n3{align-items:flex-start;padding-top:0}
+.n3 .wm,.n3__r{margin-top:1.55rem}
+.n3__tags{position:relative;display:flex;gap:1.15rem;padding:1.45rem 1.6rem 0}
+.n3__tags::before{content:"";position:absolute;left:0;right:0;top:1.2rem;height:.3rem;border-radius:.3rem;
+  background:linear-gradient(#E8CD97,#A07B44 60%,#7d5d30);box-shadow:0 2px 4px rgba(0,0,0,.18)}
+.n3__tags::after{content:"";position:absolute;left:-.35rem;right:-.35rem;top:1.05rem;height:.6rem;pointer-events:none;
+  background:radial-gradient(circle at .3rem 50%,#C9A469 .28rem,transparent .3rem),radial-gradient(circle at calc(100% - .3rem) 50%,#C9A469 .28rem,transparent .3rem)}
+.n3__tags li{--r:0deg;transform-origin:50% 0;transform:rotate(var(--r))}
+.n3__tags li:nth-child(odd){--r:-2.5deg}.n3__tags li:nth-child(3n){--r:2deg}
+.n3__tags li:hover{animation:swing 1.1s var(--ease)}
+@keyframes swing{0%{transform:rotate(var(--r))}20%{transform:rotate(-11deg)}45%{transform:rotate(7deg)}68%{transform:rotate(-3deg)}100%{transform:rotate(var(--r))}}
+.n3__s{display:block;width:1px;height:1.05rem;margin:0 auto;background:rgba(var(--rgb),.4)}
+.n3__t{position:relative;display:flex;flex-direction:column;align-items:center;gap:.1rem;min-width:4.6rem;padding:1.15rem .9rem .7rem;border-radius:.7rem .7rem .55rem .55rem;
+  background:var(--c,var(--card));color:var(--tc,var(--fg));font-size:.85rem;font-weight:600;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 1px 0 rgba(0,0,0,.08),0 10px 18px -10px rgba(0,0,0,.5)}
+.n3__t::before{content:"";position:absolute;top:.4rem;left:50%;width:.42rem;height:.42rem;margin-left:-.21rem;border-radius:50%;background:var(--page);box-shadow:inset 0 1px 1.5px rgba(0,0,0,.35)}
+.n3__t small{font-size:.6rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;opacity:.65}
+.n3__t--door{--tc:#F3EEEC}
+.n3__t--ink{--c:var(--fg);--tc:var(--page)}
+.n3__r{font-size:.875rem}
+
+/* =========================================================================
+   04 · Split-flap board
+   ========================================================================= */
+.n4{inset:1rem 1rem auto;padding:.7rem .8rem .7rem 1rem;border-radius:1.15rem;background:#151313;color:#EDE6DA;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 20px 40px -24px rgba(0,0,0,.7)}
+html[data-mode=dark] .n4{box-shadow:0 0 0 1px rgba(255,255,255,.07),0 20px 40px -24px rgba(0,0,0,.9)}
+.n4__brand{display:flex;flex-direction:column;gap:.15rem;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(237,230,218,.5)}
+.n4__brand b{font-size:.9rem;letter-spacing:-.01em;text-transform:none;color:#EDE6DA}
+.n4__gates{display:flex;gap:.2rem}
+.n4__g{display:flex;align-items:center;gap:.5rem;height:2.4rem;padding:0 .7rem 0 .45rem;border-radius:.6rem;font-size:.7rem;font-weight:600;letter-spacing:.1em;color:rgba(237,230,218,.7);transition:background .25s,color .25s}
+.n4__g i{display:grid;place-items:center;width:1.4rem;height:1.4rem;border-radius:.3rem;background:var(--c,#3a3533);color:#fff;font-style:normal;font-size:.65rem;letter-spacing:0}
+.n4__g:hover,.n4__g.on{background:rgba(255,255,255,.06);color:#EDE6DA}
+.n4__board{display:flex;gap:.18rem;perspective:200px}
+.n4__c{position:relative;display:grid;place-items:center;width:1.55rem;height:2.4rem;border-radius:.25rem;background:linear-gradient(#2a2625 50%,#221f1e 50%);
+  font-size:1.05rem;font-weight:600;color:#F6E7C8;box-shadow:inset 0 -1px 0 rgba(0,0,0,.5)}
+.n4__c::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.65)}
+.n4__c span{display:block;transform-origin:50% 50%}
+.n4__clock{display:flex;flex-direction:column;align-items:flex-end;gap:.15rem;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(237,230,218,.5)}
+.n4__clock b{font-size:1rem;letter-spacing:.04em;color:var(--amber)}
+
+/* =========================================================================
+   05 · Elevator panel
+   ========================================================================= */
+.n5__panel{display:flex;align-items:center;gap:.55rem;padding:.45rem .55rem .45rem .45rem;border-radius:999px;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 1px,transparent 1px 3px),linear-gradient(#E4DFD9,#BDB5AD);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(0,0,0,.15),0 12px 26px -16px rgba(0,0,0,.5)}
+html[data-mode=dark] .n5__panel{background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px),linear-gradient(#3B3634,#24201F);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(255,255,255,.05),0 12px 26px -16px rgba(0,0,0,.8)}
+.n5__lcd{display:flex;align-items:center;gap:.65rem;height:2.6rem;min-width:10.5rem;padding:0 1rem;border-radius:999px;background:#0E0C0B;
+  color:var(--amber);text-shadow:0 0 8px rgba(255,181,71,.55);box-shadow:inset 0 2px 6px rgba(0,0,0,.8)}
+.n5__arr{font-size:.7rem;transition:transform .3s}
+.n5__arr.dn{transform:rotate(180deg)}
+.n5__fl{font-size:1.2rem;font-weight:700;letter-spacing:.04em}
+.n5__nm{font-size:.62rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.n5__b{position:relative;display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#FBF8F4,#CFC7BF 70%);color:#3B3331;font-size:.85rem;font-weight:700;
+  box-shadow:0 0 0 2px rgba(0,0,0,.08),0 2px 3px rgba(0,0,0,.25),inset 0 -2px 2px rgba(0,0,0,.12);transition:box-shadow .3s,transform .15s}
+html[data-mode=dark] .n5__b{background:radial-gradient(circle at 35% 30%,#4C4643,#2A2523 70%);color:#E7DFD6}
+.n5__b:active{transform:scale(.94)}
+.n5__b::before{content:"";position:absolute;inset:-.28rem;border-radius:50%;border:2px solid transparent;transition:border-color .3s,box-shadow .3s}
+.n5__b:hover::before,.n5__b.on::before{border-color:var(--amber);box-shadow:0 0 12px rgba(255,181,71,.55)}
+.n5__b em{position:absolute;top:calc(100% + .7rem);left:50%;translate:-50% 0;font-style:normal;font-size:.68rem;font-weight:600;white-space:nowrap;color:var(--muted);opacity:0;transition:opacity .25s,translate .35s var(--ease)}
+.n5__b:hover em{opacity:1;translate:-50% 3px}
+.n5__b i{position:absolute;bottom:.38rem;width:.3rem;height:.3rem;border-radius:50%;background:var(--c);opacity:.9}
+.n5__call{display:flex;align-items:center;gap:.7rem;height:3.5rem;padding:0 1.2rem 0 .5rem;border-radius:999px;font-size:.875rem;font-weight:600;
+  background:linear-gradient(#E4DFD9,#BDB5AD);color:#2a2423;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 12px 26px -16px rgba(0,0,0,.5)}
+html[data-mode=dark] .n5__call{background:linear-gradient(#3B3634,#24201F);color:#E7DFD6;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(255,255,255,.05)}
+.n5__call span{display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;background:#0E0C0B;color:var(--amber);font-size:.75rem;text-shadow:0 0 8px rgba(255,181,71,.7);transition:box-shadow .3s}
+.n5__call:hover span{box-shadow:0 0 0 2px var(--amber),0 0 14px rgba(255,181,71,.6)}
+
+/* =========================================================================
+   06 · Index tabs (side)
+   ========================================================================= */
+.n6__side{position:absolute;top:0;bottom:0;left:0;z-index:4;width:5rem;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:1.4rem 0}
+.n6__mono{display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:.8rem;background:var(--fg);color:var(--page);font-size:.8rem;font-weight:700}
+.n6__v{display:flex;flex-direction:column;align-items:center;gap:1.4rem}
+.n6__v a{writing-mode:vertical-rl;transform:rotate(180deg);font-size:.85rem;font-weight:500;color:rgba(var(--rgb),.6);transition:color .25s}
+.n6__v a:hover,.n6__v a.on{color:var(--fg)}
+.n6__v a.on::after{content:"";display:inline-block;width:.35rem;height:.35rem;margin-top:.5rem;border-radius:50%;background:var(--fg)}
+.n6__time{writing-mode:vertical-rl;transform:rotate(180deg);font-size:.75rem;color:var(--muted)}
+.n6__mail{display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--fg);color:var(--page);transition:transform .4s var(--spring)}
+.n6__mail:hover{transform:rotate(-12deg) scale(1.06)}
+.n6__v .n6__mail{color:var(--page)}
+.n6__mail svg{width:1.1rem;height:1.1rem}
+.n6__paper{position:absolute;top:1rem;bottom:1rem;left:5rem;right:3.6rem;z-index:3;border-radius:1.3rem;background:var(--card);box-shadow:0 0 0 1px var(--line),0 20px 40px -26px rgba(0,0,0,.4)}
+.n6__paper .ghost{left:2.5rem;bottom:2rem}
+.n6__tabs{position:absolute;right:1.2rem;top:2.2rem;z-index:2;display:flex;flex-direction:column;gap:.35rem}
+.n6__tab{display:flex;align-items:center;justify-content:flex-end;width:4.6rem;height:4.4rem;padding-right:.55rem;border-radius:0 .8rem .8rem 0;background:var(--c);color:#F3EEEC;
+  box-shadow:inset -1px 0 0 rgba(255,255,255,.12),0 6px 12px -8px rgba(0,0,0,.5);transition:transform .45s var(--spring)}
+.n6__tab span{writing-mode:vertical-rl;font-size:.75rem;font-weight:600;letter-spacing:.02em}
+.n6__tab:hover,.n6__tab.on{transform:translateX(.7rem)}
+
+/* =========================================================================
+   07 · Dock
+   ========================================================================= */
+.n7__dock{position:absolute;left:50%;bottom:1.25rem;z-index:5;translate:-50% 0;display:flex;align-items:flex-end;gap:.5rem;height:4.1rem;padding:.55rem;border-radius:1.4rem;
+  background:color-mix(in srgb,var(--card) 62%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 0 1px var(--line),0 22px 40px -22px rgba(0,0,0,.5)}
+.n7__i{--s:3rem;position:relative;display:grid;place-items:center;flex:none;width:var(--s);height:var(--s);border-radius:calc(var(--s) * .3);background:var(--c,var(--card));color:#F3EEEC;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 4px 10px -6px rgba(0,0,0,.5);transition:width .18s ease-out,height .18s ease-out}
+.n7__i svg{width:42%;height:42%}
+.n7__i .arch{--aw:28%;color:#F3EEEC;opacity:.92}
+.n7__i--home{--c:var(--fg);color:var(--page)}
+.n7__i--plain{color:var(--fg)}
+.n7__i em{position:absolute;bottom:calc(100% + .6rem);left:50%;translate:-50% 4px;padding:.3rem .6rem;border-radius:.5rem;background:var(--fg);color:var(--page);
+  font-style:normal;font-size:.72rem;font-weight:500;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,translate .3s var(--ease)}
+.n7__i:hover em{opacity:1;translate:-50% 0}
+.n7__i.on::after{content:"";position:absolute;bottom:-.42rem;width:.25rem;height:.25rem;border-radius:50%;background:var(--fg)}
+.n7__i b{position:absolute;top:-.25rem;right:-.25rem;width:.8rem;height:.8rem;border-radius:50%;background:var(--ok);box-shadow:0 0 0 2px var(--card)}
+.n7__sep{align-self:center;width:1px;height:2rem;margin:0 .15rem;background:rgba(var(--rgb),.14)}
+
+/* =========================================================================
+   08 · Command bar
+   ========================================================================= */
+.n8__k{position:relative;width:28rem}
+.n8__f{display:flex;align-items:center;gap:.65rem;height:3rem;padding:0 .55rem 0 1rem;border-radius:1rem;background:var(--card);
+  box-shadow:0 0 0 1px var(--line),0 10px 24px -18px rgba(0,0,0,.5);transition:box-shadow .3s}
+.n8__k.open .n8__f{box-shadow:0 0 0 1px rgba(var(--rgb),.22),0 0 0 5px rgba(var(--rgb),.05)}
+.n8__f svg{flex:none;width:1.05rem;height:1.05rem;color:var(--muted)}
+.n8__f input{flex:1;min-width:0;height:100%;border:0;background:none;outline:none;font-size:.9rem}
+.n8__f input::placeholder{color:var(--muted)}
+.n8__f kbd{font:600 .7rem/1 Onest,sans-serif;padding:.4rem .5rem;border-radius:.45rem;background:var(--soft2);color:var(--muted)}
+.n8__p{position:absolute;left:0;right:0;top:calc(100% + .5rem);padding:.45rem;border-radius:1.1rem;background:var(--card);
+  box-shadow:0 0 0 1px var(--line),0 30px 60px -28px rgba(0,0,0,.55);opacity:0;transform:translateY(-6px) scale(.98);transform-origin:50% 0;pointer-events:none;transition:opacity .2s,transform .35s var(--ease)}
+.n8__k.open .n8__p{opacity:1;transform:none;pointer-events:auto}
+.n8__grp{padding:.55rem .65rem .3rem;font-size:.66rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.n8__o{display:flex;align-items:center;gap:.75rem;width:100%;height:2.6rem;padding:0 .65rem;border-radius:.7rem;font-size:.875rem;text-align:left}
+.n8__o .ic{display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:.5rem;background:var(--c,var(--soft2));color:#F3EEEC}
+.n8__o .ic.p{color:var(--fg)}
+.n8__o .ic .arch{--aw:.55rem}
+.n8__o .ic svg{width:.9rem;height:.9rem}
+.n8__o small{margin-left:auto;font-size:.75rem;color:var(--muted)}
+.n8__o.hi{background:var(--soft2)}
+.n8__o.hi small::after{content:" ↵"}
+.n8__none{padding:1rem .65rem;font-size:.85rem;color:var(--muted)}
+.n8__r{display:flex;align-items:center;gap:1.2rem;font-size:.875rem}
+
+/* =========================================================================
+   09 · Curtain menu
+   ========================================================================= */
+.n9 .sig{position:relative;z-index:2;display:flex;align-items:baseline;gap:.45rem;transition:color .4s}
+.n9 .sig b{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400;font-size:2rem;letter-spacing:-.02em;line-height:1}
+.n9 .sig span{font-size:.75rem;font-weight:500;color:var(--muted);transition:color .4s}
+.n9__r{position:relative;z-index:2;display:flex;align-items:center;gap:1.25rem;font-size:.85rem;transition:color .4s}
+.n9__mini{display:flex;gap:1.3rem;opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .3s,transform .4s var(--ease)}
+.n9__st{transition:opacity .3s}
+.n9__btn{display:flex;align-items:center;gap:.7rem;height:3rem;padding:0 .4rem 0 1.1rem;border-radius:999px;background:var(--fg);color:var(--page);font-weight:500;transition:background .4s,color .4s}
+.n9__btn i{position:relative;display:block;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--page)}
+.n9__btn i::before,.n9__btn i::after{content:"";position:absolute;left:.65rem;right:.65rem;height:1.5px;border-radius:2px;background:var(--fg);transition:transform .5s var(--spring),top .5s var(--spring)}
+.n9__btn i::before{top:.9rem}.n9__btn i::after{top:1.25rem}
+.n9__cur{position:absolute;inset:0;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);pointer-events:none}
+.n9__p{--i:0;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:1.6rem 1.6rem 1.8rem;background:var(--c);color:#F3EEEC;
+  transform:translateY(-101%);transition:transform .75s cubic-bezier(.7,0,.2,1) calc((3 - var(--i)) * 50ms)}
+.n9__p::before{content:"";position:absolute;left:1.6rem;bottom:8.2rem;width:3.3rem;height:4.6rem;border-radius:999px 999px .2rem .2rem;border:1.5px solid rgba(255,255,255,.22);transition:background .4s,border-color .4s}
+.n9__p:hover::before{background:radial-gradient(circle at 30% 70%,rgba(255,226,160,.55),rgba(255,200,110,.1));border-color:rgba(255,226,160,.6)}
+.n9__p small{font-size:.75rem;opacity:.6;margin-bottom:.4rem}
+.n9__p b{font-size:2.6rem;font-weight:600;letter-spacing:-.04em;line-height:1}
+.n9__p span{display:flex;justify-content:space-between;align-items:center;margin-top:.35rem;font-size:.85rem;opacity:.75}
+.n9__p span em{font-style:normal;transition:transform .45s var(--spring)}
+.n9__p:hover span em{transform:rotate(-45deg)}
+.n9__p+.n9__p{box-shadow:inset 1px 0 0 rgba(255,255,255,.08)}
+.f.n9open .n9__cur{pointer-events:auto}
+.f.n9open .n9__p{transform:none;transition-delay:calc(var(--i) * 60ms)}
+.f.n9open .n9 .sig,.f.n9open .n9__r{color:#F3EEEC}
+.f.n9open .n9 .sig span{color:rgba(243,238,236,.6)}
+.f.n9open .n9__mini{opacity:1;transform:none;pointer-events:auto;transition-delay:.35s}
+.f.n9open .n9__st{opacity:0}
+.f.n9open .n9__btn{background:#F3EEEC;color:#1A1818}
+.f.n9open .n9__btn i{background:#1A1818}
+.f.n9open .n9__btn i::before{top:1.07rem;transform:rotate(45deg);background:#F3EEEC}
+.f.n9open .n9__btn i::after{top:1.07rem;transform:rotate(-45deg);background:#F3EEEC}
+
+/* =========================================================================
+   10 · Folder tabs
+   ========================================================================= */
+.n10{align-items:flex-end;padding:1.1rem 2.25rem 0}
+.n10__tabs{display:flex;align-items:flex-end;gap:.15rem}
+.n10__t{position:relative;display:flex;align-items:center;gap:.5rem;height:2.7rem;padding:0 1.2rem;border-radius:.9rem .9rem 0 0;font-size:.875rem;font-weight:500;color:rgba(var(--rgb),.62);
+  background:var(--soft2);transition:background .3s,color .3s,height .35s var(--spring)}
+.n10__t .arch{--aw:.55rem;color:var(--c)}
+.n10__t:hover{color:var(--fg);height:2.95rem}
+.n10__t.on{z-index:2;height:3.05rem;background:var(--card);color:var(--fg)}
+.n10__t.on::before,.n10__t.on::after{content:"";position:absolute;bottom:0;width:.9rem;height:.9rem;pointer-events:none}
+.n10__t.on::before{right:100%;background:radial-gradient(circle at 0 0,transparent .9rem,var(--card) calc(.9rem + .5px))}
+.n10__t.on::after{left:100%;background:radial-gradient(circle at 100% 0,transparent .9rem,var(--card) calc(.9rem + .5px))}
+.n10__t.on .bar10{position:absolute;left:1rem;right:1rem;top:0;height:3px;border-radius:0 0 3px 3px;background:var(--c,var(--fg))}
+.n10__r{display:flex;align-items:center;gap:1.1rem;padding-bottom:.6rem;font-size:.85rem}
+.n10__body{position:absolute;left:1rem;right:1rem;bottom:1rem;top:4.15rem;z-index:1;border-radius:1.3rem;background:var(--card);box-shadow:0 20px 40px -28px rgba(0,0,0,.45);overflow:hidden}
+.n10__body .ghost{left:2rem;bottom:1.8rem}
+.n10__body::before{content:"";position:absolute;right:-4rem;top:-6rem;width:22rem;height:22rem;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c,transparent) 22%,transparent),transparent);transition:background .5s}
+.n10__body.room .ghost__h{color:color-mix(in srgb,var(--c) 40%,transparent)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <h1>Navbar concepts <span>· 10 options for Ashek's site</span></h1>
+  <div class="mode" role="group" aria-label="Colour mode">
+    <button data-m="light">Light</button><button data-m="dark">Dark</button>
+  </div>
+</header>
+
+<!-- 01 ===================================================================== -->
+<section class="demo" id="d1">
+  <div class="demo__h"><span class="n">01</span><h2>Editorial index</h2><p>A magazine masthead: name left, numbered rooms in the middle. Each word rolls up to its door colour on hover, and a line slides along the rule below it.</p></div>
+  <div class="stage"><div class="f">
+    <nav class="bar n1" aria-label="Concept 1">
+      <a class="wm" href="#">Ashek Rabbani<sup>©26</sup></a>
+      <ul class="n1__list">
+        <li><a class="n1__a on" href="#"><span class="roll"><span data-t="Home">Home</span></span></a></li>
+        <li><a class="n1__a" href="#" style="--c:var(--navy)"><span class="roll"><span data-t="Web">Web</span></span><sup>01</sup></a></li>
+        <li><a class="n1__a" href="#" style="--c:var(--plum)"><span class="roll"><span data-t="App">App</span></span><sup>02</sup></a></li>
+        <li><a class="n1__a" href="#" style="--c:var(--sage)"><span class="roll"><span data-t="UI/UX">UI/UX</span></span><sup>03</sup></a></li>
+        <li><a class="n1__a" href="#" style="--c:var(--rust)"><span class="roll"><span data-t="Graphic">Graphic</span></span><sup>04</sup></a></li>
+        <li><a class="n1__a" href="#"><span class="roll"><span data-t="My story">My story</span></span></a></li>
+      </ul>
+      <div class="n1__r"><span class="muted">Dhaka <b class="tnum" style="color:var(--fg);font-weight:500" data-clock></b></span><a class="n1__cta" href="#">Let's talk <span>↗</span></a></div>
+      <i class="n1__ind" aria-hidden="true"></i>
+    </nav>
+    <div class="ghost"><p class="ghost__e">Independent Freelancer</p><p class="ghost__h">Hi, I'm Ashek.</p></div>
+  </div></div>
+</section>
+
+<!-- 02 ===================================================================== -->
+<section class="demo" id="d2">
+  <div class="demo__h"><span class="n">02</span><h2>Dynamic island</h2><p>The whole nav hides in one small black pill showing his status and time. Point at it and it grows into the four rooms as door tiles, with the other links below.</p></div>
+  <div class="stage"><div class="f" style="--h:22rem">
+    <div class="n2__wrap">
+      <div class="n2" tabindex="0" aria-label="Menu">
+        <div class="n2__mini"><span class="n2__av">AR</span><span>Ashek</span><span class="n2__sep"></span><span class="ok"><i></i>Available</span><span class="n2__t tnum" data-clock></span></div>
+        <div class="n2__full">
+          <div class="n2__doors">
+            <a class="n2__d" href="#" style="--c:#22304a"><i class="arch"></i><small>Room 01 · 3 projects</small><b>Web</b></a>
+            <a class="n2__d" href="#" style="--c:#4a3540"><i class="arch"></i><small>Room 02 · 2 apps</small><b>App</b></a>
+            <a class="n2__d" href="#" style="--c:#7a8670"><i class="arch"></i><small>Room 03 · 2 products</small><b>UI/UX</b></a>
+            <a class="n2__d" href="#" style="--c:#a4552c"><i class="arch"></i><small>Room 04 · 4 brands</small><b>Graphic</b></a>
+          </div>
+          <div class="n2__row"><a href="#">Home</a><a href="#">My story</a><span class="sp"></span><a class="n2__cta" href="#">Contact ↗</a></div>
+        </div>
+      </div>
+    </div>
+    <p class="n2__hint">Point at the pill</p>
+    <div class="ghost"><p class="ghost__e">Independent Freelancer</p><p class="ghost__h">Hi, I'm Ashek.</p></div>
+  </div></div>
+</section>
+
+<!-- 03 ===================================================================== -->
+<section class="demo" id="d3">
+  <div class="demo__h"><span class="n">03</span><h2>Door hangers</h2><p>Like the pull cord on the site: the links hang from a brass rail as door-hanger tags, each in its door colour. Point at one and it swings.</p></div>
+  <div class="stage"><div class="f" style="--h:21rem">
+    <nav class="bar n3" aria-label="Concept 3">
+      <a class="wm" href="#">Ashek Rabbani</a>
+      <ul class="n3__tags">
+        <li><span class="n3__s"></span><a class="n3__t" href="#">Home</a></li>
+        <li><span class="n3__s"></span><a class="n3__t n3__t--door" href="#" style="--c:var(--navy)"><small>01</small>Web</a></li>
+        <li><span class="n3__s"></span><a class="n3__t n3__t--door" href="#" style="--c:var(--plum)"><small>02</small>App</a></li>
+        <li><span class="n3__s"></span><a class="n3__t n3__t--door" href="#" style="--c:var(--sage)"><small>03</small>UI/UX</a></li>
+        <li><span class="n3__s"></span><a class="n3__t n3__t--door" href="#" style="--c:var(--rust)"><small>04</small>Graphic</a></li>
+        <li><span class="n3__s"></span><a class="n3__t" href="#">My story</a></li>
+        <li><span class="n3__s"></span><a class="n3__t n3__t--ink" href="#"><small>Open for work</small>Contact</a></li>
+      </ul>
+      <span class="n3__r muted">Local time <b class="tnum" style="color:var(--fg);font-weight:500" data-clock></b></span>
+    </nav>
+    <div class="ghost"><p class="ghost__e">Independent Freelancer</p><p class="ghost__h">Hi, I'm Ashek.</p></div>
+  </div></div>
+</section>
+
+<!-- 04 ===================================================================== -->
+<section class="demo" id="d4">
+  <div class="demo__h"><span class="n">04</span><h2>Departure board</h2><p>A split-flap board, a cousin of the hero's flip calendar. Every link is a gate; point at one and the letters clatter through to its destination.</p></div>
+  <div class="stage"><div class="f">
+    <nav class="bar n4" aria-label="Concept 4">
+      <p class="n4__brand"><b>Ashek Rabbani</b>Departures · Dhaka</p>
+      <div class="n4__gates" id="n4g">
+        <a class="n4__g on" href="#" data-d="HOME"><i>G</i>HOME</a>
+        <a class="n4__g" href="#" data-d="WEB DEV" style="--c:#22304a"><i>1</i>WEB</a>
+        <a class="n4__g" href="#" data-d="APP DEV" style="--c:#4a3540"><i>2</i>APP</a>
+        <a class="n4__g" href="#" data-d="UI/UX DESIGN" style="--c:#7a8670"><i>3</i>UI/UX</a>
+        <a class="n4__g" href="#" data-d="GRAPHIC" style="--c:#a4552c"><i>4</i>GRAPHIC</a>
+        <a class="n4__g" href="#" data-d="MY STORY"><i>S</i>STORY</a>
+        <a class="n4__g" href="#" data-d="SAY HELLO"><i>✉</i>CONTACT</a>
+      </div>
+      <div class="n4__board mono" id="n4b" aria-hidden="true"></div>
+      <p class="n4__clock">Local<b class="mono tnum" data-t24></b></p>
+    </nav>
+    <div class="ghost"><p class="ghost__e">Independent Freelancer</p><p class="ghost__h">Hi, I'm Ashek.</p></div>
+  </div></div>
+</section>
+
+<!-- 05 ===================================================================== -->
+<section class="demo" id="d5">
+  <div class="demo__h"><span class="n">05</span><h2>Elevator</h2><p>Each room is a floor. The nav is a brushed-metal lift panel with an amber display; point at a button and the floor counter travels there. Contact is the call button.</p></div>
+  <div class="stage"><div class="f" style="--h:21rem">
+    <nav class="bar n5" aria-label="Concept 5">
+      <a class="wm" href="#">Ashek Rabbani</a>
+      <div class="n5__panel" id="n5">
+        <div class="n5__lcd mono" aria-hidden="true"><span class="n5__arr">▲</span><span class="n5__fl">G</span><span class="n5__nm">Lobby</span></div>
+        <a class="n5__b on" href="#" data-f="0" data-n="Lobby">G<em>Home</em></a>
+        <a class="n5__b" href="#" data-f="1" data-n="Web" style="--c:var(--navy)">1<i></i><em>Web Development</em></a>
+        <a class="n5__b" href="#" data-f="2" data-n="App" style="--c:var(--plum)">2<i></i><em>App Development</em></a>
+        <a class="n5__b" href="#" data-f="3" data-n="UI/UX" style="--c:var(--sage)">3<i></i><em>UI/UX Design</em></a>
+        <a class="n5__b" href="#" data-f="4" data-n="Graphic" style="--c:var(--rust)">4<i></i><em>Graphic Design</em></a>
+        <a class="n5__b" href="#" data-f="5" data-n="Story">S<em>My story</em></a>
+      </div>
+      <a class="n5__call" href="#"><span>▲</span>Call Ashek</a>
+    </nav>
+    <div class="ghost"><p class="ghost__e">Independent Freelancer</p><p class="ghost__h">Hi, I'm Ashek.</p></div>
+  </div></div>
+</section>
+
+<!-- 06 ===================================================================== -->
+<section class="demo" id="d6">
+  <div class="demo__h"><span class="n">06</span><h2>Index tabs</h2><p>The nav leaves the top: a slim side column with the pages written vertically, and the four rooms as coloured divider tabs sticking out of the page like a notebook.</p></div>
+  <div class="stage"><div class="f" style="--h:24rem">
+    <aside class="n6__side" aria-label="Concept 6">
+      <a class="n6__mono" href="#">AR</a>
+      <nav class="n6__v"><a class="on" href="#">Home</a><a href="#">My story</a></nav>
+      <div class="n6__v"><span class="n6__time tnum" data-clock></span><a class="n6__mail" href="#" aria-label="Contact" style="writing-mode:horizontal-tb;transform:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a></div>
+    </aside>
+    <div class="n6__paper"><div class="ghost"><p class="ghost__e">Independent Freelancer</p><p class="ghost__h">Hi, I'm Ashek.</p></div></div>
+    <ul class="n6__tabs">
+      <li><a class="n6__tab" href="#" style="--c:var(--navy)"><span>Web</span></a></li>
+      <li><a class="n6__tab" href="#" style="--c:var(--plum)"><span>App</span></a></li>
+      <li><a class="n6__tab" href="#" style="--c:var(--sage)"><span>UI/UX</span></a></li>
+      <li><a class="n6__tab" href="#" style="--c:var(--rust)"><span>Graphic</span></a></li>
+    </ul>
+  </div></div>
+</section>
+
+<!-- 07 ===================================================================== -->
+<section class="demo" id="d7">
+  <div class="demo__h"><span class="n">07</span><h2>Dock</h2><p>The top stays almost empty: name and time. The links sit in a glass dock at the bottom of the screen, as tiles that grow as the pointer passes over them.</p></div>
+  <div class="stage"><div class="f" style="--h:24rem">
+    <div class="bar"><a class="wm" href="#">Ashek Rabbani</a><span class="ok muted" style="font-size:.85rem"><i></i>Available · <b class="tnum" style="color:var(--fg);font-weight:500" data-clock></b></span></div>
+    <div class="ghost" style="bottom:auto;top:6.5rem"><p class="ghost__e">Independent Freelancer</p><p class="ghost__h">Hi, I'm Ashek.</p></div>
+    <nav class="n7__dock" id="n7" aria-label="Concept 7">
+      <a class="n7__i n7__i--home on" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><em>Home</em></a>
+      <span class="n7__sep"></span>
+      <a class="n7__i" href="#" style="--c:var(--navy)"><i class="arch"></i><em>Web Development</em></a>
+      <a class="n7__i" href="#" style="--c:var(--plum)"><i class="arch"></i><em>App Development</em></a>
+      <a class="n7__i" href="#" style="--c:var(--sage)"><i class="arch"></i><em>UI/UX Design</em></a>
+      <a class="n7__i" href="#" style="--c:var(--rust)"><i class="arch"></i><em>Graphic Design</em></a>
+      <span class="n7__sep"></span>
+      <a class="n7__i n7__i--plain" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><em>My story</em></a>
+      <a class="n7__i n7__i--plain" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><b></b><em>Contact</em></a>
+    </nav>
+  </div></div>
+</section>
+
+<!-- 08 ===================================================================== -->
+<section class="demo" id="d8">
+  <div class="demo__h"><span class="n">08</span><h2>Command bar</h2><p>For a developer's site: one "Where to?" field instead of links. Click it or press Ctrl K, type a few letters, move with the arrow keys and press Enter.</p></div>
+  <div class="stage"><div class="f" style="--h:32.5rem">
+    <nav class="bar" aria-label="Concept 8" style="align-items:flex-start">
+      <a class="wm" href="#" style="margin-top:.85rem">Ashek Rabbani</a>
+      <div class="n8__k" id="n8">
+        <label class="n8__f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="text" placeholder="Where to? Try “app” or “story”" aria-label="Where to?" autocomplete="off"><kbd>Ctrl K</kbd></label>
+        <div class="n8__p" role="listbox"></div>
+      </div>
+      <div class="n8__r" style="margin-top:.2rem"><span class="muted tnum" data-clock></span><a class="ink-btn" href="#">Contact</a></div>
+    </nav>
+    <div class="ghost"><p class="ghost__e">Independent Freelancer</p><p class="ghost__h">Hi, I'm Ashek.</p></div>
+  </div></div>
+</section>
+
+<!-- 09 ===================================================================== -->
+<section class="demo" id="d9">
+  <div class="demo__h"><span class="n">09</span><h2>Curtain</h2><p>Just a signature and a Menu button. Opening it drops four curtains in the door colours, one room each; behind every curtain a doorway lights up as you point at it.</p></div>
+  <div class="stage"><div class="f" id="f9" style="--h:27rem">
+    <nav class="bar n9" aria-label="Concept 9">
+      <a class="sig" href="#"><b>Ashek</b><span>Rabbani</span></a>
+      <div class="n9__r">
+        <div class="n9__mini"><a href="#">Home</a><a href="#">My story</a><a href="#">Contact</a></div>
+        <span class="n9__st ok"><i></i><span class="muted">Available · <span class="tnum" data-clock></span></span></span>
+        <button class="n9__btn" id="n9btn" aria-expanded="false">Menu <i></i></button>
+      </div>
+    </nav>
+    <div class="n9__cur">
+      <a class="n9__p" href="#" style="--i:0;--c:#22304a"><small>01</small><b>Web</b><span>Development <em>→</em></span></a>
+      <a class="n9__p" href="#" style="--i:1;--c:#4a3540"><small>02</small><b>App</b><span>Development <em>→</em></span></a>
+      <a class="n9__p" href="#" style="--i:2;--c:#7a8670"><small>03</small><b>UI/UX</b><span>Design <em>→</em></span></a>
+      <a class="n9__p" href="#" style="--i:3;--c:#a4552c"><small>04</small><b>Graphic</b><span>Design <em>→</em></span></a>
+    </div>
+    <div class="ghost"><p class="ghost__e">Independent Freelancer</p><p class="ghost__h">Hi, I'm Ashek.</p></div>
+  </div></div>
+</section>
+
+<!-- 10 ===================================================================== -->
+<section class="demo" id="d10">
+  <div class="demo__h"><span class="n">10</span><h2>Folder tabs</h2><p>The page is a folder and the nav is its tabs. The open tab joins the page with curved corners, and the rooms carry a strip of their door colour.</p></div>
+  <div class="stage"><div class="f" style="--h:22rem">
+    <nav class="bar n10" aria-label="Concept 10">
+      <div class="n10__tabs" id="n10">
+        <button class="n10__t on" data-k="home"><i class="bar10"></i>Home</button>
+        <button class="n10__t" data-k="Web Development|3 projects" style="--c:var(--navy)"><i class="bar10"></i><i class="arch"></i>Web</button>
+        <button class="n10__t" data-k="App Development|2 apps" style="--c:var(--plum)"><i class="bar10"></i><i class="arch"></i>App</button>
+        <button class="n10__t" data-k="UI/UX Design|2 products" style="--c:var(--sage)"><i class="bar10"></i><i class="arch"></i>UI/UX</button>
+        <button class="n10__t" data-k="Graphic Design|4 brands" style="--c:var(--rust)"><i class="bar10"></i><i class="arch"></i>Graphic</button>
+        <button class="n10__t" data-k="My story|2021 — now"><i class="bar10"></i>My story</button>
+      </div>
+      <div class="n10__r"><span class="muted tnum" data-clock></span><a class="ink-btn" href="#" style="height:2.3rem">Contact</a></div>
+    </nav>
+    <div class="n10__body" id="n10b">
+      <div class="ghost"><p class="ghost__e">Independent Freelancer</p><p class="ghost__h">Hi, I'm Ashek.</p></div>
+    </div>
+  </div></div>
+</section>
+
+<script>
+  const root = document.documentElement;
+  const set = m => { if (m === 'dark') root.dataset.mode = 'dark'; else delete root.dataset.mode; };
+  set(new URLSearchParams(location.search).get('mode') || localStorage.getItem('ashek-mode') || 'light');
+  document.querySelectorAll('.mode button').forEach(b => b.onclick = () => { set(b.dataset.m); localStorage.setItem('ashek-mode', b.dataset.m); });
+  document.addEventListener('click', e => { if (e.target.closest('a[href="#"]')) e.preventDefault(); });
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* clocks */
+  const tick = () => {
+    const d = new Date(), h = d.getHours(), m = String(d.getMinutes()).padStart(2, '0');
+    $$('[data-clock]').forEach(e => e.textContent = `${h % 12 || 12}:${m}${h < 12 ? 'am' : 'pm'}`);
+    $$('[data-t24]').forEach(e => e.textContent = `${String(h).padStart(2, '0')}:${m}`);
+  };
+  tick(); setInterval(tick, 1000);
+
+  /* 01 · the line under the rule follows the pointer */
+  {
+    const bar = $('.n1'), ind = $('.n1__ind'), items = $$('.n1__a');
+    let on = items[0];
+    const go = el => { const r = bar.getBoundingClientRect(), b = el.getBoundingClientRect();
+      ind.style.setProperty('--x', b.left - r.left + 'px'); ind.style.setProperty('--w', b.width + 'px');
+      ind.style.setProperty('--c', getComputedStyle(el).getPropertyValue('--c') || 'var(--fg)'); };
+    items.forEach(i => { i.addEventListener('mouseenter', () => go(i)); i.addEventListener('click', () => { on.classList.remove('on'); on = i; i.classList.add('on'); }); });
+    $('.n1__list').addEventListener('mouseleave', () => go(on));
+    document.fonts.ready.then(() => go(on)); addEventListener('resize', () => go(on));
+  }
+
+  /* 04 · split-flap */
+  {
+    const N = 12, board = $('#n4b'), CH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ/ ';
+    board.innerHTML = Array.from({ length: N }, () => '<span class="n4__c"><span> </span></span>').join('');
+    const cells = $$('.n4__c span', board);
+    let run = 0;
+    const flip = (el, c) => { el.textContent = c; el.animate([{ transform: 'rotateX(80deg)', opacity: .4 }, { transform: 'none', opacity: 1 }], { duration: 90, easing: 'ease-out' }); };
+    const show = word => {
+      const id = ++run, w = word.padEnd(N).slice(0, N);
+      cells.forEach((el, i) => {
+        if (el.textContent === w[i]) return;
+        let n = 3 + Math.floor(Math.random() * 4) + i % 3;
+        const step = () => { if (id !== run) return; if (n-- > 0){ flip(el, CH[Math.floor(Math.random() * CH.length)]); setTimeout(step, 55); } else flip(el, w[i]); };
+        setTimeout(step, i * 22);
+      });
+    };
+    const gates = $$('.n4__g'); let on = gates[0];
+    gates.forEach(g => { g.addEventListener('mouseenter', () => show(g.dataset.d)); g.addEventListener('click', () => { on.classList.remove('on'); on = g; g.classList.add('on'); }); });
+    $('#n4g').addEventListener('mouseleave', () => show(on.dataset.d));
+    show('HOME');
+  }
+
+  /* 05 · elevator */
+  {
+    const panel = $('#n5'), fl = $('.n5__fl', panel), nm = $('.n5__nm', panel), arr = $('.n5__arr', panel), btns = $$('.n5__b', panel);
+    const lab = f => f === 0 ? 'G' : f === 5 ? 'S' : String(f).padStart(2, '0');
+    let cur = 0, target = 0, timer = 0, on = btns[0];
+    const travel = (f, name) => {
+      target = f; clearInterval(timer);
+      if (f === cur){ nm.textContent = name; return; }
+      arr.classList.toggle('dn', f < cur); nm.textContent = '· · ·';
+      timer = setInterval(() => { cur += Math.sign(target - cur); fl.textContent = lab(cur); if (cur === target){ clearInterval(timer); nm.textContent = name; } }, 150);
+    };
+    btns.forEach(b => { b.addEventListener('mouseenter', () => travel(+b.dataset.f, b.dataset.n)); b.addEventListener('click', () => { on.classList.remove('on'); on = b; b.classList.add('on'); }); });
+    panel.addEventListener('mouseleave', () => travel(+on.dataset.f, on.dataset.n));
+  }
+
+  /* 07 · dock magnification */
+  {
+    const dock = $('#n7'), items = $$('.n7__i', dock), BASE = 48, MAX = 76, R = 120;
+    dock.addEventListener('mousemove', e => items.forEach(i => {
+      const r = i.getBoundingClientRect(), d = Math.abs(e.clientX - (r.left + r.width / 2));
+      i.style.setProperty('--s', BASE + (MAX - BASE) * Math.max(0, 1 - d / R) ** 1.6 + 'px');
+    }));
+    dock.addEventListener('mouseleave', () => items.forEach(i => i.style.removeProperty('--s')));
+  }
+
+  /* 08 · command palette */
+  {
+    const box = $('#n8'), inp = $('input', box), list = $('.n8__p', box);
+    const arch = '<i class="arch"></i>';
+    const ic = { home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11 12 4l8 7v8H4z"/></svg>', story: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>', mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>', copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>' };
+    const DATA = [
+      ['Rooms', 'Web Development', '3 projects', 'var(--navy)', arch], ['Rooms', 'App Development', '2 apps', 'var(--plum)', arch],
+      ['Rooms', 'UI/UX Design', '2 products', 'var(--sage)', arch], ['Rooms', 'Graphic Design', '4 brands', 'var(--rust)', arch],
+      ['Pages', 'Home', '', '', ic.home], ['Pages', 'My story', '2021 — now', '', ic.story],
+      ['Actions', 'Say hello', 'Replies in a day', '', ic.mail], ['Actions', 'Copy email address', '', '', ic.copy],
+    ];
+    let hits = [], hi = 0;
+    const render = () => {
+      const q = inp.value.trim().toLowerCase();
+      hits = DATA.filter(d => !q || d[1].toLowerCase().includes(q) || d[2].toLowerCase().includes(q));
+      hi = Math.min(hi, Math.max(0, hits.length - 1));
+      let g = '', h = '';
+      hits.forEach((d, i) => {
+        if (d[0] !== g){ g = d[0]; h += `<p class="n8__grp">${g}</p>`; }
+        h += `<button class="n8__o${i === hi ? ' hi' : ''}" data-i="${i}" role="option"><span class="ic${d[3] ? '' : ' p'}" style="${d[3] ? '--c:' + d[3] : ''}">${d[4]}</span>${d[1]}<small>${d[2]}</small></button>`;
+      });
+      list.innerHTML = h || '<p class="n8__none">Nothing called that. Try “web” or “story”.</p>';
+    };
+    const open = () => { box.classList.add('open'); render(); };
+    inp.addEventListener('focus', open);
+    inp.addEventListener('input', () => { hi = 0; render(); });
+    inp.addEventListener('blur', () => box.classList.remove('open'));
+    list.addEventListener('mousedown', e => e.preventDefault());
+    list.addEventListener('mousemove', e => { const o = e.target.closest('.n8__o'); if (o && +o.dataset.i !== hi){ hi = +o.dataset.i; render(); } });
+    const pick = () => { if (!hits[hi]) return; inp.value = ''; inp.placeholder = `Opening ${hits[hi][1]}…`; inp.blur(); setTimeout(() => inp.placeholder = 'Where to? Try “app” or “story”', 1600); };
+    list.addEventListener('click', e => { if (e.target.closest('.n8__o')) pick(); });
+    inp.addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown'){ e.preventDefault(); hi = (hi + 1) % Math.max(1, hits.length); render(); }
+      else if (e.key === 'ArrowUp'){ e.preventDefault(); hi = (hi - 1 + hits.length) % Math.max(1, hits.length); render(); }
+      else if (e.key === 'Enter') pick();
+      else if (e.key === 'Escape') inp.blur();
+    });
+    addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k'){ e.preventDefault(); inp.focus({ preventScroll: true }); box.closest('.demo').scrollIntoView({ behavior: 'smooth', block: 'center' }); } });
+  }
+
+  /* 09 · curtain */
+  {
+    const f = $('#f9'), btn = $('#n9btn');
+    btn.addEventListener('click', () => { const o = f.classList.toggle('n9open'); btn.setAttribute('aria-expanded', o); btn.firstChild.textContent = o ? 'Close ' : 'Menu '; });
+  }
+
+  /* 10 · folder tabs */
+  {
+    // the page under the tabs takes the room's name and a wash of its door colour
+    const tabs = $$('.n10__t'), body = $('#n10b'), eb = $('.ghost__e', body), hd = $('.ghost__h', body);
+    tabs.forEach(t => t.addEventListener('click', () => {
+      tabs.forEach(x => x.classList.toggle('on', x === t));
+      const c = t.style.getPropertyValue('--c');
+      body.style.setProperty('--c', c || 'transparent');
+      body.classList.toggle('room', !!c);
+      const [h, e] = t.dataset.k === 'home' ? ["Hi, I'm Ashek.", 'Independent Freelancer'] : t.dataset.k.split('|');
+      hd.textContent = h; eb.textContent = e;
+    }));
+  }
+</script>
+</body>
+</html>
