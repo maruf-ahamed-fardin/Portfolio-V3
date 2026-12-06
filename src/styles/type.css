@@ -1,0 +1,24 @@
+/* ---------- Typography: one editorial system for the whole site ----------
+   Titles are set in Fraunces, a soft high-contrast serif with optical sizes; the one word that matters in each
+   title is set in its italic, in gold. Everything else stays in Onest. Shared by the home page and the rooms. */
+@font-face{font-family:'Fraunces';src:url(/fonts/fraunces-latin.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:block}
+@font-face{font-family:'Fraunces';src:url(/fonts/fraunces-italic-latin.woff2) format('woff2');font-weight:100 900;font-style:italic;font-display:swap}
+
+:root{
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;
+  --gold:#B8893A; --gold-soft:#C9A266;
+  --t-display:clamp(2.75rem,1.55rem + 4.4vw,5.5rem);      /* hero */
+  --t-h2:clamp(2.1rem,1.35rem + 2.9vw,4rem);              /* section titles */
+  --t-h3:clamp(1.5rem,1.15rem + 1.2vw,2.3rem);            /* cards, chapters */
+}
+html[data-mode="dark"]{--gold:#D9B678;--gold-soft:#E2C48D}
+
+/* the display face: soft, optically sized, a touch tighter as it grows */
+.t-serif,.h1,.story__h,.ch__t,.paint,.dinfo__h,.fx__h,.intro h1,.card h2,.w-name,#mTitle,.msuccess h2{
+  font-family:var(--serif);font-optical-sizing:auto;font-variation-settings:'SOFT' 50,'WONK' 0;font-weight:420;font-kerning:normal;
+  font-feature-settings:'kern','liga','calt'}
+
+/* the accent: the key word of a title, italic and gold */
+.h1 em,.story__h em,.paint em,.fx__h em,.intro h1 em,#mTitle em,.t-serif em,.hdot{font-style:italic;font-weight:400;color:var(--gold);
+  font-variation-settings:'SOFT' 100,'WONK' 1;padding-right:.04em}
+.hdot{font-style:normal;font-variation-settings:'SOFT' 50,'WONK' 0;padding-right:0}

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { person } from "@/data/site";
 import "@/styles/site.css";
 import "@/styles/footer.css";
+import "@/styles/type.css";
 
 export const metadata: Metadata = {
   title: `${person.name} — Freelance Web & App Developer`,

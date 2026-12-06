@@ -1,5 +1,6 @@
 import type { Viewport } from "next";
 import "@/styles/footer.css";
+import "@/styles/type.css";
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#E8E4E0" };
 
@@ -12,6 +13,7 @@ export default function RoomLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: early }} />
         <link rel="preload" href="/fonts/onest-latin.woff2" as="font" type="font/woff2" crossOrigin="" />
+        <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossOrigin="" />
       </head>
       <body suppressHydrationWarning>{children}</body>
     </html>

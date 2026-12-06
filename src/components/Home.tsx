@@ -131,7 +131,7 @@ function Hero() {
           <h1 className="h1">
             <span className="sr-only">Hi, I&apos;m {person.first}. I am a {roles.slice(0, -1).join(", ")} and {roles.at(-1)}.</span>
             <span aria-hidden="true">
-              <span className="line"><span style={css({ "--d": "250ms" })}><span className="hhi" id="heroHi">Hi, I&apos;m&nbsp;</span><span className="hname" id="heroName">{person.first}.</span></span></span>{" "}
+              <span className="line"><span style={css({ "--d": "250ms" })}><span className="hhi" id="heroHi">Hi, I&apos;m&nbsp;</span><span className="hname" id="heroName">{person.first}<span className="hdot">.</span></span></span></span>{" "}
               <span className="line"><span className="soft" style={css({ "--d": "370ms" })}>I am a</span></span>{" "}
               <span className="cal-line">
                 <span className="cal rv" id="cal" style={css({ "--d": "520ms" })}>
@@ -178,7 +178,7 @@ function Doors() {
       <div className="doors__pin">
         <div className="shell doors__wall">
           <h2 className="sr-only" id="doorsTitle">My work, one door per discipline</h2>
-          <p className="paint" aria-hidden="true">Magic happens <br className="mbr" />behind the doors</p>
+          <p className="paint" aria-hidden="true">Magic happens <br className="mbr" />behind the <em>doors</em></p>
           <p className="doors__hint" aria-hidden="true">Swipe along the wall</p>
           <div className="dinfo" id="dinfo" aria-live="polite">
             <h3 className="dinfo__h" />
@@ -227,7 +227,7 @@ function Story() {
             <div className="story__clock">
               <canvas className="story__bg" aria-hidden="true" />
               <p className="eyebrow">My story</p>
-              <h2 className="story__h" id="storyTitle">Let&apos;s go back in time.</h2>
+              <h2 className="story__h" id="storyTitle">Let&apos;s go back in <em>time</em>.</h2>
               <div className="story__yr" aria-hidden="true">
                 {[0, 1, 2, 3].map((k) => (
                   <span key={k} className="dg">
@@ -280,7 +280,7 @@ export function SiteFooter({ inRoom = false }: { inRoom?: boolean }) {
           <div className="fx__top">
             <div className="fx__intro" data-r="">
               <DhakaStatus />
-              <h2 className="fx__h" id="ftTitle">Have a project in mind?<span>Let&apos;s build it together.</span></h2>
+              <h2 className="fx__h" id="ftTitle">Have a project in mind?<span>Let&apos;s build it <em>together</em>.</span></h2>
               <p className="fx__p">
                 Websites, apps, interfaces and brand design, from the first sketch to launch. Tell me about it and I&apos;ll reply with questions, a plan and a price.
               </p>
@@ -458,7 +458,7 @@ function RequestModal() {
         <div id="mForm">
           <div className="mhead">
             <p>Hire me</p>
-            <h2 id="mTitle">Tell me what you need built.</h2>
+            <h2 id="mTitle">Tell me what you need <em>built</em>.</h2>
             <small className="qz__min">Five quick questions. Projects start at <b id="qzMin">{b[0]}</b>.</small>
           </div>
           <form className="mform" id="reqForm" name="contact" method="POST" action="/" noValidate>

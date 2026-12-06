@@ -86,7 +86,6 @@ body.ready .rv{opacity:var(--to-o,1);transform:none}
 body.ready .line>span{transform:none;opacity:1}
 
 /* ---------- loader: Ashek's double door; his name is written on it, then the door opens onto the hero ---------- */
-@font-face{font-family:'Fraunces';src:url(/fonts/fraunces-latin.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:block}
 .loader{position:fixed;inset:0;z-index:120;display:grid;place-items:center;overflow:hidden;cursor:default;perspective:2200px;
   --leaf:#E7E1DA;--leaf2:#DDD6CE;--groove:rgba(26,24,24,.045);--frame:rgba(26,24,24,.1);--brass1:#8F6C38;--brass2:#E9CF98;--gold:#B8935A;--ink:#1A1818}
 html[data-mode=dark] .loader{--leaf:#211E1C;--leaf2:#1B1817;--groove:rgba(255,255,255,.03);--frame:rgba(255,255,255,.08);--gold:#D6B477;--ink:#EEE9E3}
@@ -1284,3 +1283,29 @@ body{margin:0}
 .totop:focus-visible{outline:2px solid #C4B0B0;outline-offset:3px}
 @media (max-width:767.98px){.totop{width:3rem;height:3rem}}
 @media (prefers-reduced-motion:reduce){.totop,.totop svg.ar{transition:opacity .2s ease,visibility 0s linear .2s}}
+
+/* ---------- editorial type: sizes ----------
+   The titles are set in Fraunces (see type.css). A serif reads smaller than the sans it replaces at the same size,
+   so each title steps up a little, scales fluidly between phone and desktop, and tightens as it grows. */
+:root{--foreground:#161414;--ink:#161414;--fg-rgb:22,20,20;--btn-bg:#161414}
+html[data-mode="dark"]{--fg-rgb:232,228,224;--btn-bg:#E8E4E0}
+.h1{font-size:var(--t-display);line-height:.98;letter-spacing:-.028em}
+.h1 .soft{font-style:italic;font-variation-settings:'SOFT' 100,'WONK' 1;color:rgba(var(--fg-rgb),.46)}
+.cal{font-family:var(--font);font-variation-settings:normal;font-size:.82em}
+.eyebrow{font-size:.8125rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.eyebrow::before{background:var(--gold)}
+@media (min-width:1024px){.eyebrow{font-size:.875rem}}
+.story__h{font-size:var(--t-h2);line-height:1;letter-spacing:-.03em}
+.ch__t{font-size:var(--t-h3);line-height:1.08;letter-spacing:-.02em}
+.dinfo__h{letter-spacing:-.02em}
+@media (min-width:1280px){.dinfo__h{font-size:2.5rem}}
+.paint{letter-spacing:-.035em;line-height:.92}
+@media (min-width:640px){.paint{font-size:4.5rem}}
+@media (min-width:1024px){.paint{font-size:5.5rem}}
+@media (max-width:639.98px){
+  .story__h{font-size:2rem}
+  .ch__t{font-size:1.55rem}
+  .paint{font-size:2.55rem}
+  .dinfo .dinfo__h{font-size:1.75rem}
+}
+#mTitle{font-size:clamp(1.9rem,1.4rem + 1.6vw,2.6rem);letter-spacing:-.025em;line-height:1.05}

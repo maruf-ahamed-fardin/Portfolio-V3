@@ -1343,7 +1343,8 @@ if (['#works', '#about', '#contact'].includes(location.hash)){
       const from = { left: b.left - m.e, top: b.top - m.f, height: b.height / (m.d || 1) };
       let to = heroName.getBoundingClientRect();
       const txt = heroName.firstChild;
-      if (txt && txt.nodeType === 3 && txt.length > 1){ const r = document.createRange(); r.setStart(txt, 0); r.setEnd(txt, txt.length - 1); to = r.getBoundingClientRect(); }
+      // just the name, without its full stop (React may render "Ashek" and "." as two separate text nodes)
+      if (txt && txt.nodeType === 3 && txt.length > 1){ const r = document.createRange(), end = txt.data.endsWith('.') ? txt.length - 1 : txt.length; r.setStart(txt, 0); r.setEnd(txt, end); to = r.getBoundingClientRect(); }
       const s = to.width / kRight;
       return [{ transform: 'none' }, { transform: `translate(${to.left - from.left}px,${to.top - from.top + (to.height - from.height * s) / 2}px) scale(${s})` }];
     };
@@ -1405,7 +1406,9 @@ if (['#works', '#about', '#contact'].includes(location.hash)){
       : [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(.2em)' }], { at: T.fly - 240 + i * 25, d: 260, ease: 'ease-in', fill: 'forwards' }));
     A(stem, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scaleY(0)' }], { at: T.fly - 200, d: 220, ease: 'ease-in', fill: 'forwards' });
     A(iMark, [{ transform: 'translateX(0px) rotate(180deg)' }, { transform: `translateX(${dx}px) rotate(360deg)` }], { at: T.fly - 190, d: 520, ease: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
-    A(dot, [{ backgroundColor: getComputedStyle(dot).backgroundColor }, { backgroundColor: ink }], { at: T.fly + 300, d: 400, fill: 'forwards' });
+    // the gold dot stays gold: it becomes the gold full stop of "Ashek." in the hero
+    const stop = heroName.querySelector('.hdot'), stopColor = stop ? getComputedStyle(stop).color : ink;
+    A(dot, [{ backgroundColor: getComputedStyle(dot).backgroundColor }, { backgroundColor: stopColor }], { at: T.fly + 300, d: 400, fill: 'forwards' });
 
     // 5 · the double door swings open (its light spreading to both sides), and the name flies into "Hi, I'm Ashek."
     const LEAF = { at: T.leaves, d: 1150, ease: 'cubic-bezier(.62,0,.18,1)', fill: 'forwards' };
@@ -1421,7 +1424,7 @@ if (['#works', '#about', '#contact'].includes(location.hash)){
 
     // the hand-over: once the serif name has landed exactly over the hero's, a line of gold light sweeps across it.
     // Behind the line the name is already set in the hero's type, ahead of it it is still the serif: re-typeset, letter by letter
-    const WIPE = { at: T.land, d: 620, ease: 'cubic-bezier(.65,0,.35,1)' };
+    const WIPE = { at: T.fly + 820 + 60, d: 640, ease: 'cubic-bezier(.65,0,.35,1)' };       // starts once the flight has fully landed
     const vis = kRight + iMark.offsetWidth + 2;                   // "Ashek" plus its full stop, in the word's own (unscaled) pixels
     A(word, [{ clipPath: `inset(-45% -10% -45% ${-.08 * vis}px)` }, { clipPath: `inset(-45% -10% -45% ${1.06 * vis}px)` }], { ...WIPE, fill: 'forwards' });
     A(heroName, [{ clipPath: 'inset(-30% 106% -30% -8%)' }, { clipPath: 'inset(-30% -8% -30% -8%)' }], WIPE);

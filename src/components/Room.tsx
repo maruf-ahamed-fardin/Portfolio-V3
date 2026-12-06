@@ -139,7 +139,7 @@ export default function Room({ slug }: { slug: RoomSlug }) {
       <main className="wrap">
         <div className="top"><a className="chip" href="/#works">← Back to the doors</a></div>
         <section className="intro">
-          <h1>{room.title}</h1>
+          <h1>{room.title.split(" ").slice(0, -1).join(" ")} <em>{room.title.split(" ").at(-1)}</em></h1>
           <div><p>{room.intro}</p></div>
         </section>
         <Stack projects={room.projects} device={room.device === "phone" ? "phone" : "monitor"} />

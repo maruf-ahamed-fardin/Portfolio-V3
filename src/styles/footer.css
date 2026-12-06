@@ -227,3 +227,8 @@ html[data-mode="dark"] .fx-meta li.mail{--pl-a:#F4F0EC;--pl-b:#E2DCD7;--pl-c:#EC
   .fx__glow,.ft-status i,.fx-clock__s{animation:none!important}
   .ft-done,.ft-done__tick *{animation:none!important;stroke-dashoffset:0!important}
 }
+
+/* editorial titles: the footer's headline in the serif, its second line a quiet echo with the gold key word */
+.fx__h{font-size:clamp(2.25rem,1.4rem + 3.2vw,4rem);letter-spacing:-.03em;line-height:1}
+.fx__h span{color:rgba(var(--rgb),.42);font-style:italic;font-variation-settings:'SOFT' 100,'WONK' 1}
+.fx__h span em{color:var(--gold)}
