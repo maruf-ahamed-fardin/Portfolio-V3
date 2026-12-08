@@ -286,7 +286,6 @@ export function SiteFooter({ inRoom = false }: { inRoom?: boolean }) {
     <div className="sfw">
       <footer className="fx" id="contact-footer" aria-labelledby="ftTitle">
         <div className="fx__bg" aria-hidden="true">
-          <i className="fx__glow g1" /><i className="fx__glow g2" /><i className="fx__glow g3" />
           <i className="fx__spot" />
           <i className="fx__grain" />
         </div>
