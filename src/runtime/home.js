@@ -83,6 +83,29 @@ function bindHovers(scope = document){
 
 
 
+/* ---------- phones: the hero fits one screen ----------
+   The portrait takes whatever height is left between the links and the bar. Too little left (a very short
+   screen), and the hero goes back to scrolling, with the portrait at its usual size. */
+{
+  const hero = $('.hero'), left = $('.hero__left'), bar = $('.hero__bar'), PHONE = matchMedia('(max-width: 767.98px)');
+  if (hero && left && bar){
+    const MIN = 240;
+    let raf = 0;
+    const fit = () => {
+      raf = 0;
+      if (!PHONE.matches){ hero.classList.remove('is-fit'); hero.style.removeProperty('--fig-h'); return; }
+      hero.classList.add('is-fit');
+      const room = hero.getBoundingClientRect().bottom - bar.offsetHeight - left.getBoundingClientRect().bottom - 14;
+      if (room >= MIN) hero.style.setProperty('--fig-h', Math.min(room, 560) + 'px');
+      else { hero.classList.remove('is-fit'); hero.style.setProperty('--fig-h', MIN + 'px'); }
+    };
+    const later = () => { if (!raf) raf = requestAnimationFrame(fit); };
+    fit(); addEventListener('resize', later); PHONE.addEventListener?.('change', later);
+    document.fonts?.ready.then(later);
+    if ('ResizeObserver' in window) new ResizeObserver(later).observe(left);
+  }
+}
+
 /* ---------- sticky header: gets a soft backing once the page scrolls ---------- */
 /* ---------- the running head: point at Work (or press it) and the line turns over onto the rooms ---------- */
 {

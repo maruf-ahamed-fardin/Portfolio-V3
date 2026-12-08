@@ -393,6 +393,8 @@ body.ready .fig{opacity:1;transform:translate(-50%,0)}
   font:600 .8125rem/1 'Onest',ui-sans-serif,system-ui,sans-serif;letter-spacing:.01em;cursor:pointer;box-shadow:0 10px 24px -12px rgba(0,0,0,.6);
   transition:transform .35s cubic-bezier(.16,1,.3,1),background .25s}
 @media (max-width:1023.98px){.fig__card{bottom:7%;left:4%}}
+/* phones: the tag sits at the page edge, beside the photo rather than on the hands */
+@media (max-width:767.98px){.fig__card{left:calc(50% - 50vw + 1.25rem);bottom:4%;min-height:1.75rem;padding:0 .65rem;font-size:.6875rem}.fig__card::after{content:"";position:absolute;inset:-.6rem}}
 .fig:hover .fig__card,.fig__card:focus-visible{transform:translateY(-3px);background:rgba(26,24,24,.88)}
 .holo{position:fixed;inset:0;z-index:118;background:#050404;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
 .holo.on{opacity:1;visibility:visible;transition:opacity .35s ease}
@@ -581,6 +583,26 @@ html:not([data-mode="dark"]) .holo__x:hover{background:rgba(255,255,255,.9)}
   .hero__content{display:grid;min-height:calc(100lvh - var(--bar-h));grid-template-columns:repeat(12,1fr);align-content:center;gap:2.5rem;padding-top:7rem;padding-bottom:4rem}
 }
 .hero__left{display:flex;flex-direction:column;gap:1.75rem;min-width:0}
+/* phones: the whole hero fits one screen. The words sit tighter, the two links share a row, and the portrait
+   takes exactly the room that is left above the bar (home.js measures it and sets --fig-h). If a short screen
+   leaves too little room, it falls back to scrolling with the portrait at its usual size. */
+@media (max-width:767.98px){
+  .hero__content{padding-top:4.4rem;gap:1rem}
+  .hero__left{gap:.7rem;align-items:center;text-align:center}
+  .hero .ctas{width:auto}
+  .hero .h1 .cal-line{padding-top:.22em;padding-bottom:.3em}
+  .hero .h1 .cal{font-size:.68em}
+  .hero .cal__word{justify-content:center;padding-inline:.3em}
+  .hero .ctas{flex-wrap:nowrap;gap:.5rem;justify-content:center;align-self:center}
+  .hero .ctas .soc{height:2.2rem;gap:.5rem;padding-left:.2rem;padding-right:1.1rem;font-size:.8125rem}
+  .hero .ctas .soc__badge{width:1.6rem;height:1.6rem}
+  .hero .ctas .soc__badge svg{width:.8rem;height:.8rem}
+  .hero.is-fit{height:100svh;min-height:0}
+  .hero.is-fit .hero__content{padding-bottom:0}
+  .hero__bar{white-space:nowrap;font-size:.6875rem}
+}
+/* narrow phones: the bar keeps "Available for freelance work"; "Scroll to explore" becomes just its arrow */
+@media (max-width:419.98px){.hero__bar .scroll{font-size:0;gap:0}.hero__bar .scroll i{font-size:1rem}}
 .hero__right{display:flex;flex-direction:column;align-items:flex-start;gap:2rem;min-width:0}
 @media (min-width:1024px){
   .hero__left{grid-column:1 / span 7}
