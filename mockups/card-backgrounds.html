@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card background concepts · Ashek Rabbani</title>
+<style>
+@font-face{font-family:Onest;src:url(../public/fonts/onest-latin.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Fraunces;src:url(../public/fonts/fraunces-latin.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Fraunces;src:url(../public/fonts/fraunces-italic-latin.woff2) format('woff2');font-style:italic;font-weight:100 900;font-display:swap}
+
+:root{--page:#E8E4E0;--fg:#1A1818;--rgb:26,24,24;--line:rgba(26,24,24,.12);--muted:rgba(26,24,24,.58);--accent:#6B4F4F;
+  --door:#22304a;--gold:#B8893A;--brass:#C29A5C;--serif:'Fraunces',Georgia,serif;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;color-scheme:light}
+html[data-mode=dark]{--page:#1A1818;--fg:#E8E4E0;--rgb:232,228,224;--line:rgba(232,228,224,.12);--muted:rgba(232,228,224,.58);--accent:#D9C6C6;--gold:#D9B678;--brass:#D6B477;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--page);transition:background .4s}
+body{margin:0 0 8rem;font-family:'Onest',ui-sans-serif,system-ui,sans-serif;color:var(--fg);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+
+/* ---------- the mockup page ---------- */
+.top{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 2rem;
+  background:color-mix(in srgb,var(--page) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top h1{font-size:1rem;font-weight:600;letter-spacing:-.01em}.top h1 span{color:var(--muted);font-weight:400}
+.mode{display:inline-flex;padding:.25rem;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line)}
+.mode button{height:2rem;padding:0 .9rem;border-radius:999px;font-size:.8125rem;font-weight:500;color:var(--muted)}
+html:not([data-mode=dark]) .mode [data-m=light],html[data-mode=dark] .mode [data-m=dark]{background:var(--fg);color:var(--page)}
+.demo{padding:4.5rem 1.25rem 0}
+.demo__h{display:flex;align-items:baseline;gap:1rem;max-width:80rem;margin:0 auto 1.5rem}
+.demo__h .n{font-size:.8125rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.demo__h h2{font-size:1.25rem;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.demo__h p{font-size:.875rem;line-height:1.5;color:var(--muted);margin-left:auto;max-width:42rem;text-align:right}
+
+/* ---------- the card as it is today: only its background changes below ---------- */
+.card{position:relative;isolation:isolate;max-width:80rem;margin:0 auto;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--bgc,#F3F0EC)}
+html[data-mode=dark] .card{--bgc:#232020}
+.card__in{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:40px;min-height:620px;padding:48px 52px}
+.bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.meta{margin-bottom:22px;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.card h2{font-family:var(--serif);font-size:52px;font-weight:420;letter-spacing:-.025em;line-height:1;margin-bottom:10px}
+.sub{font-size:15px;font-weight:500;color:rgba(var(--rgb),.7);margin-bottom:22px}
+.desc{font-size:16px;line-height:1.6;color:rgba(var(--rgb),.75);max-width:44ch;margin-bottom:26px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.tags li{padding:7px 12px;border-radius:999px;border:1px solid rgba(var(--rgb),.14);font-size:13px;font-weight:500;color:rgba(var(--rgb),.8)}
+.note{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:rgba(var(--rgb),.68)}
+.note::before{content:"";width:7px;height:7px;border-radius:50%;background:#7a8670}
+.stage{position:relative;perspective:1900px;perspective-origin:50% 40%;padding:10px 0 28px}
+.mon{position:relative;transform-style:preserve-3d;transform:rotateY(-17deg) rotateX(4deg);margin-inline:auto;width:100%;max-width:640px;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.card:hover .mon{transform:rotateY(-12deg) rotateX(3deg)}
+.mon__body{position:relative;transform-style:preserve-3d;padding:11px;border-radius:19px;background:linear-gradient(160deg,#2a2828,#0d0c0c 60%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 1px 0 rgba(255,255,255,.12)}
+.mon__body::before{content:"";position:absolute;top:10px;bottom:10px;right:0;width:22px;transform-origin:100% 50%;transform:rotateY(-90deg);background:linear-gradient(180deg,#bdb9b5,#8d8985 50%,#6f6b68);border-radius:0 6px 6px 0}
+.mon__screen{position:relative;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:#000;transform:translateZ(.5px)}
+.mon__screen img{width:100%;height:100%;object-fit:cover}
+.mon__screen::after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.04) 28%,transparent 42%),linear-gradient(0deg,rgba(0,0,0,.12),transparent 30%)}
+.mon__neck{width:15%;height:72px;margin:-2px auto 0;transform:translateZ(-30px);background:linear-gradient(90deg,#8e8a86,#d9d5d0 45%,#b7b2ad 60%,#7e7a76);clip-path:polygon(8% 0,92% 0,100% 100%,0 100%)}
+.mon__foot{width:36%;height:12px;margin:0 auto;border-radius:3px 3px 8px 8px;transform:translateZ(-30px);background:linear-gradient(180deg,#e5e1dc,#a9a49f);box-shadow:0 1px 0 rgba(255,255,255,.5) inset}
+.stage::after{content:"";position:absolute;left:18%;right:18%;bottom:14px;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.35),transparent);filter:blur(6px);z-index:-1}
+html[data-mode=dark] .stage::after{background:radial-gradient(closest-side,rgba(0,0,0,.8),transparent)}
+
+/* =====================================================================
+   01 · Studio sweep: a photographer's seamless backdrop, the wall curving into the floor, the device on show
+   ===================================================================== */
+.b1{--bgc:#E6E0D7}
+.b1 .bg{background:linear-gradient(180deg,#E2DBD1 0%,#ECE7E0 62%,#F5F2ED 100%)}
+.b1 .bg::before{content:"";position:absolute;left:-10%;right:-10%;top:76%;bottom:-40%;border-radius:50% 50% 0 0/14% 14% 0 0;
+  background:linear-gradient(180deg,#F7F4EF,#EFEBE4 40%);box-shadow:0 -1px 0 rgba(255,255,255,.7),0 -30px 60px -20px rgba(120,100,80,.18)}
+.b1 .bg::after{content:"";position:absolute;right:6%;top:-20%;width:60%;height:90%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.75),transparent)}
+.b1 .mon{-webkit-box-reflect:below 86px linear-gradient(transparent 62%,rgba(255,255,255,.22))}
+html[data-mode=dark] .b1{--bgc:#1B1918}
+html[data-mode=dark] .b1 .bg{background:linear-gradient(180deg,#151313 0%,#1E1B1A 62%,#26221F 100%)}
+html[data-mode=dark] .b1 .bg::before{background:linear-gradient(180deg,#2A2623,#211E1C 40%);box-shadow:0 -1px 0 rgba(255,255,255,.05),0 -30px 60px -20px rgba(0,0,0,.6)}
+html[data-mode=dark] .b1 .bg::after{background:radial-gradient(closest-side,rgba(255,240,215,.07),transparent)}
+
+/* =====================================================================
+   02 · The room: painted wall, wainscot panels, skirting and an oak floor the device stands on
+   ===================================================================== */
+.b2 .bg{background:color-mix(in oklab,var(--door) 6%,#F0E9DF)}
+.b2 .bg i{position:absolute;display:block}
+.b2 .rail{left:0;right:0;top:74%;height:7px;background:#F7F3EC;box-shadow:0 1px 0 rgba(0,0,0,.08),0 -1px 0 rgba(255,255,255,.6)}
+.b2 .wain{left:0;right:0;top:calc(74% + 7px);bottom:calc(12% + 20px);display:flex!important;gap:18px;padding:12px 26px;background:color-mix(in oklab,var(--door) 16%,#EDE7DE)}
+.b2 .wain b{flex:1;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.07),inset 1px 1px 0 rgba(255,255,255,.55),inset 0 0 0 9px color-mix(in oklab,var(--door) 6%,#F2EDE5),inset 0 0 0 10px rgba(0,0,0,.06)}
+.b2 .skirt{left:0;right:0;bottom:12%;height:20px;background:#F7F3EC;box-shadow:0 -1px 0 rgba(0,0,0,.08),0 1px 0 rgba(0,0,0,.18)}
+.b2 .floor{left:0;right:0;bottom:0;height:12%;background:repeating-linear-gradient(90deg,transparent 0 160px,rgba(70,45,20,.12) 160px 161px),repeating-linear-gradient(180deg,#C9A57A 0 24px,#C29E72 24px 25px,#CDAA80 25px 49px,#BF9A6E 49px 50px)}
+.b2 .floor::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.16),transparent 40%)}
+.b2 .stage{align-self:end;margin-bottom:-6px}
+html[data-mode=dark] .b2 .bg{background:color-mix(in oklab,var(--door) 55%,#141212)}
+html[data-mode=dark] .b2 .rail,html[data-mode=dark] .b2 .skirt{background:color-mix(in oklab,var(--door) 40%,#2A2624)}
+html[data-mode=dark] .b2 .wain{background:color-mix(in oklab,var(--door) 70%,#121010)}
+html[data-mode=dark] .b2 .wain b{box-shadow:inset 0 0 0 1px rgba(0,0,0,.3),inset 1px 1px 0 rgba(255,255,255,.06),inset 0 0 0 9px color-mix(in oklab,var(--door) 60%,#151313),inset 0 0 0 10px rgba(255,255,255,.04)}
+html[data-mode=dark] .b2 .floor{background:repeating-linear-gradient(90deg,transparent 0 160px,rgba(0,0,0,.35) 160px 161px),repeating-linear-gradient(180deg,#4A3424 0 24px,#43301F 24px 25px,#4F3827 25px 49px,#3F2D1E 49px 50px)}
+
+/* =====================================================================
+   03 · Fluted panel: reeded oak behind the device, plaster behind the words, a brass seam between
+   ===================================================================== */
+.b3{--bgc:#EFEAE3}
+.b3 .bg::before{content:"";position:absolute;top:0;bottom:0;right:0;width:58%;
+  background:repeating-linear-gradient(90deg,#E4D6C1 0,#F1E7D8 7px,#E9DCC8 12px,#D8C8B0 16px),linear-gradient(#000,#000);
+  box-shadow:inset 0 30px 40px -30px rgba(0,0,0,.25),inset 0 -40px 50px -30px rgba(0,0,0,.2)}
+.b3 .bg::after{content:"";position:absolute;top:0;bottom:0;left:42%;width:2px;background:linear-gradient(180deg,#E9CF98,#A8823F 50%,#E9CF98)}
+html[data-mode=dark] .b3{--bgc:#1F1C1B}
+html[data-mode=dark] .b3 .bg::before{background:repeating-linear-gradient(90deg,#2B211A 0,#3A2D23 7px,#33281F 12px,#231B15 16px);box-shadow:inset 0 30px 40px -30px rgba(0,0,0,.6),inset 0 -40px 50px -30px rgba(0,0,0,.6)}
+
+/* =====================================================================
+   04 · Afternoon light: sun through a window blind falls across the card (moonlight in dark mode)
+   ===================================================================== */
+.b4{--bgc:#EAE4DB}
+.b4 .bg{overflow:hidden}
+.b4 .bg::before{content:"";position:absolute;left:-20%;top:-30%;width:140%;height:160%;transform:rotate(-24deg) skewX(-18deg);filter:blur(9px);mix-blend-mode:soft-light;
+  background:repeating-linear-gradient(180deg,rgba(255,244,222,.8) 0 30px,transparent 30px 56px);
+  -webkit-mask:linear-gradient(90deg,transparent 18%,#000 40%,#000 78%,transparent 96%);mask:linear-gradient(90deg,transparent 18%,#000 40%,#000 78%,transparent 96%)}
+.b4 .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,rgba(120,90,50,.08),transparent 45%,rgba(255,232,195,.12))}
+html[data-mode=dark] .b4{--bgc:#191717}
+html[data-mode=dark] .b4 .bg::before{mix-blend-mode:screen;background:repeating-linear-gradient(180deg,rgba(170,190,230,.08) 0 34px,transparent 34px 52px)}
+html[data-mode=dark] .b4 .bg::after{background:linear-gradient(110deg,rgba(0,0,0,.25),transparent 50%,rgba(150,170,220,.05))}
+
+/* =====================================================================
+   05 · The doorway: a tall arch in the room's colour behind the device, on a threshold
+   ===================================================================== */
+.b5{--bgc:#F0EBE4}
+.b5 .bg::before{content:"";position:absolute;right:9%;bottom:12%;width:38%;height:76%;border-radius:999px 999px 0 0;
+  background:linear-gradient(90deg,rgba(255,255,255,.06),rgba(0,0,0,.18)),var(--door);box-shadow:0 0 0 14px #F8F5F0,0 0 0 15px rgba(0,0,0,.08)}
+.b5 .bg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12%;background:#E6DFD5;box-shadow:inset 0 1px 0 rgba(0,0,0,.08)}
+html[data-mode=dark] .b5{--bgc:#1E1B1A}
+html[data-mode=dark] .b5 .bg::before{box-shadow:0 0 0 14px #2B2725,0 0 0 15px rgba(217,182,120,.35)}
+html[data-mode=dark] .b5 .bg::after{background:#252120;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+
+/* =====================================================================
+   06 · Two-tone split: the device half in the room's colour, the words on paper, a gold line where they meet
+   ===================================================================== */
+.b6{--bgc:#F4F0EA}
+.b6 .bg::before{content:"";position:absolute;top:0;bottom:0;right:0;width:56%;background:var(--door)}
+.b6 .bg::after{content:"";position:absolute;top:0;bottom:0;right:56%;width:1px;background:var(--gold)}
+.b6 .stage::after{background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent)}
+html[data-mode=dark] .b6{--bgc:#1F1C1B}
+html[data-mode=dark] .b6 .bg::before{background:color-mix(in oklab,var(--door) 85%,#000)}
+
+/* =====================================================================
+   07 · Arch wallpaper: the site's door shape as a tone-on-tone hotel wallpaper
+   ===================================================================== */
+.b7{--bgc:#F1ECE5}
+.b7 .bg{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='72'%3E%3Cpath d='M14 60V26a14 14 0 0 1 28 0v34' fill='none' stroke='%231A1818' stroke-opacity='.075' stroke-width='1.2'/%3E%3Cpath d='M0 60h56' stroke='%231A1818' stroke-opacity='.05'/%3E%3Ccircle cx='28' cy='8' r='1.4' fill='%23B8893A' fill-opacity='.45'/%3E%3C/svg%3E") 0 0/56px 72px}
+.b7 .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bgc) 30%,transparent 55%)}
+html[data-mode=dark] .b7{--bgc:#1E1B1A}
+html[data-mode=dark] .b7 .bg{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='72'%3E%3Cpath d='M14 60V26a14 14 0 0 1 28 0v34' fill='none' stroke='%23E8E4E0' stroke-opacity='.07' stroke-width='1.2'/%3E%3Cpath d='M0 60h56' stroke='%23E8E4E0' stroke-opacity='.04'/%3E%3Ccircle cx='28' cy='8' r='1.4' fill='%23D9B678' fill-opacity='.5'/%3E%3C/svg%3E")}
+
+/* =====================================================================
+   08 · Terrazzo: a warm stone floor, flecked with the doors' colours
+   ===================================================================== */
+.b8{--bgc:#EFE9E1}
+.b8 .bg{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cg fill-opacity='.32'%3E%3Cpath d='M20 30l9-4 4 8-8 5z' fill='%2322304a'/%3E%3Cpath d='M90 18l6 2-2 7-6-3z' fill='%23B8893A'/%3E%3Cpath d='M160 40l12-3 3 9-11 4z' fill='%23A4552C'/%3E%3Cpath d='M230 22l5 6-6 4-3-6z' fill='%237a8670'/%3E%3Cpath d='M50 95l7 1 1 6-8 1z' fill='%23B8893A'/%3E%3Cpath d='M120 80l10 5-5 9-9-6z' fill='%234a3540'/%3E%3Cpath d='M200 100l6-6 6 5-6 6z' fill='%2322304a'/%3E%3Cpath d='M15 160l8-2 2 7-8 2z' fill='%237a8670'/%3E%3Cpath d='M80 150l4 3-3 4-4-3z' fill='%23A4552C'/%3E%3Cpath d='M140 170l11-2 1 9-11 2z' fill='%23B8893A'/%3E%3Cpath d='M220 160l7 4-4 7-7-4z' fill='%234a3540'/%3E%3Cpath d='M40 225l6-5 5 6-6 5z' fill='%2322304a'/%3E%3Cpath d='M110 230l9 2-2 7-9-2z' fill='%237a8670'/%3E%3Cpath d='M185 220l5 1 0 5-6 0z' fill='%23A4552C'/%3E%3Cpath d='M245 240l6 3-3 5-6-3z' fill='%23B8893A'/%3E%3C/g%3E%3Cg fill='%231A1818' fill-opacity='.18'%3E%3Ccircle cx='60' cy='50' r='1.3'/%3E%3Ccircle cx='180' cy='70' r='1'/%3E%3Ccircle cx='100' cy='200' r='1.2'/%3E%3Ccircle cx='240' cy='130' r='1'/%3E%3Ccircle cx='30' cy='190' r='1'/%3E%3Ccircle cx='150' cy='120' r='1.4'/%3E%3C/g%3E%3C/svg%3E") 0 0/150px 150px}
+.b8 .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bgc) 32%,color-mix(in srgb,var(--bgc) 40%,transparent) 50%,transparent 70%)}
+html[data-mode=dark] .b8{--bgc:#1D1A19}
+html[data-mode=dark] .b8 .bg{filter:brightness(1.25) saturate(.9)}
+
+/* =====================================================================
+   09 · Bookcloth: woven linen, the project number blind-stamped into it like a book cover
+   ===================================================================== */
+.b9{--bgc:#E4DACB}
+.b9 .bg{background:repeating-linear-gradient(0deg,rgba(255,255,255,.18) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(90,70,40,.07) 0 1px,transparent 1px 3px),var(--bgc)}
+.b9 .num{position:absolute;right:3%;bottom:5%;font-family:var(--serif);font-weight:600;font-size:200px;line-height:.8;letter-spacing:-.06em;color:var(--bgc);
+  text-shadow:-2px -2px 2px rgba(80,60,30,.28),2px 2px 2px rgba(255,255,255,.55)}
+html[data-mode=dark] .b9{--bgc:#24201E}
+html[data-mode=dark] .b9 .bg{background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px),var(--bgc)}
+html[data-mode=dark] .b9 .num{text-shadow:-2px -2px 2px rgba(0,0,0,.6),2px 2px 2px rgba(255,255,255,.06)}
+
+/* =====================================================================
+   10 · Art deco: a brass sunburst fans out behind the device, inside a stepped double frame
+   ===================================================================== */
+.b10{--bgc:#F3EEE4}
+.b10 .bg::before{content:"";position:absolute;right:-6%;bottom:-62%;width:84%;aspect-ratio:1;border-radius:50%;
+  background:repeating-conic-gradient(from -90deg,color-mix(in srgb,var(--brass) 55%,transparent) 0 .35deg,transparent .35deg 6deg);
+  -webkit-mask:radial-gradient(closest-side,transparent 22%,#000 23%,#000 45%,transparent 72%);mask:radial-gradient(closest-side,transparent 22%,#000 23%,#000 45%,transparent 72%)}
+.b10 .bg::after{content:"";position:absolute;inset:14px;border:1px solid color-mix(in srgb,var(--brass) 70%,transparent);
+  box-shadow:inset 0 0 0 5px var(--bgc),inset 0 0 0 6px color-mix(in srgb,var(--brass) 45%,transparent);
+  clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 18px,100% calc(100% - 18px),calc(100% - 18px) 100%,18px 100%,0 calc(100% - 18px),0 18px)}
+html[data-mode=dark] .b10{--bgc:#141212}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <h1>Card background concepts <span>· the card stays as it is, only the background changes</span></h1>
+  <div class="mode" role="group" aria-label="Theme"><button data-m="light">Light</button><button data-m="dark">Dark</button></div>
+</header>
+
+<template id="content">
+  <div class="card__in">
+    <div class="info">
+      <p class="meta">Web app · SaaS</p>
+      <h2>Calling SaaS</h2>
+      <p class="sub">A self-serve call center for small businesses</p>
+      <p class="desc">OTP sign-up, KYC and a wallet, a browser and mobile dialer, a call-flow builder, an AI agent editor and team permissions. I am its largest contributor.</p>
+      <ul class="tags"><li>Browser &amp; mobile dialer</li><li>Call-flow builder</li><li>AI agent editor</li></ul>
+      <span class="note">Assistant eval 72.7% → 92% · 396 commits</span>
+    </div>
+    <div class="stage"><div class="mon"><div class="mon__body"><div class="mon__screen"><img src="../public/rooms/soon-calling.webp" alt=""></div></div><div class="mon__neck"></div><div class="mon__foot"></div></div></div>
+  </div>
+</template>
+
+<section class="demo"><div class="demo__h"><span class="n">01</span><h2>Studio sweep</h2><p>A photographer's seamless backdrop: the wall curves into the floor and the device sits on it like a product being shot, with a soft reflection beneath. Calm in light, a dark studio in dark mode.</p></div>
+  <article class="card b1"><div class="bg"></div></article></section>
+
+<section class="demo"><div class="demo__h"><span class="n">02</span><h2>The room</h2><p>The card is the room: a wall painted in the room's door colour, wainscot panels, a skirting board and an oak floor the device stands on. You are literally inside the room.</p></div>
+  <article class="card b2"><div class="bg"><i class="rail"></i><i class="wain"><b></b><b></b><b></b><b></b><b></b></i><i class="skirt"></i><i class="floor"></i></div></article></section>
+
+<section class="demo"><div class="demo__h"><span class="n">03</span><h2>Fluted panel</h2><p>An interior-design material: reeded oak behind the device, smooth plaster behind the words, and a brass seam where they meet. Walnut in dark mode.</p></div>
+  <article class="card b3"><div class="bg"></div></article></section>
+
+<section class="demo"><div class="demo__h"><span class="n">04</span><h2>Afternoon light</h2><p>Warm sunlight through a window blind falls across the card in soft bars. In dark mode it turns to faint moonlight. Atmosphere without a single graphic.</p></div>
+  <article class="card b4"><div class="bg"></div></article></section>
+
+<section class="demo"><div class="demo__h"><span class="n">05</span><h2>The doorway</h2><p>A tall arch in the room's door colour stands behind the device, with a white casing and a threshold. The device is framed by the same doorway you walked through.</p></div>
+  <article class="card b5"><div class="bg"></div></article></section>
+
+<section class="demo"><div class="demo__h"><span class="n">06</span><h2>Two-tone split</h2><p>Editorial and bold: the device half is a solid block of the room's colour, the words stay on paper, and a fine gold line marks the edge. The project pops instantly.</p></div>
+  <article class="card b6"><div class="bg"></div></article></section>
+
+<section class="demo"><div class="demo__h"><span class="n">07</span><h2>Arch wallpaper</h2><p>The site's door shape as a tone-on-tone hotel wallpaper with a tiny gold dot over each arch. It fades out behind the words so they stay easy to read.</p></div>
+  <article class="card b7"><div class="bg"></div></article></section>
+
+<section class="demo"><div class="demo__h"><span class="n">08</span><h2>Terrazzo</h2><p>A warm stone surface flecked with the doors' colours (navy, plum, sage, rust and gold). A real material, fading to plain behind the words.</p></div>
+  <article class="card b8"><div class="bg"></div></article></section>
+
+<section class="demo"><div class="demo__h"><span class="n">09</span><h2>Bookcloth</h2><p>Woven linen like a hardback cover, with the project's number blind-stamped into it, so it reads as pressed in rather than printed.</p></div>
+  <article class="card b9"><div class="bg"><span class="num">01</span></div></article></section>
+
+<section class="demo"><div class="demo__h"><span class="n">10</span><h2>Art deco</h2><p>Brass hairlines fan out from behind the device like a 1920s sunburst, inside a stepped double frame. Ivory in light, near-black and brass in dark.</p></div>
+  <article class="card b10"><div class="bg"></div></article></section>
+
+<script>
+const tpl = document.getElementById('content');
+document.querySelectorAll('.card').forEach(c => c.appendChild(tpl.content.cloneNode(true)));
+document.querySelectorAll('.mode button').forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.m === 'dark') document.documentElement.dataset.mode = 'dark'; else delete document.documentElement.dataset.mode;
+}));
+</script>
+</body>
+</html>

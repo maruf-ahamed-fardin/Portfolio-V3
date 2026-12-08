@@ -83,21 +83,90 @@ function bindHovers(scope = document){
 
 
 
+/* ---------- phones: the hero fits one screen ----------
+   The portrait takes whatever height is left between the links and the bar. Too little left (a very short
+   screen), and the hero goes back to scrolling, with the portrait at its usual size. */
+{
+  const hero = $('.hero'), left = $('.hero__left'), bar = $('.hero__bar'), PHONE = matchMedia('(max-width: 767.98px)');
+  if (hero && left && bar){
+    const MIN = 240;
+    let raf = 0;
+    const fit = () => {
+      raf = 0;
+      if (!PHONE.matches){ hero.classList.remove('is-fit'); hero.style.removeProperty('--fig-h'); return; }
+      hero.classList.add('is-fit');
+      const room = hero.getBoundingClientRect().bottom - bar.offsetHeight - left.getBoundingClientRect().bottom - 14;
+      if (room >= MIN) hero.style.setProperty('--fig-h', Math.min(room, 560) + 'px');
+      else { hero.classList.remove('is-fit'); hero.style.setProperty('--fig-h', MIN + 'px'); }
+    };
+    const later = () => { if (!raf) raf = requestAnimationFrame(fit); };
+    fit(); addEventListener('resize', later); PHONE.addEventListener?.('change', later);
+    document.fonts?.ready.then(later);
+    if ('ResizeObserver' in window) new ResizeObserver(later).observe(left);
+  }
+}
+
 /* ---------- sticky header: gets a soft backing once the page scrolls ---------- */
-/* ---------- dynamic island: the pill grows into the nav on hover (CSS), on click, or when focus moves into it ---------- */
+/* ---------- the running head: point at Work (or press it) and the line turns over onto the rooms ---------- */
 {
   const isl = $('#isl'), btn = $('#menuBtn'), WIDE = matchMedia('(min-width: 1200px)');
   if (isl && btn){
-    const set = on => { isl.classList.toggle('open', on); if (WIDE.matches) btn.setAttribute('aria-expanded', String(on)); };
-    // registered before the phone menu's handler: on desktop the click opens the island instead of the full-screen menu
-    btn.addEventListener('click', e => { if (!WIDE.matches) return; e.stopImmediatePropagation(); set(!isl.classList.contains('open')); });
-    isl.addEventListener('focusin', () => { if (WIDE.matches) btn.setAttribute('aria-expanded', 'true'); });
+    let hoverAt = 0, t;
+    const isOpen = () => isl.classList.contains('open');
+    const set = on => { clearTimeout(t); isl.classList.toggle('open', on); if (WIDE.matches) btn.setAttribute('aria-expanded', String(on)); mark(on ? isl.querySelector('.isl__room') : null); };
+    // on desktop the button opens the doors; on phones and tablets it opens the full-screen menu
+    const sync = () => { set(false); btn.setAttribute('aria-controls', WIDE.matches ? 'islIn' : 'navm'); btn.setAttribute('aria-expanded', 'false'); };
+    sync(); WIDE.addEventListener?.('change', sync);
+    // registered before the phone menu's handler, so on desktop the full-screen menu never sees the click
+    btn.addEventListener('click', e => {
+      if (!WIDE.matches) return;
+      e.stopImmediatePropagation();
+      if (isOpen() && performance.now() - hoverAt < 700) return;      // the pointer already opened it on the way to the click
+      set(!isOpen());
+      if (isOpen() && e.detail === 0) requestAnimationFrame(() => isl.querySelector('.isl__room')?.focus());   // keyboard: step into the rooms
+    });
+    isl.querySelectorAll('[data-pull]').forEach(p => {
+      p.addEventListener('pointerenter', e => {
+        if (!WIDE.matches || e.pointerType !== 'mouse' || isOpen()) return;
+        clearTimeout(t); t = setTimeout(() => { set(true); hoverAt = performance.now(); }, 70);
+      });
+      p.addEventListener('pointerleave', () => { if (!isOpen()) clearTimeout(t); });
+    });
+    isl.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') set(false); });
+    isl.addEventListener('click', e => { if (e.target.closest('.isl__room, .isl__links button, .isl__me')){ set(false); document.activeElement?.blur?.(); } });
     isl.addEventListener('focusout', e => { if (!isl.contains(e.relatedTarget)) set(false); });
-    isl.addEventListener('pointerleave', () => set(false));
-    isl.addEventListener('click', e => { if (e.target.closest('.isl__full button, .isl__links button')){ set(false); document.activeElement?.blur?.(); } });
     document.addEventListener('pointerdown', e => { if (!isl.contains(e.target)) set(false); });
-    addEventListener('keydown', e => { if (e.key === 'Escape' && isl.contains(document.activeElement)){ set(false); btn.focus(); } });
-    WIDE.addEventListener?.('change', () => { set(false); btn.setAttribute('aria-expanded', 'false'); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()){ set(false); btn.focus(); } });
+
+    // the gold rule: under the section in view, and under whatever the pointer is over.
+    // (function declarations, so set() can call them first; offsets, so the rooms' roll doesn't skew them)
+    function here(){ return ({ works: btn, home: isl.querySelector('.isl__links [data-go="home"]'), about: isl.querySelector('.isl__links [data-go="about"]') })[isl.dataset.at] || btn; }
+    function mark(el){
+      el = el || here();
+      if (!WIDE.matches || !el || !el.offsetWidth) return;
+      let x = 0;
+      for (let n = el; n && n !== isl; n = n.offsetParent) x += n.offsetLeft;
+      const inset = 14;
+      isl.style.setProperty('--ux', (x + inset) + 'px'); isl.style.setProperty('--uw', Math.max(8, el.offsetWidth - inset * 2) + 'px');
+      isl.classList.add('dz');
+    }
+    isl.addEventListener('pointerover', e => { const el = e.target.closest('.isl__links button:not(.isl__cta), .isl__room'); if (el) mark(el); });
+    isl.addEventListener('pointerleave', () => mark(isOpen() ? isl.querySelector('.isl__room') : null));
+    isl.addEventListener('focusin', e => { const el = e.target.closest('.isl__links button:not(.isl__cta), .isl__room'); if (el) mark(el); });
+    document.fonts?.ready.then(() => mark());
+
+    // the section in view (Home, Work or My story)
+    const secs = ['home', 'works', 'about'].map(id => document.getElementById(id)).filter(Boolean);
+    let raf = 0;
+    const spy = () => {
+      raf = 0;
+      const line = innerHeight * .45;
+      let at = secs[0]?.id || '';
+      for (const s of secs) if (s.getBoundingClientRect().top <= line) at = s.id;
+      if (isl.dataset.at !== at){ isl.dataset.at = at; if (!isOpen() && !isl.matches(':hover')) mark(); }
+    };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(spy); }, { passive: true });
+    addEventListener('resize', () => { spy(); mark(); }); spy();
   }
 }
 
@@ -438,6 +507,8 @@ bindHovers();
     const avail = cal.closest('.h1').getBoundingClientRect().width - fs * 0.25;
     const need = wEm * fs;
     if (need > avail) cal.style.fontSize = (fs * avail / need).toFixed(2) + 'px';
+    // the LinkedIn / GitHub buttons below sit centred under the calendar, so their row takes its width
+    $('.hero .ctas')?.style.setProperty('--cal-px', body.offsetWidth + 'px');
     // spiral rings + punched holes, spaced roughly every 0.62em
     const count = Math.max(5, Math.round((wEm - 0.64) / 0.7) + 1);
     rings.innerHTML = '<i></i>'.repeat(count);
@@ -1005,7 +1076,10 @@ const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
         setInfo(i);
         const w = Math.min(right - left, 22 * 16);
         dinfo.style.width = w + 'px';
-        dinfo.style.left = (left - wr.left + (right - left - w) / 2) + 'px';        // centred in the space of the faded doors
+        // set close beside the door it describes (on whichever side the space is), not adrift in the middle of that space
+        const near = 40, beforeDoor = right <= r.left + 1;
+        const x = beforeDoor ? Math.max(left, r.left - near - w) : Math.min(right - w, r.right + near);
+        dinfo.style.left = (x - wr.left) + 'px';
         dinfo.style.top = (r.top - wr.top + r.height * .5 - dinfo.offsetHeight / 2) + 'px';
         dinfo.classList.add('on');
       };

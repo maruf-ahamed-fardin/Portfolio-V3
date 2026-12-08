@@ -30,7 +30,7 @@ h1{font-size:clamp(44px,7vw,84px);font-weight:600;letter-spacing:-.025em;line-he
 
 /* ---------- stacked project cards ---------- */
 .stack{position:relative;padding-bottom:12vh}
-.card{position:sticky;top:calc(var(--nav-h,72px) + 16px + var(--i) * 14px);margin-bottom:6vh;border-radius:28px;background:var(--card);box-shadow:var(--shadow);
+.card{position:sticky;top:calc(var(--nav-h,72px) + 16px + var(--i) * 14px);margin-bottom:6vh;border-radius:12px;background:var(--card);box-shadow:var(--shadow);
   border:1px solid var(--card-line);transform-origin:50% 0;will-change:transform;overflow:hidden}
 .card__in{display:grid;gap:28px;padding:28px;min-height:min(calc(100vh - var(--nav-h,72px) - 120px),720px)}
 @media (min-width:900px){
@@ -94,7 +94,7 @@ html[data-mode="dark"] .stage::after{background:radial-gradient(closest-side,rgb
 .outro p{font-size:15px;color:rgba(var(--fg-rgb),.55);margin-bottom:18px}
 
 @media (max-width:899.98px){
-  .card{top:calc(var(--nav-h,64px) + 10px + var(--i) * 10px);border-radius:22px}
+  .card{top:calc(var(--nav-h,64px) + 10px + var(--i) * 10px);border-radius:12px}
   /* phones: each card fits one screen, desktop on top, the essentials below */
   .card__in{padding:16px 18px 20px;min-height:auto;gap:4px;max-height:calc(100svh - var(--nav-h,64px) - 40px)}
   .stage{order:-1;padding:4px 6% 18px}
