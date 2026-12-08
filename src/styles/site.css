@@ -806,7 +806,14 @@ html[data-mode="dark"] .story__when{color:#D9C6C6}
 .story__tail{position:sticky;display:block;top:50svh;width:2px;height:0;margin:0 auto}
 .story__tail::before{content:"";position:absolute;left:0;bottom:0;width:2px;height:300vh;background:var(--foreground)}
 .story__dot::before{display:none}
-.story.is-now .story__dot{background:#7FB069;box-shadow:0 0 0 .45rem rgba(127,176,105,.18)}
+/* the dot is a gold bead all the way down the line, and its glow keeps blinking, like a lamp left on */
+.story__dot,.story.is-now .story__dot{background:radial-gradient(circle at 35% 30%,#FCE7B8,#E2B468 45%,#B8893A);
+  box-shadow:0 0 0 .4rem rgba(226,180,104,.22),0 0 .9rem .2rem rgba(242,196,112,.7),0 0 2.4rem .6rem rgba(242,196,112,.35);
+  animation:dotGlow 1.6s ease-in-out infinite}
+@keyframes dotGlow{
+  0%,100%{box-shadow:0 0 0 .3rem rgba(226,180,104,.12),0 0 .3rem 0 rgba(242,196,112,.25),0 0 0 0 rgba(242,196,112,0)}
+  50%{box-shadow:0 0 0 .55rem rgba(226,180,104,.22),0 0 1.3rem .4rem rgba(242,196,112,.9),0 0 3.4rem 1rem rgba(242,196,112,.45)}}
+@media (prefers-reduced-motion:reduce){.story__dot,.story.is-now .story__dot{animation:none}}
 .ch{position:relative;padding:3rem 0;opacity:.52;transition:opacity .45s ease}
 html:not([data-mode="dark"]) .ch__b li{color:rgba(var(--fg-rgb),.9)}
 html:not([data-mode="dark"]) .ch__org{color:rgba(var(--fg-rgb),.82)}
@@ -826,14 +833,18 @@ html:not([data-mode="dark"]) .story__when{color:#5C4242}
   .story__pin{padding:0 0 1.5rem}
   .story__stage{grid-template-columns:1fr;gap:0}
   .story__clock{top:0;padding-top:calc(var(--hdr-h,4.4rem) + 1rem)!important;height:auto;margin:0 -1.25rem;padding:1.25rem 1.25rem .9rem;z-index:3;justify-content:flex-start;
-    background:#F4F1EE;border-bottom:1px solid rgba(26,24,24,.1);box-shadow:0 10px 16px -12px rgba(26,24,24,.25)}
-  html[data-mode="dark"] .story__clock{background:#171515;border-bottom-color:rgba(232,228,224,.08);box-shadow:0 10px 16px -12px rgba(0,0,0,.7)}
+    background:#F8F5F2;border-bottom:1px solid rgba(26,24,24,.08);box-shadow:none;
+    display:grid;grid-template-columns:auto 1fr;column-gap:1rem;align-items:end}
+  html[data-mode="dark"] .story__clock{background:#171515;border-bottom-color:rgba(232,228,224,.08);box-shadow:none}
+  .story__amb{display:none}
   .story__bg{display:none}
   .story__clock .eyebrow{display:none}
-  .story__h{margin-top:0;font-size:1.6rem}
-  .story__yr{margin-top:.35rem;font-size:clamp(3.4rem,17vw,4.5rem)}
-  .story__when{margin-top:.25rem;font-size:.6875rem}
-  .story__meter{margin-top:.5rem;font-size:.8125rem}
+  .story__h{grid-column:1/-1;margin-top:0;font-size:1.45rem}
+  .story__yr{grid-column:1;grid-row:2/4;margin:.3rem 0 0 -.04em;font-size:clamp(2.8rem,13vw,3.4rem);line-height:.9}
+  .story__when{grid-column:2;grid-row:2;align-self:end;margin:0;font-size:.625rem}
+  .story__meter{grid-column:2;grid-row:3;margin-top:.35rem;font-size:.75rem;gap:.45rem}
+  .story__meter .story__rw{width:.95rem;height:.95rem}
+  .story__bar{flex:1 1 auto}
   .story__line{padding-top:1rem;padding-bottom:6vh}
   .story__list{padding-left:2.1rem}
   .story__rail{left:.45rem}.story__dtrack,.story__ttrack{left:calc(.45rem + 1px - 1.25rem)}
