@@ -1076,7 +1076,10 @@ const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
         setInfo(i);
         const w = Math.min(right - left, 22 * 16);
         dinfo.style.width = w + 'px';
-        dinfo.style.left = (left - wr.left + (right - left - w) / 2) + 'px';        // centred in the space of the faded doors
+        // set close beside the door it describes (on whichever side the space is), not adrift in the middle of that space
+        const near = 40, beforeDoor = right <= r.left + 1;
+        const x = beforeDoor ? Math.max(left, r.left - near - w) : Math.min(right - w, r.right + near);
+        dinfo.style.left = (x - wr.left) + 'px';
         dinfo.style.top = (r.top - wr.top + r.height * .5 - dinfo.offsetHeight / 2) + 'px';
         dinfo.classList.add('on');
       };
