@@ -350,7 +350,7 @@ export function ToTop({ inRoom = false }: { inRoom?: boolean }) {
 }
 
 /* The phone menu: the doors as big tiles in their own colours, two quiet links, and Hire me
-   where the thumb already is. Its night panel is the footer's. */
+   where the thumb already is. A night panel in dark mode, warm paper in light. */
 function NavMenu() {
   return (
     <div className="navm" id="navm" role="dialog" aria-modal="true" aria-label="Menu" hidden>

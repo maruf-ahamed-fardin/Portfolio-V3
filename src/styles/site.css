@@ -1198,6 +1198,24 @@ html:not([data-mode="dark"]) .spill{mix-blend-mode:normal;background:linear-grad
 .navm :focus-visible{outline:2px solid rgba(238,233,227,.45);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.navm__bg .g,.navm__now i{animation:none}
   .navm__lbl,.navm__doors>li,.navm__links>li,.navm__bot{transform:none;transition:opacity .3s ease}}
+/* in light mode the menu is a sheet of warm paper; dark mode keeps the night panel */
+html:not([data-mode="dark"]) .navm{background:#EFEBE6;color:#1A1818}
+html:not([data-mode="dark"]) .navm__bg .g1{background:radial-gradient(closest-side,rgba(217,115,58,.16),transparent)}
+html:not([data-mode="dark"]) .navm__bg .g2{background:radial-gradient(closest-side,rgba(91,123,192,.12),transparent)}
+html:not([data-mode="dark"]) .navm__bg .g3{background:radial-gradient(closest-side,rgba(198,154,78,.14),transparent)}
+html:not([data-mode="dark"]) .navm__grain{opacity:.22;mix-blend-mode:multiply}
+html:not([data-mode="dark"]) .navm__x{border-color:rgba(26,24,24,.14);background:rgba(255,255,255,.55);color:#1A1818}
+html:not([data-mode="dark"]) .navm__x:hover{background:#fff}
+html:not([data-mode="dark"]) .navm__lbl{color:rgba(26,24,24,.5)}
+html:not([data-mode="dark"]) .navm__door{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(0,0,0,.06),0 14px 26px -18px rgba(40,30,20,.45)}
+html:not([data-mode="dark"]) .navm__link{border-color:rgba(26,24,24,.1);background:rgba(255,255,255,.55);color:#1A1818}
+html:not([data-mode="dark"]) .navm__link:hover{background:#fff}
+html:not([data-mode="dark"]) .navm__bot{border-top-color:rgba(26,24,24,.1)}
+html:not([data-mode="dark"]) .navm__now{color:rgba(26,24,24,.58)}
+html:not([data-mode="dark"]) .navm__now span{color:#1A1818}
+html:not([data-mode="dark"]) .navm__hire{background:#1A1818;color:#F4F0EC}
+html:not([data-mode="dark"]) .navm__hire:hover{background:#000}
+html:not([data-mode="dark"]) .navm :focus-visible{outline-color:rgba(26,24,24,.45)}
 /* the home button on the rail is a house with an arched door, the shape of the doors on the wall */
 .rail__it--home{padding:0 .85rem}
 .rail__it--home svg{display:block;width:1.125rem;height:1.125rem}
