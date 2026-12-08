@@ -248,76 +248,91 @@ html[data-mode="dark"] .md__leaf{background:var(--cd);box-shadow:inset 0 0 0 1px
   .clock__h{height:.55rem;transform:rotate(var(--hr,0deg))}
   .clock__m{height:.8rem;opacity:.85;transform:rotate(var(--mr,0deg))}
 }
-/* ---------- the dynamic island ----------
-   One black pill at the top centre: monogram, name, an "available" light. It grows (width and height on a spring)
-   into the doors as tiles and a row of links. The local time sits apart on the right in its own chip. */
-.hdr .hdr__in,.hdr.stuck .hdr__in{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:.75rem;height:4.5rem;padding-block:0}
+/* ---------- the running head: the header is set like the top line of a printed page ----------
+   No box. The name with its gold coin and an "Available" tag on the left, the links in the middle and an outlined
+   Contact on the right, all on one faint hairline. A gold rule
+   slides under the section in view and follows the pointer. Point at Work and the line turns over, like the hero
+   calendar's pages, onto the three rooms. */
+.hdr .hdr__in,.hdr.stuck .hdr__in{position:relative;display:flex;align-items:center;gap:1.5rem;height:4.5rem;padding-block:0}
 .hdr.stuck{background:none!important;box-shadow:none!important}
-.isl{--ib:#151313;--it:#EEE9E3;--iw:39rem;--ih:3rem;--ow:39rem;--oh:11.75rem;
-  position:absolute;left:50%;top:.75rem;translate:-50% 0;z-index:2;width:var(--iw);height:var(--ih);border-radius:1.5rem;overflow:hidden;
-  background:var(--ib);color:var(--it);
-  box-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 0 0 1px rgba(0,0,0,.25),0 22px 44px -22px rgba(20,14,12,.6);
-  transition:width .62s cubic-bezier(.32,1.25,.4,1),height .62s cubic-bezier(.32,1.25,.4,1),border-radius .5s cubic-bezier(.16,1,.3,1),box-shadow .4s ease}
-html[data-mode="dark"] .isl{--ib:#070606;box-shadow:0 0 0 1px rgba(255,255,255,.09),0 22px 44px -18px rgba(0,0,0,.85)}
-.isl__mini{position:absolute;inset:0 0 auto;height:var(--ih);display:flex;align-items:center;gap:.4rem;padding:0 .3rem 0 .4rem;font-size:.8125rem;font-weight:500;white-space:nowrap}
-.isl__me{display:flex;align-items:center;gap:.65rem;height:100%;padding-right:.55rem;color:inherit;cursor:pointer;border-radius:1.5rem}
-.isl__me:focus-visible{outline:2px solid rgba(238,233,227,.55);outline-offset:-3px}
-.isl__links{display:flex;align-items:center;gap:.1rem;margin-left:auto}
-.isl__links button{display:inline-flex;align-items:center;gap:.45rem;height:2.3rem;padding:0 .8rem;border-radius:999px;color:rgba(238,233,227,.75);font-size:.8125rem;font-weight:500;transition:background .25s,color .25s}
-.isl__links button svg{width:.95rem;height:.95rem}
-.isl__links button:hover,.isl__links button:focus-visible{background:rgba(255,255,255,.08);color:#fff;outline:none}
-.isl__mono{position:relative;display:grid;place-items:center;flex:none;width:2.2rem;height:2.2rem;border-radius:50%;
-  background:radial-gradient(120% 120% at 30% 25%,#E8C98F 0%,#C9A266 45%,#8A6A2C 100%);color:#1A1414;
-  font-family:'Fraunces',Georgia,serif;font-size:1.15rem;line-height:1;padding-bottom:.06em;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
-.isl__mono i{position:absolute;right:.5rem;bottom:.6rem;width:.18rem;height:.18rem;border-radius:50%;background:#1A1414}
-.isl__name{font-family:'Fraunces',Georgia,serif;font-size:1rem;font-weight:400;letter-spacing:-.01em}
-.isl__sep{width:1px;height:.95rem;background:rgba(238,233,227,.18)}
-.isl__ok{display:inline-flex;align-items:center;gap:.45rem;color:rgba(238,233,227,.72)}
-.isl__ok i{position:relative;width:.45rem;height:.45rem;border-radius:50%;background:#8FC77A}
-.isl__ok i::after{content:"";position:absolute;inset:0;border-radius:inherit;background:inherit;animation:railPing 2.4s var(--e-soft) infinite}
-.isl__burger{display:grid;gap:.2rem;margin-left:auto;padding-left:.35rem}
-.isl__burger i{display:block;width:.85rem;height:1.5px;border-radius:1px;background:rgba(238,233,227,.7);transition:transform .45s var(--e-spring),width .45s var(--e-spring)}
-.isl__burger i+i{width:.55rem}
+.isl{--ink:#1A1818;--soft:rgba(26,24,24,.56);--line:rgba(26,24,24,.1);--gold:#B8893A;--haze:rgba(236,232,227,.72);--roll:.7s cubic-bezier(.5,.05,.2,1);
+  position:relative;flex:1;min-width:0;z-index:2;perspective:40rem;color:var(--ink);font-size:.8125rem;font-weight:500;white-space:nowrap}
+html[data-mode="dark"] .isl{--ink:#EEE9E3;--soft:rgba(238,233,227,.56);--line:rgba(238,233,227,.1);--gold:#D9B678;--haze:rgba(26,24,24,.66)}
+/* a soft haze behind it so it reads over anything, with no edge; and the hairline it all sits on */
+.isl::before{content:"";position:absolute;inset:-1rem -2rem;z-index:-1;pointer-events:none;background:var(--haze);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  -webkit-mask:radial-gradient(closest-side,#000 60%,transparent);mask:radial-gradient(closest-side,#000 60%,transparent)}
+.isl::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--line) 8%,var(--line) 92%,transparent)}
+.isl__stand,.isl__rings,.isl__holes,.isl__rear,.isl__shade{display:none}
+.isl__pad{position:relative;transform-style:preserve-3d}
 
-.isl__full{position:absolute;left:.55rem;right:.55rem;top:calc(var(--ih) + .3rem);bottom:.55rem;display:flex;flex-direction:column;gap:.5rem;
-  opacity:0;transform:translateY(-.4rem) scale(.98);transform-origin:50% 0;pointer-events:none;transition:opacity .2s ease,transform .45s cubic-bezier(.16,1,.3,1)}
-.isl__doors{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:.5rem;flex:1;margin:0;padding:0;list-style:none}
-.isl__doors li{display:flex;opacity:0;transform:translateY(.5rem);transition:opacity .3s ease,transform .55s cubic-bezier(.16,1,.3,1)}
-.isl__door{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:.15rem;width:100%;padding:.8rem .85rem;
-  border-radius:1.05rem;text-align:left;color:var(--t);
-  background:repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 1px,transparent 1px 9px),linear-gradient(160deg,rgba(255,255,255,.1),rgba(0,0,0,.18)),var(--c);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.12);transition:transform .5s var(--e-spring),box-shadow .35s ease}
-.isl__door:hover,.isl__door:focus-visible{transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 14px 24px -14px rgba(0,0,0,.8)}
-.isl__door:focus-visible{outline:2px solid rgba(238,233,227,.6);outline-offset:2px}
-.isl__door small{font-size:.6875rem;letter-spacing:.02em;opacity:.68}
-.isl__door b{font-size:1.125rem;font-weight:600;letter-spacing:-.01em}
-.isl__arch{position:absolute;right:.8rem;top:.75rem;width:1.35rem;height:1.9rem;border-radius:.7rem .7rem .12rem .12rem;border:1.5px solid rgba(255,255,255,.2);
-  transition:background .4s ease,border-color .4s ease,box-shadow .4s ease}
-.isl__door:hover .isl__arch,.isl__door:focus-visible .isl__arch{border-color:rgba(255,221,150,.7);background:radial-gradient(120% 90% at 30% 75%,rgba(255,236,190,.9),rgba(242,203,126,.55) 60%,rgba(214,163,80,.3));
-  box-shadow:0 0 18px rgba(255,210,130,.35)}
-.isl .isl__cta{gap:.5rem;padding:0 .8rem 0 .9rem;background:#EEE9E3;color:#151313}
-.isl .isl__cta:hover,.isl .isl__cta:focus-visible{background:#fff;color:#151313}
-.isl__cta i{width:.42rem;height:.42rem;border-radius:50%;background:#5FA052}
-.isl__cta svg{width:.9rem!important;height:.9rem!important;transition:transform .45s var(--e-spring)}
-.isl__cta:hover svg{transform:rotate(45deg)}
+/* the line of words; it turns over onto the rooms */
+.isl__leaf{position:relative;transform-origin:50% 0;transition:transform var(--roll),opacity .35s ease,visibility 0s}
+.isl.open .isl__leaf{transform:translateY(-.4rem) rotateX(70deg);opacity:0;visibility:hidden;transition:transform var(--roll),opacity .3s ease,visibility 0s .7s}
+.isl__face{display:flex;align-items:center;gap:1.1rem;height:3.25rem}
 
-/* open: hover (with a real pointer), focus inside, or a click */
-@media (min-width:1200px){
-  .isl.open,.isl:focus-within{width:var(--ow);height:var(--oh);border-radius:1.85rem}
-  @media (hover:hover) and (pointer:fine){ .isl:hover{width:var(--ow);height:var(--oh);border-radius:1.85rem} }
-  .isl.open .isl__full,.isl:focus-within .isl__full{opacity:1;transform:none;pointer-events:auto;transition-delay:.12s,.05s}
-  .isl.open .isl__doors li,.isl:focus-within .isl__doors li{opacity:1;transform:none;transition-delay:calc(.14s + var(--k) * .05s)}
-  .isl.open .isl__burger i,.isl:focus-within .isl__burger i{width:.85rem}
-  .isl.open .isl__burger i:first-child,.isl:focus-within .isl__burger i:first-child{transform:translateY(.17rem) rotate(45deg)}
-  .isl.open .isl__burger i+i,.isl:focus-within .isl__burger i+i{transform:translateY(-.17rem) rotate(-45deg)}
-  @media (hover:hover) and (pointer:fine){
-    .isl:hover .isl__full{opacity:1;transform:none;pointer-events:auto;transition-delay:.12s,.05s}
-    .isl:hover .isl__doors li{opacity:1;transform:none;transition-delay:calc(.14s + var(--k) * .05s)}
-    .isl:hover .isl__burger i{width:.85rem}
-    .isl:hover .isl__burger i:first-child{transform:translateY(.17rem) rotate(45deg)}
-    .isl:hover .isl__burger i+i{transform:translateY(-.17rem) rotate(-45deg)}
-  }
-}
+.isl__me{display:flex;align-items:center;gap:.6rem;height:2.4rem;border-radius:999px;color:inherit}
+.isl__me:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.isl__mono{position:relative;display:grid;place-items:center;flex:none;width:1.8rem;height:1.8rem;border-radius:50%;
+  background:#1A1818;color:#F4F0EC;
+  font-family:'Fraunces',Georgia,serif;font-size:.95rem;line-height:1;padding-bottom:.06em;box-shadow:none;
+  transition:transform .6s var(--e-spring)}
+/* a quiet ink seal; its full stop is the one touch of gold, like the one after "Ashek." in the hero */
+.isl__mono i{position:absolute;right:.4rem;bottom:.48rem;width:.14rem;height:.14rem;border-radius:50%;background:#C9A266}
+html[data-mode="dark"] .isl__mono{background:#E8E4E0;color:#1A1818}
+.isl__me:hover .isl__mono{transform:rotate(-12deg) scale(1.06)}
+.isl__name{font-family:'Fraunces',Georgia,serif;font-size:1.1875rem;font-weight:430;letter-spacing:-.02em}
+.isl__ok{display:inline-flex;align-items:center;gap:.5rem;padding-left:1.1rem;border-left:1px solid var(--line);height:1.1rem;
+  font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.625rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.isl__ok>i{position:relative;flex:none;width:.4rem;height:.4rem;border-radius:50%;background:#7DB868}
+.isl__ok>i::after{content:"";position:absolute;inset:0;border-radius:inherit;background:inherit;animation:railPing 2.4s var(--e-soft) infinite}
+
+.isl__links{flex:1;display:flex;align-items:center;gap:.25rem}
+.isl__links>button:first-child{margin-left:auto}
+.isl__links button{position:relative;display:inline-flex;align-items:center;gap:.35rem;height:2.3rem;padding:0 .9rem;border-radius:999px;color:var(--soft);
+  transition:color .25s ease,background .25s ease,box-shadow .25s ease}
+.isl__links button:hover,.isl__links button:focus-visible{color:var(--ink);outline:none}
+.isl__links button:focus-visible{box-shadow:inset 0 0 0 1.5px var(--gold)}
+.isl[data-at="home"] .isl__links [data-go="home"],.isl[data-at="about"] .isl__links [data-go="about"]{color:var(--ink)}
+.isl__work{font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:1.0625rem;font-weight:400;color:var(--gold);font-variation-settings:'SOFT' 100,'WONK' 1}
+.isl__menu{display:none}
+.isl__chev{width:.75rem!important;height:.75rem!important;color:var(--gold);transition:transform .5s var(--e-spring)}
+.isl__pull:hover .isl__chev,.isl__pull:focus-visible .isl__chev{transform:translateY(-2px)}
+.isl .isl__cta{gap:.5rem;margin-left:auto;padding:0 1rem;height:2.25rem;color:var(--ink);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 55%,transparent)}
+.isl .isl__cta:hover,.isl .isl__cta:focus-visible{background:color-mix(in srgb,var(--gold) 12%,transparent);box-shadow:inset 0 0 0 1px var(--gold)}
+.isl .isl__cta:active{transform:scale(.97)}
+.isl__cta i{width:.38rem;height:.38rem;border-radius:50%;background:#7DB868;box-shadow:0 0 0 3px rgba(125,184,104,.18)}
+.isl__cta svg{width:.85rem!important;height:.85rem!important;color:var(--gold);transition:transform .45s var(--e-spring)}
+.isl__cta:hover svg,.isl__cta:focus-visible svg{transform:rotate(45deg)}
+
+/* the gold rule under where you are: it slides to whatever the pointer is over */
+.isl__ink{position:absolute;z-index:1;left:0;bottom:-.5px;height:2px;width:var(--uw,0);translate:var(--ux,0) 0;border-radius:2px;background:var(--gold);
+  pointer-events:none;opacity:0;transition:translate .55s var(--e-spring),width .55s var(--e-spring),opacity .3s ease}
+.isl.dz .isl__ink{opacity:1}
+
+/* the rooms, rolling up from below as the line rolls away */
+.isl__under{position:absolute;inset:0;display:flex;align-items:center;gap:1.5rem;
+  transform-origin:50% 100%;transform:translateY(.4rem) rotateX(-70deg);opacity:0;visibility:hidden;
+  transition:transform var(--roll),opacity .3s ease,visibility 0s .7s}
+.isl.open .isl__under{transform:none;opacity:1;visibility:visible;transition:transform var(--roll),opacity .4s ease .1s,visibility 0s}
+.isl__rlbl{font-family:'Fraunces',Georgia,serif;font-size:1.1875rem;color:var(--soft)}
+.isl__rlbl em{font-style:italic;color:var(--gold);font-variation-settings:'SOFT' 100,'WONK' 1}
+.isl__rooms{flex:1;display:flex;align-items:center;justify-content:center;gap:2rem;margin:0;padding:0;list-style:none}
+.isl__rooms li{display:flex;opacity:0;transform:translateY(.3rem);transition:opacity .25s ease,transform .5s var(--e-soft)}
+.isl.open .isl__rooms li{opacity:1;transform:none;transition-delay:calc(.25s + var(--k) * .07s)}
+.isl__room{display:flex;align-items:center;gap:.55rem;height:2.4rem;padding:0 .9rem;border-radius:999px;color:var(--ink);font-size:.875rem;font-weight:600}
+.isl__room:focus-visible{outline:none;box-shadow:inset 0 0 0 1.5px var(--gold)}
+.isl__no{font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:400;font-size:.8125rem;color:var(--gold)}
+/* each room is a tiny doorway: point at it and its door swings open onto warm light */
+.isl__arch{position:relative;flex:none;overflow:hidden;width:.9rem;height:1.3rem;border-radius:.45rem .45rem .08rem .08rem;
+  background:radial-gradient(120% 90% at 50% 85%,#FFF6DE,#F4CF84 60%,#C8913E);box-shadow:0 0 0 1px rgba(26,24,24,.2)}
+.isl__arch::before{content:"";position:absolute;inset:0;transform-origin:0 50%;
+  background:linear-gradient(90deg,rgba(255,255,255,.1),rgba(0,0,0,.22)),var(--c);transition:transform .6s var(--e-spring)}
+.isl__arch::after{content:"";position:absolute;right:.18rem;top:55%;width:.12rem;height:.12rem;border-radius:50%;background:#E9C27A;transition:opacity .2s ease}
+.isl__room:hover .isl__arch::before,.isl__room:focus-visible .isl__arch::before{transform:perspective(2.5rem) rotateY(-70deg)}
+.isl__room:hover .isl__arch::after,.isl__room:focus-visible .isl__arch::after{opacity:0}
 
 /* the local time: its own chip on the right */
 .hdr__time{height:2.75rem;padding:0 1rem 0 .35rem;border-radius:999px;gap:.6rem;background:var(--rail-bg);border:1px solid var(--chip-line);
@@ -326,20 +341,23 @@ html[data-mode="dark"] .isl{--ib:#070606;box-shadow:0 0 0 1px rgba(255,255,255,.
 .hdr.stuck .hdr__time{background:var(--rail-bg-s)}
 .hdr .hdr__time .clock__face{display:block;width:2.05rem;height:2.05rem}
 .hdr .hdr__time .clock__lbl{display:none}
-@media (min-width:1200px) and (max-width:1439.98px){.hdr__time .clock__date{display:none}.hdr__time .clock__ds{display:inline}}
+@media (min-width:1200px){.hdr__time .clock__date{display:none}.hdr__time .clock__ds{display:inline}}
 
-/* phones and tablets: the pill sits on the left and opens the full-screen menu; the time stays on the right */
+/* phones and tablets: the name and a Menu button, which opens the full-screen menu; the time keeps its chip */
 @media (max-width:1199.98px){
-  .hdr .hdr__in,.hdr.stuck .hdr__in{justify-content:space-between;height:4rem}
-  .isl{position:relative;left:auto;top:auto;translate:none;width:auto;--ih:2.75rem}
-  .isl__mini{position:relative;padding-right:.3rem}
-  .isl__full,.isl__links,.isl__sep--links{display:none}
+  .hdr .hdr__in,.hdr.stuck .hdr__in{gap:.75rem;height:4.5rem}
+  .isl::before{inset:-.6rem -1rem}
+  .isl__under,.isl__ok,.isl__ink,.isl__links>button:not(.isl__pull),.isl__work,.isl__chev{display:none}
+  .isl__face{height:3rem}
+  .isl__menu{display:inline}
+  .isl .isl__pull{height:2.2rem;padding:0 1rem;color:var(--ink);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 55%,transparent)}
+  .isl__name{font-size:1.0625rem}
   .hdr__time{height:2.5rem;padding:0 .9rem;font-size:.8125rem}
   .hdr .hdr__time .clock__face{display:none}
 }
-@media (max-width:519.98px){.isl__ok span,.isl__sep{display:none}.isl__mini{gap:.55rem}}
+@media (max-width:419.98px){.isl__face{gap:.75rem}.isl__name{font-size:1rem}.isl .isl__pull{padding:0 .85rem}.hdr__time{padding:0 .75rem}}
 @media (max-width:359.98px){.isl__name{display:none}}
-@media (prefers-reduced-motion:reduce){.isl,.isl__full,.isl__doors li{transition:none}.isl__ok i::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.isl__leaf,.isl__under,.isl__ink,.isl__rooms li,.isl__arch::before,.isl__mono{transition:none}.isl__ok>i::after{animation:none}}
 
 @media (prefers-reduced-motion:reduce){.rail__lens,.md__leaf,.md__glow,.clock__face i{transition:none}.rail__dot::after{animation:none}}
 

@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- home and rooms use separate root layouts, so these links load a full page on purpose */
 import type { CSSProperties } from "react";
-import { cardStats, hire, heroBar, person, rooms, skills, story } from "@/data/site";
+import { cardStats, hire, heroBar, person, skills, story } from "@/data/site";
 import { CopyEmail, DhakaClockFace, DhakaStatus, DhakaTime, FooterFx, MessageForm } from "./FooterContact";
 import { ArrowRight, ArrowUp, ArrowUpRight, Close, Close2, GitHubIcon, HomeIcon, LinkedInIcon, Rewind, Ring, Spark } from "./icons";
 
@@ -37,46 +37,61 @@ function Loader() {
 }
 
 
-/* Primary nav: a dynamic island. One small black pill at the top centre shows who and whether he's free; point at it
-   (or click, or tab into it) and it grows into the doors as tiles, with Home, My story and Contact underneath.
-   On phones the pill opens the full-screen menu instead. The local time sits apart, in its own chip on the right. */
+/* Primary nav: a little spiral-bound pad, a sibling of the flip calendar in the hero: the same cardstock, the same
+   wire rings and punched holes, the same black stand behind it. Its top page holds who he is and the links. Point at
+   "Work" (or click it, or press Enter on it) and that page flips up over the rings the way the calendar turns, onto the
+   page underneath: the rooms, each a little door that swings open as you point at it.
+   On phones the pad keeps just the name and a Menu button that opens the full-screen menu. */
+
+const RINGS = 16;
+const Holes = () => <span className="isl__holes" aria-hidden="true">{Array.from({ length: RINGS }, (_, k) => <i key={k} />)}</span>;
+
 function Header() {
   return (
     <header className="hdr rv">
       <div className="shell hdr__in">
         <div className="isl" id="isl">
-          <div className="isl__mini">
-            <button className="isl__me" id="menuBtn" aria-expanded="false" aria-controls="navm" aria-label="Menu: my work">
-              <span className="isl__mono" aria-hidden="true">{person.name[0]}<i /></span>
-              <span className="isl__name">{person.name}</span>
-              <span className="isl__sep" aria-hidden="true" />
-              <span className="isl__ok"><i aria-hidden="true" /><span>Available</span></span>
-              <span className="isl__burger" aria-hidden="true"><i /><i /></span>
-            </button>
-            <span className="isl__sep isl__sep--links" aria-hidden="true" />
-            <div className="isl__links">
-              <button data-go="home"><HomeIcon />Home</button>
-              <button data-go="about"><Rewind />My story</button>
-              <button className="isl__cta" data-contact=""><i aria-hidden="true" />Contact<ArrowUpRight /></button>
-            </div>
-          </div>
-          <nav className="isl__full" aria-label="Primary">
-            <ul className="isl__doors" style={css({ "--n": skills.length })}>
-              {skills.map((s, i) => {
-                const room = rooms[s.slug];
-                const n = "projects" in room ? room.projects.length : 0;
-                return (
-                  <li key={s.slug} style={css({ "--c": s.door, "--t": s.text, "--k": i })}>
-                    <button className="isl__door" data-door={String(i)}>
+          <span className="isl__stand" aria-hidden="true" />
+          <div className="isl__pad">
+            <nav className="isl__under" id="islIn" aria-label="Rooms">
+              <Holes />
+              <span className="isl__rlbl" aria-hidden="true">The <em>rooms</em></span>
+              <ul className="isl__rooms">
+                {skills.map((s, i) => (
+                  <li key={s.slug} style={css({ "--c": s.door, "--k": i })}>
+                    <button className="isl__room" data-door={String(i)}>
                       <i className="isl__arch" aria-hidden="true" />
-                      <small>Room {String(i + 1).padStart(2, "0")} · {n} {room.device === "phone" ? "apps" : "projects"}</small>
-                      <b>{s.short}<span className="sr-only">{s.title.startsWith(s.short) ? s.title.slice(s.short.length) : `, ${s.title}`}</span></b>
+                      <span className="isl__no" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                      <span>{s.short}<span className="sr-only">{s.title.startsWith(s.short) ? s.title.slice(s.short.length) : `, ${s.title}`}</span></span>
                     </button>
                   </li>
-                );
-              })}
-            </ul>
-          </nav>
+                ))}
+              </ul>
+              <span className="isl__shade" aria-hidden="true" />
+            </nav>
+            <div className="isl__leaf">
+              <div className="isl__face">
+                <Holes />
+                <button className="isl__me" data-go="home" aria-label={`${person.name}, back to the top`}>
+                  <span className="isl__mono" aria-hidden="true">{person.name[0]}<i /></span>
+                  <span className="isl__name">{person.name}</span>
+                </button>
+                <span className="isl__ok"><i aria-hidden="true" /><span>Available</span></span>
+                <div className="isl__links">
+                  <button className="isl__pull" id="menuBtn" data-pull="" aria-expanded="false" aria-controls="navm">
+                    <span className="isl__work">Work</span><span className="isl__menu">Menu</span>
+                    <svg className="isl__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 14l5-5 5 5" /></svg>
+                  </button>
+                  <button data-go="home">Home</button>
+                  <button data-go="about">My story</button>
+                  <button className="isl__cta" data-contact=""><i aria-hidden="true" />Contact<ArrowUpRight /></button>
+                </div>
+              </div>
+              <div className="isl__rear" aria-hidden="true"><Holes /></div>
+            </div>
+          </div>
+          <span className="isl__rings" aria-hidden="true">{Array.from({ length: RINGS }, (_, k) => <i key={k} />)}</span>
+          <span className="isl__ink" aria-hidden="true" />
         </div>
         <div className="chip clock hdr__time" aria-label="Local time">
           <span className="clock__face" aria-hidden="true"><i className="clock__h" /><i className="clock__m" /></span>
