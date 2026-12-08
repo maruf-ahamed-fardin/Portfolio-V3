@@ -484,6 +484,8 @@ bindHovers();
     const avail = cal.closest('.h1').getBoundingClientRect().width - fs * 0.25;
     const need = wEm * fs;
     if (need > avail) cal.style.fontSize = (fs * avail / need).toFixed(2) + 'px';
+    // the LinkedIn / GitHub buttons below sit centred under the calendar, so their row takes its width
+    $('.hero .ctas')?.style.setProperty('--cal-px', body.offsetWidth + 'px');
     // spiral rings + punched holes, spaced roughly every 0.62em
     const count = Math.max(5, Math.round((wEm - 0.64) / 0.7) + 1);
     rings.innerHTML = '<i></i>'.repeat(count);

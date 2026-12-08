@@ -629,6 +629,7 @@ html:not([data-mode="dark"]) .holo__x:hover{background:rgba(255,255,255,.9)}
 .stars{display:flex;gap:.1rem;color:var(--accent);font-size:1rem}
 .rating p{font-size:.875rem;font-weight:500;color:rgba(var(--fg-rgb),.7)}
 .ctas{display:flex;flex-wrap:wrap;gap:.75rem}
+.hero .ctas{width:var(--cal-px,auto);max-width:100%;justify-content:center}
 
 /* pill button */
 .pill{display:inline-block;border-radius:9999px}
