@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spotlight background concepts · Ashek Rabbani</title>
+<style>
+@font-face{font-family:Onest;src:url(../public/fonts/onest-latin.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Fraunces;src:url(../public/fonts/fraunces-latin.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Fraunces;src:url(../public/fonts/fraunces-italic-latin.woff2) format('woff2');font-style:italic;font-weight:100 900;font-display:swap}
+
+:root{--page:#E8E4E0;--fg:#1A1818;--rgb:26,24,24;--line:rgba(26,24,24,.12);--muted:rgba(26,24,24,.58);--accent:#6B4F4F;
+  --door:#22304a;--gold:#B8893A;--brass:#C29A5C;--serif:'Fraunces',Georgia,serif;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;color-scheme:light}
+html[data-mode=dark]{--page:#1A1818;--fg:#E8E4E0;--rgb:232,228,224;--line:rgba(232,228,224,.12);--muted:rgba(232,228,224,.58);--accent:#D9C6C6;--gold:#D9B678;--brass:#D6B477;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--page);transition:background .4s}
+body{margin:0 0 8rem;font-family:'Onest',ui-sans-serif,system-ui,sans-serif;color:var(--fg);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+
+/* ---------- the mockup page ---------- */
+.top{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 2rem;
+  background:color-mix(in srgb,var(--page) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top h1{font-size:1rem;font-weight:600;letter-spacing:-.01em}.top h1 span{color:var(--muted);font-weight:400}
+.mode{display:inline-flex;padding:.25rem;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line)}
+.mode button{height:2rem;padding:0 .9rem;border-radius:999px;font-size:.8125rem;font-weight:500;color:var(--muted)}
+html:not([data-mode=dark]) .mode [data-m=light],html[data-mode=dark] .mode [data-m=dark]{background:var(--fg);color:var(--page)}
+.demo{padding:4.5rem 1.25rem 0}
+.demo__h{display:flex;align-items:baseline;gap:1rem;max-width:80rem;margin:0 auto 1.5rem}
+.demo__h .n{font-size:.8125rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.demo__h h2{font-size:1.25rem;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.demo__h p{font-size:.875rem;line-height:1.5;color:var(--muted);margin-left:auto;max-width:42rem;text-align:right}
+
+/* ---------- the card as it is today: only its background changes below ---------- */
+.card{position:relative;isolation:isolate;max-width:80rem;margin:0 auto;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--bgc,#F3F0EC)}
+html[data-mode=dark] .card{--bgc:#232020}
+.card__in{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:40px;min-height:620px;padding:48px 52px}
+.bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.meta{margin-bottom:22px;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.card h2{font-family:var(--serif);font-size:52px;font-weight:420;letter-spacing:-.025em;line-height:1;margin-bottom:10px}
+.sub{font-size:15px;font-weight:500;color:rgba(var(--rgb),.7);margin-bottom:22px}
+.desc{font-size:16px;line-height:1.6;color:rgba(var(--rgb),.75);max-width:44ch;margin-bottom:26px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.tags li{padding:7px 12px;border-radius:999px;border:1px solid rgba(var(--rgb),.14);font-size:13px;font-weight:500;color:rgba(var(--rgb),.8)}
+.note{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:rgba(var(--rgb),.68)}
+.note::before{content:"";width:7px;height:7px;border-radius:50%;background:#7a8670}
+.stage{position:relative;perspective:1900px;perspective-origin:50% 40%;padding:10px 0 28px}
+.mon{position:relative;transform-style:preserve-3d;transform:rotateY(-17deg) rotateX(4deg);margin-inline:auto;width:100%;max-width:640px;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.card:hover .mon{transform:rotateY(-12deg) rotateX(3deg)}
+.mon__body{position:relative;transform-style:preserve-3d;padding:11px;border-radius:19px;background:linear-gradient(160deg,#2a2828,#0d0c0c 60%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 1px 0 rgba(255,255,255,.12)}
+.mon__body::before{content:"";position:absolute;top:10px;bottom:10px;right:0;width:22px;transform-origin:100% 50%;transform:rotateY(-90deg);background:linear-gradient(180deg,#bdb9b5,#8d8985 50%,#6f6b68);border-radius:0 6px 6px 0}
+.mon__screen{position:relative;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:#000;transform:translateZ(.5px)}
+.mon__screen img{width:100%;height:100%;object-fit:cover}
+.mon__screen::after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.04) 28%,transparent 42%),linear-gradient(0deg,rgba(0,0,0,.12),transparent 30%)}
+.mon__neck{width:15%;height:72px;margin:-2px auto 0;transform:translateZ(-30px);background:linear-gradient(90deg,#8e8a86,#d9d5d0 45%,#b7b2ad 60%,#7e7a76);clip-path:polygon(8% 0,92% 0,100% 100%,0 100%)}
+.mon__foot{width:36%;height:12px;margin:0 auto;border-radius:3px 3px 8px 8px;transform:translateZ(-30px);background:linear-gradient(180deg,#e5e1dc,#a9a49f);box-shadow:0 1px 0 rgba(255,255,255,.5) inset}
+.stage::after{content:"";position:absolute;left:18%;right:18%;bottom:14px;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.35),transparent);filter:blur(6px);z-index:-1}
+html[data-mode=dark] .stage::after{background:radial-gradient(closest-side,rgba(0,0,0,.8),transparent)}
+
+/* ---------- the spotlight stage, as on the site; every concept below only changes what it falls on ---------- */
+.card{--wall:#D6CEC3;--beam:rgba(255,252,244,.95);--beam2:rgba(255,248,234,.5);--poolc:rgba(255,252,244,.95);--vig:rgba(60,45,30,.14);--lamp:#1a1818;
+  background:radial-gradient(70% 90% at 70% 60%,transparent,var(--vig)),var(--wall)}
+.card .bg{overflow:hidden}
+.cone{position:absolute;z-index:1;left:70%;top:-6%;width:760px;height:112%;translate:-50% 0;filter:blur(16px)}
+.cone b{position:absolute;inset:0;clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);background:linear-gradient(180deg,var(--beam),var(--beam2) 60%,transparent)}
+.pool{position:absolute;z-index:1;left:70%;bottom:1%;width:700px;height:120px;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,var(--poolc),transparent)}
+.lamp{position:absolute;z-index:2;left:70%;top:0;width:70px;height:12px;translate:-50% 0;border-radius:0 0 40px 40px;background:var(--lamp)}
+/* on a dark wall the words turn light */
+.card.night{--rgb:238,233,227;--accent:var(--gold);color:#EEE9E3}
+.card.night .meta{color:var(--gold)}
+.card.night .note::before{background:#8FC77A}
+
+/* 01 · The room's own colour: the wall is painted in this room's door colour, deep and velvety */
+.s1{--wall:#1E2A42;--vig:rgba(0,0,0,.45);--beam:rgba(255,236,200,.42);--beam2:rgba(255,236,200,.14);--poolc:rgba(255,236,200,.3);--lamp:#0c0f17}
+.s1 .bg::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 2px,transparent 2px 5px)}
+html[data-mode=dark] .s1{--wall:#151d2f}
+
+/* 02 · Oxblood theatre: wine-red velvet with soft curtain folds; the light is warm gold */
+.s2{--wall:#4A1D22;--vig:rgba(0,0,0,.5);--beam:rgba(255,226,170,.42);--beam2:rgba(255,226,170,.12);--poolc:rgba(255,226,170,.3);--lamp:#160809}
+.s2 .bg::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0,rgba(255,255,255,.03) 46px,rgba(0,0,0,.18) 92px);mix-blend-mode:multiply}
+html[data-mode=dark] .s2{--wall:#38151a}
+
+/* 03 · Gallery white: a bright, cool museum wall; the light is whiter than the wall around it */
+.s3{--wall:#E9E8E4;--vig:rgba(40,40,40,.1);--beam:rgba(255,255,255,1);--beam2:rgba(255,255,255,.6);--poolc:rgba(255,255,255,1)}
+html[data-mode=dark] .s3{--wall:#1C1C1D;--vig:rgba(0,0,0,.45);--beam:rgba(235,238,245,.2);--beam2:rgba(235,238,245,.07);--poolc:rgba(235,238,245,.16);--lamp:#2c2c2e}
+
+/* 04 · Terracotta plaster: warm clay limewash, faintly mottled like a real hand-trowelled wall */
+.s4{--wall:#C48A6A;--vig:rgba(80,30,10,.22);--beam:rgba(255,238,215,.8);--beam2:rgba(255,232,205,.35);--poolc:rgba(255,236,212,.75);--lamp:#3a1a0e}
+.s4 .bg::after{content:"";position:absolute;inset:0;opacity:.5;mix-blend-mode:soft-light;
+  background:radial-gradient(40% 30% at 20% 30%,rgba(255,255,255,.5),transparent),radial-gradient(30% 40% at 45% 80%,rgba(0,0,0,.25),transparent),radial-gradient(35% 30% at 90% 15%,rgba(255,255,255,.4),transparent),radial-gradient(25% 30% at 10% 85%,rgba(0,0,0,.2),transparent)}
+html[data-mode=dark] .s4{--wall:#5A3122;--vig:rgba(0,0,0,.45);--beam:rgba(255,220,180,.3);--beam2:rgba(255,220,180,.1);--poolc:rgba(255,220,180,.24)}
+html[data-mode=dark] .s4.card{--rgb:238,233,227;color:#EEE9E3}
+
+/* 05 · Sage studio: a muted grey-green, calm and botanical; the light stays warm */
+.s5{--wall:#A3AB93;--vig:rgba(30,40,20,.2);--beam:rgba(255,250,235,.85);--beam2:rgba(255,248,230,.4);--poolc:rgba(255,250,235,.8);--lamp:#1f241a}
+html[data-mode=dark] .s5{--wall:#2A3026;--vig:rgba(0,0,0,.45);--beam:rgba(255,240,205,.24);--beam2:rgba(255,240,205,.08);--poolc:rgba(255,240,205,.2)}
+html[data-mode=dark] .s5.card{--rgb:238,233,227;color:#EEE9E3}
+
+/* 06 · Midnight: deep ink blue, the light turned cool like moonlight through a skylight */
+.s6{--wall:#0E1422;--vig:rgba(0,0,0,.5);--beam:rgba(200,215,255,.28);--beam2:rgba(200,215,255,.08);--poolc:rgba(200,215,255,.2);--lamp:#05070d}
+.s6 .bg::before{content:"";position:absolute;inset:0;background:radial-gradient(1px 1px at 12% 20%,rgba(255,255,255,.5),transparent),radial-gradient(1px 1px at 28% 72%,rgba(255,255,255,.35),transparent),radial-gradient(1px 1px at 44% 14%,rgba(255,255,255,.4),transparent),radial-gradient(1px 1px at 8% 60%,rgba(255,255,255,.3),transparent),radial-gradient(1px 1px at 36% 42%,rgba(255,255,255,.25),transparent)}
+
+/* 07 · Champagne: a pale brass wall with a soft metallic sheen; the light makes it glow */
+.s7{--wall:#D9C7A0;--vig:rgba(90,65,20,.22);--beam:rgba(255,250,232,.9);--beam2:rgba(255,246,222,.45);--poolc:rgba(255,250,232,.9);--lamp:#3a2a10}
+.s7 .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.25) 45%,transparent 60%);mix-blend-mode:soft-light}
+html[data-mode=dark] .s7{--wall:#3A3021;--vig:rgba(0,0,0,.45);--beam:rgba(255,228,170,.3);--beam2:rgba(255,228,170,.1);--poolc:rgba(255,228,170,.24)}
+html[data-mode=dark] .s7.card{--rgb:238,233,227;color:#EEE9E3}
+
+/* 08 · Concrete: raw cast concrete with its fine grain and shuttering lines; industrial and calm */
+.s8{--wall:#B9B4AC;--vig:rgba(20,20,20,.2);--beam:rgba(255,253,248,.85);--beam2:rgba(255,252,246,.4);--poolc:rgba(255,253,248,.8)}
+.s8 .bg::before{content:"";position:absolute;inset:0;opacity:.45;mix-blend-mode:multiply;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4  0 0 0 0 .4  0 0 0 0 .4  0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.s8 .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.08),rgba(0,0,0,.08)) 0 33%/100% 1px no-repeat,linear-gradient(rgba(0,0,0,.08),rgba(0,0,0,.08)) 0 66%/100% 1px no-repeat,
+  radial-gradient(circle,rgba(0,0,0,.18) 2px,transparent 2.5px) 6% 16%/50% 33%,radial-gradient(circle,rgba(0,0,0,.18) 2px,transparent 2.5px) 6% 50%/50% 33%}
+html[data-mode=dark] .s8{--wall:#2A2927;--vig:rgba(0,0,0,.45);--beam:rgba(245,240,230,.2);--beam2:rgba(245,240,230,.07);--poolc:rgba(245,240,230,.16)}
+html[data-mode=dark] .s8.card{--rgb:238,233,227;color:#EEE9E3}
+
+/* 09 · Black marble: polished near-black stone with pale veining, the light gold on it */
+.s9{--wall:#121111;--vig:rgba(0,0,0,.5);--beam:rgba(255,228,180,.32);--beam2:rgba(255,228,180,.1);--poolc:rgba(255,228,180,.24);--lamp:#050505}
+.s9 .bg::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 640' preserveAspectRatio='xMidYMid slice'%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='.8'/%3E%3C/filter%3E%3Cg fill='none' stroke-linecap='round' filter='url%28%23b%29'%3E%3Cpath d='M-40 120 C 160 90%2C 260 210%2C 420 190 S 700 60%2C 880 140 S 1150 260%2C 1320 200' stroke='%23fff' stroke-opacity='.22' stroke-width='1.6'/%3E%3Cpath d='M420 190 C 470 260%2C 440 330%2C 520 400 S 640 520%2C 610 700' stroke='%23fff' stroke-opacity='.14' stroke-width='1'/%3E%3Cpath d='M-30 470 C 140 430%2C 300 520%2C 470 480 S 760 380%2C 980 450 S 1210 560%2C 1320 520' stroke='%23fff' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpath d='M880 140 C 900 220%2C 990 260%2C 1010 340' stroke='%23fff' stroke-opacity='.1' stroke-width='.8'/%3E%3Cpath d='M120 -20 C 170 60%2C 150 120%2C 210 170 S 260 300%2C 240 360' stroke='%23D9B678' stroke-opacity='.28' stroke-width='.9'/%3E%3Cpath d='M760 640 C 800 560%2C 900 540%2C 940 470' stroke='%23fff' stroke-opacity='.1' stroke-width='.8'/%3E%3C/g%3E%3C/svg%3E") center/cover}
+
+/* 10 · Wall and floor: a paper wall meets a walnut floor at a horizon line; the light pools on the boards */
+.s10{--wall:#E2DBD0;--vig:rgba(60,45,30,.1);--beam:rgba(255,252,244,.9);--beam2:rgba(255,248,234,.45);--poolc:rgba(255,236,200,.7)}
+.s10 .bg::before{content:"";position:absolute;left:0;right:0;bottom:0;height:24%;
+  background:linear-gradient(180deg,rgba(0,0,0,.22),transparent 30%),repeating-linear-gradient(90deg,transparent 0 140px,rgba(0,0,0,.18) 140px 141px),linear-gradient(180deg,#6E4E35,#5A3E2A)}
+.s10 .pool{bottom:-2%;height:150px}
+html[data-mode=dark] .s10{--wall:#1D1A19;--vig:rgba(0,0,0,.45);--beam:rgba(255,228,182,.24);--beam2:rgba(255,228,182,.08);--poolc:rgba(255,210,150,.3)}
+html[data-mode=dark] .s10 .bg::before{background:linear-gradient(180deg,rgba(0,0,0,.4),transparent 30%),repeating-linear-gradient(90deg,transparent 0 140px,rgba(0,0,0,.3) 140px 141px),linear-gradient(180deg,#3A291C,#2C1F15)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <h1>Spotlight background concepts <span>· same card, same light, only the background changes</span></h1>
+  <div class="mode" role="group" aria-label="Theme"><button data-m="light">Light</button><button data-m="dark">Dark</button></div>
+</header>
+
+<template id="content">
+  <div class="card__in">
+    <div class="info">
+      <p class="meta">Web app · SaaS</p>
+      <h2>Calling SaaS</h2>
+      <p class="sub">A self-serve call center for small businesses</p>
+      <p class="desc">OTP sign-up, KYC and a wallet, a browser and mobile dialer, a call-flow builder, an AI agent editor and team permissions. I am its largest contributor.</p>
+      <ul class="tags"><li>Browser &amp; mobile dialer</li><li>Call-flow builder</li><li>AI agent editor</li></ul>
+      <span class="note">Assistant eval 72.7% → 92% · 396 commits</span>
+    </div>
+    <div class="stage"><div class="mon"><div class="mon__body"><div class="mon__screen"><img src="../public/rooms/soon-calling.webp" alt=""></div></div><div class="mon__neck"></div><div class="mon__foot"></div></div></div>
+  </div>
+</template>
+
+<section class="demo"><div class="demo__h"><span class="n">01</span><h2>The room's own colour</h2><p>The wall is painted in the room's door colour (navy for Web, plum for App, ochre for Product), deep and velvety, so each room feels different. The warm light makes the project glow on it.</p></div>
+  <article class="card s1 night"><div class="bg"><i class="cone"><b></b></i><i class="pool"></i><i class="lamp"></i></div></article></section>
+
+<section class="demo"><div class="demo__h"><span class="n">02</span><h2>Oxblood theatre</h2><p>Wine-red velvet with soft curtain folds and a warm gold beam. A real theatre stage, the most dramatic of the ten.</p></div>
+  <article class="card s2 night"><div class="bg"><i class="cone"><b></b></i><i class="pool"></i><i class="lamp"></i></div></article></section>
+
+<section class="demo"><div class="demo__h"><span class="n">03</span><h2>Gallery white</h2><p>A bright, cool museum wall where the beam is whiter than the wall around it. The cleanest and most minimal. Charcoal gallery in dark mode.</p></div>
+  <article class="card s3"><div class="bg"><i class="cone"><b></b></i><i class="pool"></i><i class="lamp"></i></div></article></section>
+
+<section class="demo"><div class="demo__h"><span class="n">04</span><h2>Terracotta plaster</h2><p>Warm clay limewash, faintly mottled like a hand-trowelled wall. Earthy and warm, very different from typical portfolio sites.</p></div>
+  <article class="card s4"><div class="bg"><i class="cone"><b></b></i><i class="pool"></i><i class="lamp"></i></div></article></section>
+
+<section class="demo"><div class="demo__h"><span class="n">05</span><h2>Sage studio</h2><p>A muted grey-green, calm and botanical, with the light staying warm. Soft and fresh, deep forest in dark mode.</p></div>
+  <article class="card s5"><div class="bg"><i class="cone"><b></b></i><i class="pool"></i><i class="lamp"></i></div></article></section>
+
+<section class="demo"><div class="demo__h"><span class="n">06</span><h2>Midnight</h2><p>Deep ink blue with a cool, moonlit beam and a few faint stars. Quiet and premium, like a night exhibition.</p></div>
+  <article class="card s6 night"><div class="bg"><i class="cone"><b></b></i><i class="pool"></i><i class="lamp"></i></div></article></section>
+
+<section class="demo"><div class="demo__h"><span class="n">07</span><h2>Champagne</h2><p>A pale brass wall with a soft metallic sheen that the light makes glow. Luxurious and very on-brand with the site's gold.</p></div>
+  <article class="card s7"><div class="bg"><i class="cone"><b></b></i><i class="pool"></i><i class="lamp"></i></div></article></section>
+
+<section class="demo"><div class="demo__h"><span class="n">08</span><h2>Concrete</h2><p>Raw cast concrete, with its fine grain, shuttering lines and tie holes. Industrial, architectural and calm.</p></div>
+  <article class="card s8"><div class="bg"><i class="cone"><b></b></i><i class="pool"></i><i class="lamp"></i></div></article></section>
+
+<section class="demo"><div class="demo__h"><span class="n">09</span><h2>Black marble</h2><p>Polished near-black stone with pale veining, the light gold on it. The richest and most premium, like a jewellery display.</p></div>
+  <article class="card s9 night"><div class="bg"><i class="cone"><b></b></i><i class="pool"></i><i class="lamp"></i></div></article></section>
+
+<section class="demo"><div class="demo__h"><span class="n">10</span><h2>Wall and floor</h2><p>A paper wall meets a walnut floor at a horizon line, and the light pools on the boards. The monitor really stands in a room.</p></div>
+  <article class="card s10"><div class="bg"><i class="cone"><b></b></i><i class="pool"></i><i class="lamp"></i></div></article></section>
+
+<script>
+const tpl = document.getElementById('content');
+document.querySelectorAll('.card').forEach(c => c.appendChild(tpl.content.cloneNode(true)));
+document.querySelectorAll('.mode button').forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.m === 'dark') document.documentElement.dataset.mode = 'dark'; else delete document.documentElement.dataset.mode;
+}));
+</script>
+</body>
+</html>
