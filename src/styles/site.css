@@ -1268,7 +1268,7 @@ html:not([data-mode="dark"]) .navm :focus-visible{outline-color:rgba(26,24,24,.4
 .mform label.qc:has(input:checked)::before{border:5px solid var(--foreground)}
 .mform label.qc:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
 .mform label.qc--q>span{color:rgba(var(--fg-rgb),.7);font-weight:400}
-.cur{display:flex;gap:.25rem;align-self:flex-start;padding:.25rem;margin-bottom:.25rem;border-radius:99px;background:var(--surface)}
+.mform .cur{display:flex;gap:.25rem;align-self:flex-start;padding:.25rem;margin-bottom:.25rem;border-radius:99px;background:var(--surface)}
 .mform .cur label{position:relative;flex-direction:row;gap:0}
 .mform .cur input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
 .mform .cur span{display:inline-flex;align-items:center;min-height:2.25rem;padding:0 .9rem;border-radius:99px;font-size:.8125rem;font-weight:600;text-transform:none;letter-spacing:0;color:rgba(var(--fg-rgb),.62);cursor:pointer;transition:background .2s,color .2s}
