@@ -18,7 +18,7 @@ html[data-mode="dark"]:has(.fx){background:#141212}
   --shadow:0 1px 0 rgba(255,255,255,.8) inset,0 30px 60px -40px rgba(60,40,30,.35);
   --rust:#C7652F;--navy:#41609A;--plum:#93506F;--sage:#7E9170;--ok:#5FA052;--warn:#C98A2E;--bad:#C0533E;
   --ease:cubic-bezier(.16,1,.3,1);
-  position:relative;isolation:isolate;overflow:hidden;max-width:90rem;margin:0 auto;border-radius:12px;
+  position:relative;isolation:isolate;overflow:hidden;max-width:90rem;margin:0 auto;border-radius:0;
   background:var(--panel);color:var(--fg);box-shadow:var(--shadow),0 0 0 1px var(--line);
   font-family:'Onest',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;
   transition:background .4s ease,color .4s ease}
@@ -30,7 +30,7 @@ html[data-mode="dark"] .fx{
 /* the doors, in order, along the top edge */
 .fx::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;z-index:1;pointer-events:none;
   background:linear-gradient(90deg,var(--navy) 0 25%,var(--plum) 25% 50%,var(--sage) 50% 75%,var(--rust) 75%)}
-@media (min-width:768px){.fx{border-radius:12px}}
+@media (min-width:768px){.fx{border-radius:0}}
 .fx *,.fx *::before,.fx *::after{box-sizing:border-box}
 .fx :where(h2,h3,p,ul,fieldset,legend){margin:0;padding:0}
 .fx ul{list-style:none}
@@ -53,7 +53,7 @@ html[data-mode="dark"] .fx{
 @media (min-width:1280px){.fx__top{grid-template-columns:minmax(0,1fr) minmax(0,31rem);gap:6rem}}
 
 /* ---------- the pitch ---------- */
-.ft-status{display:inline-flex;align-items:center;gap:.55rem;height:1.9rem;padding:0 .8rem 0 .7rem;border-radius:999px;font-size:.78rem;font-weight:500;
+.ft-status{display:inline-flex;align-items:center;gap:.55rem;height:1.9rem;padding:0 .8rem 0 .7rem;border-radius:12px;font-size:.78rem;font-weight:500;
   color:rgba(var(--rgb),.72);background:rgba(var(--rgb),.04);box-shadow:inset 0 0 0 1px var(--line)}
 .ft-status i{width:.45rem;height:.45rem;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgb(from var(--ok) r g b / .5);animation:fxPulse 2.2s ease-out infinite}
 .ft-status.is-off i{background:var(--warn);animation:none}
@@ -63,8 +63,8 @@ html[data-mode="dark"] .fx{
 .fx__h span{display:block;color:rgba(var(--rgb),.38)}
 .fx__p{max-width:40ch;font-size:1rem;line-height:1.6;color:rgba(var(--rgb),.62)}
 
-.fx-meta{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.75rem}
-.fx-meta li{display:inline-flex;align-items:center;gap:.6rem;min-height:2.75rem;padding:.35rem .9rem .35rem .45rem;border-radius:999px;
+.fx-meta{display:flex;flex-wrap:wrap;gap:.75rem 1rem;margin-top:1.75rem}
+.fx-meta li{display:inline-flex;align-items:center;align-self:center;gap:.6rem;min-height:2.75rem;padding:.425rem .85rem;border-radius:12px;
   background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font-size:.875rem;color:rgba(var(--rgb),.7);backdrop-filter:blur(8px)}
 /* the email is a nameplate like the ones on the doors (two screws, engraved type, a small "Write to" over the
    address, a copy button pressed into it, light running across it on hover), but in the site's own colours:
@@ -98,7 +98,7 @@ html[data-mode="dark"] .fx-meta li.mail{--pl-a:#F4F0EC;--pl-b:#E2DCD7;--pl-c:#EC
 .ft-mail a{font-size:.9375rem;font-weight:500;color:var(--fg);text-decoration:none;overflow-wrap:anywhere;
   background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .45s var(--ease)}
 .ft-mail a:hover{background-size:100% 1px}
-.ft-mail button{display:inline-flex;align-items:center;gap:.35rem;height:2rem;padding:0 .75rem;border:0;border-radius:999px;cursor:pointer;
+.ft-mail button{display:inline-flex;align-items:center;gap:.35rem;height:2rem;padding:0 .75rem;border:0;border-radius:12px;cursor:pointer;
   font-size:.75rem;font-weight:600;color:var(--panel)!important;background:var(--fg);transition:transform .2s var(--ease),opacity .2s}
 .ft-mail button:hover{transform:translateY(-1px)}
 .ft-mail button:active{transform:scale(.95)}
@@ -120,7 +120,7 @@ html[data-mode="dark"] .fx-meta li.mail{--pl-a:#F4F0EC;--pl-b:#E2DCD7;--pl-c:#EC
 @keyframes fxSpin{to{transform:rotate(360deg)}}
 
 /* ---------- the message card: a chat bubble ---------- */
-.fx-msg{position:relative;padding:1.25rem;border-radius:1.5rem 1.5rem 1.5rem .4rem;background:var(--card);
+.fx-msg{position:relative;padding:1.25rem;border-radius:8px;background:var(--card);
   box-shadow:inset 0 0 0 1px var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 @media (min-width:768px){.fx-msg{padding:1.5rem 1.6rem 1.6rem}}
 .fx-msg__head{display:flex;align-items:center;gap:.8rem;margin-bottom:1.25rem}
@@ -136,7 +136,7 @@ html[data-mode="dark"] .fx-meta li.mail{--pl-a:#F4F0EC;--pl-b:#E2DCD7;--pl-c:#EC
 .ft-field{position:relative;display:grid;gap:.35rem}
 .ft-field label,.ft-set legend{font-size:.75rem;font-weight:500;color:rgba(var(--rgb),.55)}
 .ft-set legend small{margin-left:.3rem;font-size:.7rem;font-weight:400;color:rgba(var(--rgb),.35)}
-.ft-field input,.ft-field textarea{width:100%;border:0;border-radius:.8rem;background:var(--field);color:var(--fg);font:inherit;font-size:.94rem;
+.ft-field input,.ft-field textarea{width:100%;border:0;border-radius:12px;background:var(--field);color:var(--fg);font:inherit;font-size:.94rem;
   padding:.72rem .9rem;outline:0;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .3s var(--ease),background .3s}
 .ft-field input::placeholder,.ft-field textarea::placeholder{color:rgba(var(--rgb),.32)}
 .ft-field input:hover,.ft-field textarea:hover{box-shadow:inset 0 0 0 1px rgba(var(--rgb),.18)}
@@ -150,7 +150,7 @@ html[data-mode="dark"] .fx-meta li.mail{--pl-a:#F4F0EC;--pl-b:#E2DCD7;--pl-c:#EC
 .ft-set{border:0;min-width:0}
 .ft-set legend{margin-bottom:.5rem}
 .ft-chips{display:flex;flex-wrap:wrap;gap:.4rem}
-.ft-chip{position:relative;display:inline-flex;align-items:center;gap:.35rem;height:2.15rem;padding:0 .85rem;border-radius:999px;cursor:pointer;user-select:none;
+.ft-chip{position:relative;display:inline-flex;align-items:center;gap:.35rem;height:2.15rem;padding:0 .85rem;border-radius:12px;cursor:pointer;user-select:none;
   font-size:.8125rem;font-weight:500;color:rgba(var(--rgb),.75);box-shadow:inset 0 0 0 1px rgba(var(--rgb),.12);
   transition:background .25s,color .25s,box-shadow .25s,transform .15s}
 .ft-chip:hover{background:rgba(var(--rgb),.05);box-shadow:inset 0 0 0 1px rgba(var(--rgb),.25)}
@@ -166,12 +166,12 @@ html[data-mode="dark"] .fx-meta li.mail{--pl-a:#F4F0EC;--pl-b:#E2DCD7;--pl-c:#EC
 .ft-hint{display:flex;align-items:center;gap:.25rem;font-size:.7rem;color:rgba(var(--rgb),.4)}
 .ft-hint kbd{font:inherit;font-size:.66rem;padding:.12rem .38rem;border-radius:.3rem;background:rgba(var(--rgb),.06);box-shadow:inset 0 -1px 0 rgba(var(--rgb),.12);color:rgba(var(--rgb),.6)}
 @media (hover:none){.ft-hint{display:none}}
-.ft-btn{--tx:0px;--ty:0px;position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:.75rem;height:3rem;padding:0 .4rem 0 1.3rem;border:0;border-radius:999px;
+.ft-btn{--tx:0px;--ty:0px;position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:.75rem;height:3rem;padding:0 .4rem 0 1.3rem;border:0;border-radius:12px;
   background:var(--fg);color:var(--panel)!important;font-size:.92rem;font-weight:600;cursor:pointer;
   transform:translate(var(--tx),var(--ty));transition:transform .5s var(--ease),opacity .2s;box-shadow:none}
 .ft-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgb(from var(--panel) r g b / .35) 50%,transparent 65%);transform:translateX(-110%);transition:transform .9s var(--ease)}
 .ft-btn:hover::before{transform:translateX(110%)}
-.ft-btn b{position:relative;display:grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:50%;background:var(--panel);color:var(--fg);overflow:hidden}
+.ft-btn b{position:relative;display:grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:8px;background:var(--panel);color:var(--fg);overflow:hidden}
 .ft-btn svg{width:.95rem;height:.95rem}
 .ft-btn:hover b svg{animation:fxArrow .6s var(--ease)}
 @keyframes fxArrow{45%{transform:translateX(150%)}46%{transform:translateX(-150%)}100%{transform:none}}
@@ -199,7 +199,7 @@ html[data-mode="dark"] .fx-meta li.mail{--pl-a:#F4F0EC;--pl-b:#E2DCD7;--pl-c:#EC
 @media (min-width:1024px){.fx__bar{margin-top:3.25rem}}
 .fx__brand{display:inline-flex;align-items:center;gap:.65rem;color:var(--fg);text-decoration:none;font-size:.9375rem}
 .fx__brand b{font-weight:600;letter-spacing:-.01em}
-.fx__mark{display:grid;place-items:center;width:2.1rem;height:2.4rem;border-radius:1.05rem 1.05rem .35rem .35rem;background:var(--fg);color:var(--panel);
+.fx__mark{display:grid;place-items:center;width:2.1rem;height:2.4rem;border-radius:12px;background:var(--fg);color:var(--panel);
   font-size:.72rem;font-weight:700;letter-spacing:-.02em;transition:transform .4s var(--ease)}
 .fx__brand:hover .fx__mark{transform:translateY(-2px)}
 .fx .ft__bot{display:inline-flex;align-items:center;gap:.9rem;font-size:.8125rem;color:rgba(var(--rgb),.45)}

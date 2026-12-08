@@ -1,8 +1,8 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- home and rooms use separate root layouts, so these links load a full page on purpose */
 import type { CSSProperties } from "react";
-import { cardStats, hire, heroBar, person, skills, story } from "@/data/site";
+import { hire, heroBar, idCard, person, skills, story } from "@/data/site";
 import { CopyEmail, DhakaClockFace, DhakaStatus, DhakaTime, FooterFx, MessageForm } from "./FooterContact";
-import { ArrowRight, ArrowUp, ArrowUpRight, Close, Close2, GitHubIcon, HomeIcon, LinkedInIcon, Rewind, Ring, Spark } from "./icons";
+import { ArrowRight, ArrowUp, ArrowUpRight, Close, Close2, Download, GitHubIcon, HomeIcon, LinkedInIcon, Rewind, Ring, Spark } from "./icons";
 
 const css = (o: Record<string, string | number>) => o as CSSProperties;
 
@@ -385,8 +385,8 @@ function NavMenu() {
 }
 
 function AbilityCard() {
-  const alt = `${person.name}'s ability card: ` +
-    cardStats.map(([l, v]) => `${l.replace("Development", "development").replace("Design", "design")} ${v}`).join(", ") + ".";
+  const alt = `${person.name}'s professional ID: ${idCard.role}. ` +
+    idCard.details.map(([l, v]) => `${l}: ${v.replaceAll(" · ", ", ")}`).join(". ") + ". Available for freelance work.";
   return (
     <div className="holo" id="holo" role="dialog" aria-modal="true" aria-label={`${person.first}'s ability card`} hidden>
       <div className="holo__ld" id="holoLd" aria-hidden="true">
@@ -405,7 +405,7 @@ function AbilityCard() {
             <span className="hc__face hc__front">
               <span className="hc__bg"><i className="g g1" /><i className="g g2" /><i className="g g3" /><i className="hc__spot" /><i className="hc__grain" /></span>
               <span className="hf">
-                <span className="hf__meta"><span>AR — 001</span><span>Ability card</span><span>Ed. 2026</span></span>
+                <span className="hf__meta"><span>{idCard.no}</span><span>Professional ID</span><span>Valid · 2026</span></span>
                 <span className="hf__name">{person.name}</span>
                 <span className="hf__win">
                   <span className="hf__clip"><i className="hf__field" /><i className="hf__rings" /></span>
@@ -414,25 +414,21 @@ function AbilityCard() {
                     <img src="/card/win_sub.webp" loading="lazy" alt="" decoding="async" />
                   </span>
                   <i className="hf__crop" />
-                  <span className="hf__cap"><i />Fig. 01</span>
-                  <span className="hf__cap hf__cap--r">23.81°N 90.41°E</span>
+                  <span className="hf__cap"><i />ID photo</span>
+                  <span className="hf__cap hf__cap--r">Dhaka · GMT+6</span>
                 </span>
-                <span className="hf__role"><span>Head of Product · SeloraX</span><span>{cardStats.length} disciplines</span></span>
-                <span className="hf__stats">
-                  {cardStats.map(([label, v], k) => (
-                    <span key={label} className="hf__row" style={css({ "--v": v, "--k": k })}>
-                      <span className="hf__i">0{k + 1}</span>
-                      <span className="hf__l">{label}</span>
-                      <span className="hf__n" data-v={v}>{v}</span>
-                      <span className="hf__g"><i /></span>
-                    </span>
+                <span className="hf__role"><span>{idCard.role}</span><span className="hf__ok"><i />Available</span></span>
+                <span className="hf__grid">
+                  {idCard.details.map(([label, v]) => (
+                    <span key={label} className="hf__d"><small>{label}</small>{v}</span>
                   ))}
                 </span>
                 <span className="hf__foot">
-                  <span><small>Based</small>Dhaka, BD</span>
-                  <span><small>Works</small>Remotely</span>
-                  <span><small>Replies</small>Within a day</span>
-                  <span className="hf__seal"><b>AR</b></span>
+                  <span className="hf__sig"><b>{person.name}</b><small>Holder&apos;s signature</small></span>
+                  <span className="hf__in"><small>LinkedIn</small>in/ashekrabbani</span>
+                  {/* the résumé, where the seal was: tapping it downloads instead of flipping (home.js). The real,
+                      focusable link is #holoCv below, since the card face is drawn inside the flip button */}
+                  <span className="hf__seal hf__cv"><Download /><b>CV</b></span>
                 </span>
               </span>
               <i className="hc__rim" />
@@ -440,8 +436,10 @@ function AbilityCard() {
             <span className="hc__face hc__back">
               <span className="hc__bg"><i className="g g1" /><i className="g g2" /><i className="g g3" /><i className="hc__spot" /><i className="hc__grain" /></span>
               <span className="hb__rings"><i /><i /><i /><i /></span>
-              <span className="hb__mono">AR</span>
-              <span className="hb__c">N 23.81°</span><span className="hb__c hb__c--r">E 90.41°</span>
+              <span className="hb__qr">
+                <svg viewBox={`-2 -2 ${idCard.qr.size + 4} ${idCard.qr.size + 4}`} shapeRendering="crispEdges"><path d={idCard.qr.d} /></svg>
+              </span>
+              <span className="hb__c">Scan to connect</span><span className="hb__c hb__c--r">{idCard.no}</span>
               <span className="hb__bot"><b>{person.name}</b><span>Product · Web · App</span></span>
               <i className="hc__rim" />
             </span>
@@ -449,6 +447,7 @@ function AbilityCard() {
         </button>
         <p className="hc__hint"><span className="hc__hm">Move across the card</span><span className="hc__ht">Tilt or drag it</span> · tap to flip</p>
       </div>
+      <a className="holo__cv" id="holoCv" href={person.resume} download={`${person.name} résumé.pdf`}><Download />Download résumé</a>
       <button className="holo__x" id="holoClose"><Close2 />Close</button>
     </div>
   );

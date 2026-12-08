@@ -748,6 +748,9 @@ const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
   // desktop: the rope itself can be grabbed anywhere along its length
   document.addEventListener('pointerdown', e => {
     if (!dropped || e.pointerType !== 'mouse' || e.button !== 0 || grab >= 0 || e.target === hit) return;
+    // only bare wall counts: a click on a button or link, or anywhere in an open menu or dialog, is meant for
+    // that, even when the rope happens to hang behind it (the menu's close button sits right over it)
+    if (e.target.closest?.('a,button,input,textarea,select,label,[role="dialog"],[role="radiogroup"]')) return;
     const p = local(e);
     if (p.x < 0 || p.y < 0 || p.x > W || p.y > H) return;
     let best = -1, bd = 11;
@@ -760,7 +763,7 @@ const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
   });
   // brushing past the rope with the mouse nudges it
   addEventListener('pointermove', e => {
-    if (grab >= 0 || e.pointerType !== 'mouse') return;
+    if (grab >= 0 || e.pointerType !== 'mouse' || e.target.closest?.('[role="dialog"]')) return;
     const p = local(e);
     if (p.x < -20 || p.y < -20 || p.x > W + 20 || p.y > H + 20){ brush.last = null; return; }
     if (brush.last){
@@ -1577,21 +1580,6 @@ if (['#works', '#about', '#contact'].includes(location.hash)){
     im.loading = 'eager';
     return im.decode ? im.decode().catch(() => {}) : Promise.resolve();
   })));
-  // the numbers run up to their values while the gauges fill
-  const nums = [...lite.querySelectorAll('.hf__n')];
-  function countUp(){
-    if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-    nums.forEach((el, k) => {
-      const to = +el.dataset.v, t0 = performance.now() + 700 + k * 100;
-      el.textContent = '0';
-      const tick = now => {
-        const p = Math.min(1, Math.max(0, (now - t0) / 1300));
-        el.textContent = String(Math.round(to * (1 - Math.pow(1 - p, 4))));
-        if (p < 1 && isOpen) requestAnimationFrame(tick); else el.textContent = String(to);
-      };
-      requestAnimationFrame(tick);
-    });
-  }
   function showLite(){
     if (!isOpen) return;
     useLite = true; clearTimeout(timer);
@@ -1602,7 +1590,7 @@ if (['#works', '#about', '#contact'].includes(location.hash)){
       progress(1);
       setTimeout(() => {
         if (!isOpen) return;
-        lite.classList.add('in'); ld.classList.add('out'); countUp();
+        lite.classList.add('in'); ld.classList.add('out');
         hc.classList.remove('flip', 'live'); spin(true);
         setTimeout(() => { if (frame){ frame.remove(); frame = null; } }, 520);   // the 3D card leaves only once the light one covers it
         setTimeout(() => hc.focus({ preventScroll: true }), 360);
@@ -1679,10 +1667,12 @@ if (['#works', '#about', '#contact'].includes(location.hash)){
   lite.addEventListener('pointerleave', () => { held = false; tx = ty = 0; });
   // a tap flips it; a drag only turns it
   let from = null;
-  hc.addEventListener('pointerdown', e => { from = [e.clientX, e.clientY]; try { hc.setPointerCapture(e.pointerId); } catch (err) {} });
+  // a tap on the CV tile (front face only) downloads the résumé through the real link instead of flipping
+  let onCv = false;
+  hc.addEventListener('pointerdown', e => { from = [e.clientX, e.clientY]; onCv = !hc.classList.contains('flip') && !!e.target.closest('.hf__cv'); try { hc.setPointerCapture(e.pointerId); } catch (err) {} });
   hc.addEventListener('pointerup', e => {
-    if (from && Math.hypot(e.clientX - from[0], e.clientY - from[1]) < 9) hc.classList.toggle('flip');
-    from = null;
+    if (from && Math.hypot(e.clientX - from[0], e.clientY - from[1]) < 9){ if (onCv) $('#holoCv')?.click(); else hc.classList.toggle('flip'); }
+    from = null; onCv = false;
   });
   hc.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); hc.classList.toggle('flip'); } });
   // phones that report their own tilt move the card without a finger on it
