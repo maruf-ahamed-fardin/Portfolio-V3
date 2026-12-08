@@ -19,6 +19,9 @@ export const ArrowUp = (p: P) => (
 export const ArrowLeft = (p: P) => (
   <svg viewBox="0 0 24 24" {...line} aria-hidden="true" {...p}><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
 );
+export const Download = (p: P) => (
+  <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" {...line} {...p}><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
+);
 export const Close = (p: P) => (
   <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" {...line} {...p}><path d="M4 4l16 16M20 4 4 20" /></svg>
 );
