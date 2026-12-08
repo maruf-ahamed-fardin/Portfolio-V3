@@ -2,7 +2,7 @@
 import type { CSSProperties } from "react";
 import { person, rooms, skills, type Project, type RoomSlug } from "@/data/site";
 import { ArrowUpRight, Close, MenuIcon } from "./icons";
-import { SiteFooter, ToTop } from "./Home";
+import { ToTop } from "./Home";
 import RoomRuntime from "./RoomRuntime";
 
 const css = (o: Record<string, string | number>) => o as CSSProperties;
@@ -112,11 +112,13 @@ function Phone({ p, i }: { p: Project; i: number }) {
   );
 }
 
-function Stack({ projects, device }: { projects: Project[]; device: "monitor" | "phone" }) {
+function Stack({ projects, device, door }: { projects: Project[]; device: "monitor" | "phone"; door: string }) {
   return (
-    <section className="stack" id="stack" aria-label="Projects">
+    <section className="stack" id="stack" aria-label="Projects" style={css({ "--door": door })}>
       {projects.map((p, i) => (
         <article key={p.title} className={i % 2 ? "card flip" : "card"} style={css({ "--i": i })} aria-labelledby={`p${i}`}>
+          <span className="card__light" aria-hidden="true"><b /><i /></span>
+          <span className="card__lamp" aria-hidden="true" />
           <div className="card__in">
             <Info p={p} i={i} />
             <div className="stage" aria-hidden="true">{device === "phone" ? <Phone p={p} i={i} /> : <Monitor p={p} i={i} />}</div>
@@ -130,6 +132,27 @@ function Stack({ projects, device }: { projects: Project[]; device: "monitor" | 
 
 /* eslint-enable @next/next/no-img-element */
 
+/* The end of a room: no footer, just the way out. A small arched door in this room's colour stands at the bottom;
+   it rises into place as you reach it, light leaks round its edge, and pointing at it swings it open onto the light. */
+function Exit({ door }: { door: string }) {
+  return (
+    <section className="exit" aria-labelledby="exitTitle" style={css({ "--door": door })}>
+      <p className="exit__k">End of the room</p>
+      <h2 className="exit__h t-serif" id="exitTitle">That&apos;s everything <em>in here</em>.</h2>
+      <a className="exit__door" href="/#works">
+        <span className="exit__arch" aria-hidden="true">
+          <span className="exit__light" />
+          <span className="exit__leaf"><i className="exit__knob" /></span>
+        </span>
+        <span className="exit__lbl">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+          Back to the doors
+        </span>
+      </a>
+    </section>
+  );
+}
+
 export default function Room({ slug }: { slug: RoomSlug }) {
   const room = rooms[slug];
   return (
@@ -142,9 +165,9 @@ export default function Room({ slug }: { slug: RoomSlug }) {
           <h1>{room.title.split(" ").slice(0, -1).join(" ")} <em>{room.title.split(" ").at(-1)}</em></h1>
           <div><p>{room.intro}</p></div>
         </section>
-        <Stack projects={room.projects} device={room.device === "phone" ? "phone" : "monitor"} />
+        <Stack projects={room.projects} device={room.device === "phone" ? "phone" : "monitor"} door={skills[room.i].door} />
+        <Exit door={skills[room.i].door} />
       </main>
-      <SiteFooter inRoom />
       <ToTop inRoom />
       <RoomRuntime />
     </>

@@ -1,5 +1,6 @@
 import type { Viewport } from "next";
 import "@/styles/footer.css";
+import "@/styles/room-shared.css";
 import "@/styles/type.css";
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#E8E4E0" };

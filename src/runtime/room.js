@@ -199,18 +199,15 @@ if (!reduced){ addEventListener('scroll', () => { if (!ticking){ ticking = true;
 }
 {
 
-// "Back to the doors" stays on screen in the corner the whole time you're inside a room
+// the door at the end of the room: it rises and creaks ajar as you reach it
 (() => {
-  const top = document.querySelector('.top .chip'); if (!top) return;
-  const bar = document.querySelector('.rn__in'); if (!bar) return;
-  const b = document.createElement('a');
-  b.className = 'backd'; b.href = top.getAttribute('href'); b.setAttribute('aria-label', 'Back to the doors');
-  b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Back to the doors</span>';
-  b.addEventListener('click', e => { e.preventDefault(); top.click(); });     // same exit as the link at the top
-  bar.insertBefore(b, bar.firstChild);                                        // first thing in the sticky bar, on the left
-  top.style.visibility = 'hidden'; top.tabIndex = -1;                      // the pill in the bar takes its place, so there is one way back, always on screen
-  requestAnimationFrame(() => b.classList.add('show'));
+  const exit = document.querySelector('.exit'); if (!exit) return;
+  if (!('IntersectionObserver' in window)){ exit.classList.add('in'); return; }
+  exit.classList.add('ready');
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)){ exit.classList.add('in'); io.disconnect(); } }, { threshold: .2 });
+  io.observe(exit);
 })();
+
 
 }
 {
