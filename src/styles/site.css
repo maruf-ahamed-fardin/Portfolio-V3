@@ -769,13 +769,15 @@ html[data-mode="dark"] .story__amb::after{display:none}
   background:radial-gradient(46% 54% at var(--p1),rgba(var(--c1),calc(.34 * var(--aa))),transparent 74%),radial-gradient(42% 48% at var(--p2),rgba(var(--c2),calc(.26 * var(--aa))),transparent 74%);
   animation:ambDrift 24s ease-in-out infinite alternate;animation-play-state:paused}
 /* light mode: the colours as soft light on paper; dark mode: the doors' own deeper colours glowing in the dark */
-.story__amb i:nth-child(1){--c1:226,122,58;--c2:92,132,202}     /* head of product: everything, warm */
-.story__amb i:nth-child(2){--c1:226,122,58;--c2:206,138,150}    /* frontend developer */
-.story__amb i:nth-child(3){--c1:226,178,70;--c2:178,142,132}    /* computer science degree */
+.story__amb i:nth-child(1){--c1:226,122,58;--c2:92,132,202}     /* self-hosted cloud */
+.story__amb i:nth-child(2){--c1:226,122,58;--c2:206,138,150}    /* release & security */
+.story__amb i:nth-child(3){--c1:226,178,70;--c2:178,142,132}    /* realtime AI */
+.story__amb i:nth-child(4){--c1:92,132,202;--c2:226,178,70}     /* commerce reliability */
 html[data-mode="dark"] .story__amb i:nth-child(1){--c1:164,85,44;--c2:60,82,120}
 html[data-mode="dark"] .story__amb i:nth-child(2){--c1:164,85,44;--c2:196,176,176}
 html[data-mode="dark"] .story__amb i:nth-child(3){--c1:214,178,110;--c2:107,92,92}
-.story[data-ch="0"] .story__amb i:nth-child(1),.story[data-ch="1"] .story__amb i:nth-child(2),.story[data-ch="2"] .story__amb i:nth-child(3){opacity:1;animation-play-state:running}
+html[data-mode="dark"] .story__amb i:nth-child(4){--c1:60,82,120;--c2:164,120,60}
+.story[data-ch="0"] .story__amb i:nth-child(1),.story[data-ch="1"] .story__amb i:nth-child(2),.story[data-ch="2"] .story__amb i:nth-child(3),.story[data-ch="3"] .story__amb i:nth-child(4){opacity:1;animation-play-state:running}
 @keyframes ambDrift{from{transform:translate3d(-2%,-1.5%,0) scale(1)}to{transform:translate3d(2.5%,2%,0) scale(1.06)}}
 html.lite .story__amb i{animation:none}
 @media (prefers-reduced-motion:reduce){.story__amb i{animation:none;transition:none}}
