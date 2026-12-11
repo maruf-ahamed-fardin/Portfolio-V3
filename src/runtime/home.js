@@ -155,7 +155,7 @@ function bindHovers(scope = document){
     isl.addEventListener('focusin', e => { const el = e.target.closest('.isl__links button:not(.isl__cta), .isl__room'); if (el) mark(el); });
     document.fonts?.ready.then(() => mark());
 
-    // the section in view (Home, Work or My story)
+    // the section in view (Home, Work or Experience)
     const secs = ['home', 'works', 'about'].map(id => document.getElementById(id)).filter(Boolean);
     let raf = 0;
     const spy = () => {
@@ -329,7 +329,7 @@ function closeLayer(el, after){
   setTimeout(() => { el.hidden = true; el.classList.remove('closing'); startScroll(); after?.(); }, 460);
 }
 // nav menu
-const NAV = [['Home','home'], ...cfg.titles.map((t, i) => [t, i]), ['My story','about'], ['Contact',null]];
+const NAV = [['Home','home'], ...cfg.titles.map((t, i) => [t, i]), ['Experience','about'], ['Contact',null]];
 const navm = $('#navm');
 const openNav = () => { openLayer(navm, closeNav); setTimeout(() => $('#navClose').focus(), 60); };
 const closeNav = (after) => closeLayer(navm, typeof after === 'function' ? after : () => $('#menuBtn').focus());

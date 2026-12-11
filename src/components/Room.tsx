@@ -12,7 +12,7 @@ function RoomNav({ current }: { current: number }) {
   const items: [string, string, string][] = [
     ["Home", "Home", "home"],
     ...skills.map((s, i): [string, string, string] => [s.short, s.title, `door:${i}`]),
-    ["My story", "My story", "about"],
+    ["Experience", "Experience", "about"],
     ["Contact", "Contact", "contact"],
   ];
   const cur = (to: string) => (to === `door:${current}` ? { "aria-current": "page" as const } : {});
