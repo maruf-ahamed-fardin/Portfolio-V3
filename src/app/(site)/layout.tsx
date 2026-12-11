@@ -5,9 +5,12 @@ import "@/styles/footer.css";
 import "@/styles/type.css";
 
 export const metadata: Metadata = {
+  // link previews need absolute image URLs
+  metadataBase: new URL("https://ashekrabbani.vercel.app"),
   title: `${person.name} — Freelance Web & App Developer`,
   description: person.description,
   openGraph: { type: "profile", title: `${person.name} — Freelance Web & App Developer`, description: person.description },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#EEEAE6" };

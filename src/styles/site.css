@@ -770,14 +770,16 @@ html[data-mode="dark"] .story__amb::after{display:none}
   animation:ambDrift 24s ease-in-out infinite alternate;animation-play-state:paused}
 /* light mode: the colours as soft light on paper; dark mode: the doors' own deeper colours glowing in the dark */
 .story__amb i:nth-child(1){--c1:226,122,58;--c2:92,132,202}     /* self-hosted cloud */
-.story__amb i:nth-child(2){--c1:226,122,58;--c2:206,138,150}    /* release & security */
-.story__amb i:nth-child(3){--c1:226,178,70;--c2:178,142,132}    /* realtime AI */
-.story__amb i:nth-child(4){--c1:92,132,202;--c2:226,178,70}     /* commerce reliability */
+.story__amb i:nth-child(2){--c1:147,80,111;--c2:226,178,70}     /* company OS */
+.story__amb i:nth-child(3){--c1:226,122,58;--c2:206,138,150}    /* release & security */
+.story__amb i:nth-child(4){--c1:226,178,70;--c2:178,142,132}    /* realtime AI */
+.story__amb i:nth-child(5){--c1:92,132,202;--c2:226,178,70}     /* commerce reliability */
 html[data-mode="dark"] .story__amb i:nth-child(1){--c1:164,85,44;--c2:60,82,120}
-html[data-mode="dark"] .story__amb i:nth-child(2){--c1:164,85,44;--c2:196,176,176}
-html[data-mode="dark"] .story__amb i:nth-child(3){--c1:214,178,110;--c2:107,92,92}
-html[data-mode="dark"] .story__amb i:nth-child(4){--c1:60,82,120;--c2:164,120,60}
-.story[data-ch="0"] .story__amb i:nth-child(1),.story[data-ch="1"] .story__amb i:nth-child(2),.story[data-ch="2"] .story__amb i:nth-child(3),.story[data-ch="3"] .story__amb i:nth-child(4){opacity:1;animation-play-state:running}
+html[data-mode="dark"] .story__amb i:nth-child(2){--c1:120,60,90;--c2:164,120,60}
+html[data-mode="dark"] .story__amb i:nth-child(3){--c1:164,85,44;--c2:196,176,176}
+html[data-mode="dark"] .story__amb i:nth-child(4){--c1:214,178,110;--c2:107,92,92}
+html[data-mode="dark"] .story__amb i:nth-child(5){--c1:60,82,120;--c2:164,120,60}
+.story[data-ch="0"] .story__amb i:nth-child(1),.story[data-ch="1"] .story__amb i:nth-child(2),.story[data-ch="2"] .story__amb i:nth-child(3),.story[data-ch="3"] .story__amb i:nth-child(4),.story[data-ch="4"] .story__amb i:nth-child(5){opacity:1;animation-play-state:running}
 @keyframes ambDrift{from{transform:translate3d(-2%,-1.5%,0) scale(1)}to{transform:translate3d(2.5%,2%,0) scale(1.06)}}
 html.lite .story__amb i{animation:none}
 @media (prefers-reduced-motion:reduce){.story__amb i{animation:none;transition:none}}
@@ -1405,3 +1407,23 @@ html[data-mode="dark"]{--fg-rgb:232,228,224;--btn-bg:#E8E4E0}
   .dinfo .dinfo__h{font-size:1.75rem}
 }
 #mTitle{font-size:clamp(1.9rem,1.4rem + 1.6vw,2.6rem);letter-spacing:-.025em;line-height:1.05}
+
+/* ---------- how I work + stack: a quiet coda under the experience timeline ---------- */
+.craft{position:relative;z-index:1;background:#F4F1EE;padding:2rem 0 9rem}
+html[data-mode="dark"] .craft{background:#171515}
+.craft__in{display:grid;grid-template-columns:minmax(0,1fr);gap:4rem}
+@media (min-width:1024px){.craft__in{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:5rem;align-items:start}}
+.craft__h{margin-top:.6rem;font-family:var(--font-serif,Fraunces),serif;font-size:2.4rem;font-weight:700;line-height:1;letter-spacing:-.035em}
+@media (min-width:1024px){.craft__h{font-size:3.4rem}}
+.craft__h em{font-style:italic;font-weight:400;color:var(--gold)}
+.craft__list{list-style:none;margin:2.5rem 0 0;padding:0;display:grid;gap:0}
+@media (min-width:640px){.craft__list{grid-template-columns:1fr 1fr;column-gap:2.5rem}}
+.craft__list li{display:flex;gap:1rem;padding:1.25rem 0;border-top:1px solid rgba(var(--fg-rgb),.12)}
+.craft__no{flex:none;padding-top:.2rem;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.75rem;font-weight:600;letter-spacing:.1em;color:var(--gold)}
+.craft__list h3{font-size:1.05rem;font-weight:650;letter-spacing:-.01em}
+.craft__list p{margin-top:.35rem;font-size:.9375rem;line-height:1.5;color:rgba(var(--fg-rgb),.68)}
+.craft__stack dl{margin:1.5rem 0 0;display:grid;gap:1.4rem}
+.craft__g dt{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(var(--fg-rgb),.55)}
+.craft__g dd{margin:.6rem 0 0}
+.craft__g ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}
+.craft__g li{padding:.4rem .8rem;border-radius:999px;font-size:.875rem;font-weight:550;background:rgba(var(--fg-rgb),.05);border:1px solid rgba(var(--fg-rgb),.1)}

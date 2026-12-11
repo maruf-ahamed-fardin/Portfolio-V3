@@ -1,7 +1,10 @@
-import type { Viewport } from "next";
+import type { Metadata, Viewport } from "next";
 import "@/styles/footer.css";
 import "@/styles/room-shared.css";
 import "@/styles/type.css";
+
+// link previews need absolute image URLs
+export const metadata: Metadata = { metadataBase: new URL("https://ashekrabbani.vercel.app"), twitter: { card: "summary_large_image" } };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#E8E4E0" };
 
