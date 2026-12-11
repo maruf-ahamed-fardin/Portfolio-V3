@@ -4,10 +4,10 @@ import { person, rooms } from "@/data/site";
 import "@/styles/room-monitor.css";
 
 export const metadata: Metadata = {
-  title: `${rooms["head-of-product"].meta} — ${person.name}`,
-  description: rooms["head-of-product"].intro,
+  title: `${rooms["ai-platform"].meta} — ${person.name}`,
+  description: rooms["ai-platform"].intro,
 };
 
 export default function Page() {
-  return <Room slug="head-of-product" />;
+  return <Room slug="ai-platform" />;
 }
