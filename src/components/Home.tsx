@@ -83,7 +83,7 @@ function Header() {
                     <svg className="isl__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 14l5-5 5 5" /></svg>
                   </button>
                   <button data-go="home">Home</button>
-                  <button data-go="about">My story</button>
+                  <button data-go="about">Experience</button>
                   <button className="isl__cta" data-contact=""><i aria-hidden="true" />Contact<ArrowUpRight /></button>
                 </div>
               </div>
@@ -241,8 +241,8 @@ function Story() {
           <div className="shell story__stage">
             <div className="story__clock">
               <canvas className="story__bg" aria-hidden="true" />
-              <p className="eyebrow">My story</p>
-              <h2 className="story__h" id="storyTitle">Let&apos;s go back in <em>time</em>.</h2>
+              <p className="eyebrow">Experience</p>
+              <h2 className="story__h" id="storyTitle">What I&apos;ve been <em>building</em>.</h2>
               <div className="story__yr" aria-hidden="true">
                 {[0, 1, 2, 3].map((k) => (
                   <span key={k} className="dg">
@@ -373,7 +373,7 @@ function NavMenu() {
         </ul>
         <ul className="navm__links">
           <li style={css({ "--d": "340ms" })}><button className="navm__item navm__link" data-i={0}><HomeIcon /><span>Home</span></button></li>
-          <li style={css({ "--d": "380ms" })}><button className="navm__item navm__link" data-i={skills.length + 1}><Rewind /><span>My story</span></button></li>
+          <li style={css({ "--d": "380ms" })}><button className="navm__item navm__link" data-i={skills.length + 1}><Rewind /><span>Experience</span></button></li>
         </ul>
       </nav>
       <div className="shell navm__bot" style={css({ "--d": "420ms" })}>
@@ -440,7 +440,7 @@ function AbilityCard() {
                 <svg viewBox={`-2 -2 ${idCard.qr.size + 4} ${idCard.qr.size + 4}`} shapeRendering="crispEdges"><path d={idCard.qr.d} /></svg>
               </span>
               <span className="hb__c">Scan to connect</span><span className="hb__c hb__c--r">{idCard.no}</span>
-              <span className="hb__bot"><b>{person.name}</b><span>Product · Web · App</span></span>
+              <span className="hb__bot"><b>{person.name}</b><span>Platform · Web · App</span></span>
               <i className="hc__rim" />
             </span>
           </span>
