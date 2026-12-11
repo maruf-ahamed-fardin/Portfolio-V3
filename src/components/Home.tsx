@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- home and rooms use separate root layouts, so these links load a full page on purpose */
 import type { CSSProperties } from "react";
-import { hire, heroBar, idCard, person, skills, story } from "@/data/site";
+import { approach, hire, heroBar, idCard, person, skills, stack, story } from "@/data/site";
 import { CopyEmail, DhakaClockFace, DhakaStatus, DhakaTime, FooterFx, MessageForm } from "./FooterContact";
 import { ArrowRight, ArrowUp, ArrowUpRight, Close, Close2, Download, GitHubIcon, HomeIcon, LinkedInIcon, Rewind, Ring, Spark } from "./icons";
 
@@ -274,6 +274,38 @@ function Story() {
               </ol>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Craft() {
+  return (
+    <section className="craft" aria-labelledby="craftTitle">
+      <div className="shell craft__in">
+        <div className="craft__how">
+          <p className="eyebrow">How I work</p>
+          <h2 className="craft__h" id="craftTitle">Built to <em>last</em>.</h2>
+          <ol className="craft__list">
+            {approach.map(([t, d], i) => (
+              <li key={t}>
+                <span className="craft__no">{String(i + 1).padStart(2, "0")}</span>
+                <div><h3>{t}</h3><p>{d}</p></div>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="craft__stack">
+          <p className="eyebrow">Stack</p>
+          <dl>
+            {stack.map(([group, items]) => (
+              <div key={group} className="craft__g">
+                <dt>{group}</dt>
+                <dd><ul>{items.map((it) => <li key={it}>{it}</li>)}</ul></dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>
@@ -562,6 +594,7 @@ export default function Home() {
         <Hero />
         <Doors />
         <Story />
+        <Craft />
       </main>
       <SiteFooter />
       <ToTop />
