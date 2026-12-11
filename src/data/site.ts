@@ -42,6 +42,10 @@ export const story = [
     points: ["Built a control plane, host agents, console and a ~70-command CLI: VMs on macOS, KVM and Hyper-V, Docker apps with preview deploys, managed databases with point-in-time restore and S3-compatible buckets.", "Moved about ten production services onto company-owned hardware, and lifted VM throughput from 3 to 80 Mbps after tracking down a NIC offload fault."],
   },
   {
+    y: "2026", when: "Oct — Dec 2026", title: "Company OS", org: "Sole author · Next.js, NestJS, Postgres, MCP",
+    points: ["CRM, projects, tickets, releases and double-entry accounting on web and mobile, with live co-editing: 93 data models behind about 385 API routes.", "An MCP server turns every route into a permission-aware AI tool, so the team can run the company from a chat."],
+  },
+  {
     y: "2026", when: "Sep — Dec 2026", title: "Release pipeline & supply-chain defense", org: "Security lead · Fastify, GitHub App, BuildKit",
     points: ["Led the response when attackers hid payloads in repositories through compromised accounts: a variant-resistant scanner, a runtime watchdog and pre-checkout git hooks, across 101 repositories.", "Built a one-button pipeline from merge to deploy: AI diff review, a whole-tree malware scan, build, registry, version bump and approval."],
   },
@@ -55,6 +59,26 @@ export const story = [
   },
 ];
 
+/** How the work gets done: shown under the experience timeline. */
+export const approach: [string, string][] = [
+  ["Spec first", "I write the specification before the code, so everyone agrees on the work before it exists."],
+  ["Ship behind flags", "Risky changes go out in phases behind feature flags, each with a kill switch."],
+  ["Snapshot, then migrate", "Every production migration starts with a snapshot and a dry run."],
+  ["Measure on real traffic", "Choices between vendors and designs are settled on production numbers, not guesses."],
+  ["AI agents on the team", "Coding agents do real work alongside me; I review and own every merge."],
+  ["Own the whole stack", "From the router's NAT to the last pixel on the screen."],
+];
+
+/** The tools shipped to production, grouped. */
+export const stack: [string, string[]][] = [
+  ["Languages", ["TypeScript", "Python", "Go", "SQL", "Bash"]],
+  ["Backend", ["Node.js", "NestJS", "Fastify", "Express", "Bun", "FastAPI"]],
+  ["Frontend & mobile", ["Next.js", "React", "Tailwind", "Redux", "React Native", "Expo"]],
+  ["Data", ["Postgres", "pgvector", "MySQL", "Redis", "Prisma", "BullMQ", "Inngest"]],
+  ["AI", ["OpenAI", "Claude", "Gemini", "RAG", "MCP", "Realtime speech"]],
+  ["Infrastructure", ["Docker", "KVM", "Hyper-V", "AWS", "Cloudflare", "Vercel", "WireGuard", "Caddy"]],
+];
+
 /** The ability card, set as a professional ID. Every detail is one the site already shows elsewhere
     (the story, the rooms and their notes), so the card never claims more than the pages do. */
 export const idCard = {
@@ -66,7 +90,7 @@ export const idCard = {
     ["Core stack", "React · TS · Node · Python · Go"],
     ["Reliability", "208-issue courier audit"],
     ["Security", "101 repositories audited"],
-    ["Shipped", "8 case studies · 3,000+ commits"],
+    ["Shipped", "5 systems · 8 case studies"],
   ],
   // the back's QR code: LinkedIn, drawn ahead of time as one path on a 29 × 29 grid (version 3, level M)
   qr: { size: 29, d: "M0 0h7v1h-7zM8 0h4v1h-4zM13 0h2v1h-2zM18 0h1v1h-1zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM11 1h1v1h-1zM14 1h1v1h-1zM17 1h1v1h-1zM19 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h3v1h-3zM13 2h1v1h-1zM16 2h1v1h-1zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h2v1h-2zM12 3h2v1h-2zM16 3h2v1h-2zM20 3h1v1h-1zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h3v1h-3zM12 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM18 4h2v1h-2zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM11 5h2v1h-2zM17 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM11 7h1v1h-1zM13 7h1v1h-1zM0 8h1v1h-1zM3 8h6v1h-6zM10 8h3v1h-3zM14 8h5v1h-5zM21 8h1v1h-1zM24 8h1v1h-1zM26 8h3v1h-3zM1 9h1v1h-1zM3 9h2v1h-2zM7 9h3v1h-3zM12 9h4v1h-4zM17 9h4v1h-4zM23 9h2v1h-2zM26 9h2v1h-2zM0 10h1v1h-1zM4 10h4v1h-4zM9 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM15 10h1v1h-1zM20 10h1v1h-1zM22 10h2v1h-2zM26 10h1v1h-1zM1 11h1v1h-1zM4 11h1v1h-1zM8 11h2v1h-2zM12 11h1v1h-1zM15 11h3v1h-3zM19 11h2v1h-2zM22 11h1v1h-1zM25 11h1v1h-1zM28 11h1v1h-1zM0 12h2v1h-2zM4 12h1v1h-1zM6 12h2v1h-2zM10 12h3v1h-3zM15 12h1v1h-1zM20 12h1v1h-1zM22 12h2v1h-2zM28 12h1v1h-1zM0 13h2v1h-2zM5 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM14 13h5v1h-5zM22 13h1v1h-1zM24 13h5v1h-5zM1 14h7v1h-7zM10 14h2v1h-2zM13 14h1v1h-1zM15 14h1v1h-1zM18 14h4v1h-4zM23 14h1v1h-1zM26 14h1v1h-1zM28 14h1v1h-1zM0 15h4v1h-4zM5 15h1v1h-1zM7 15h3v1h-3zM11 15h2v1h-2zM15 15h2v1h-2zM20 15h5v1h-5zM26 15h1v1h-1zM28 15h1v1h-1zM2 16h3v1h-3zM6 16h4v1h-4zM11 16h4v1h-4zM19 16h2v1h-2zM25 16h1v1h-1zM0 17h1v1h-1zM3 17h2v1h-2zM8 17h2v1h-2zM12 17h2v1h-2zM15 17h1v1h-1zM18 17h3v1h-3zM24 17h1v1h-1zM26 17h2v1h-2zM0 18h3v1h-3zM4 18h1v1h-1zM6 18h1v1h-1zM8 18h5v1h-5zM15 18h1v1h-1zM19 18h2v1h-2zM25 18h1v1h-1zM28 18h1v1h-1zM0 19h2v1h-2zM7 19h2v1h-2zM11 19h1v1h-1zM13 19h1v1h-1zM16 19h1v1h-1zM18 19h2v1h-2zM22 19h5v1h-5zM0 20h3v1h-3zM4 20h1v1h-1zM6 20h2v1h-2zM10 20h1v1h-1zM12 20h2v1h-2zM15 20h13v1h-13zM8 21h2v1h-2zM11 21h2v1h-2zM14 21h2v1h-2zM17 21h2v1h-2zM20 21h1v1h-1zM24 21h2v1h-2zM0 22h7v1h-7zM8 22h1v1h-1zM10 22h1v1h-1zM14 22h2v1h-2zM19 22h2v1h-2zM22 22h1v1h-1zM24 22h2v1h-2zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h2v1h-2zM16 23h2v1h-2zM19 23h2v1h-2zM24 23h1v1h-1zM27 23h2v1h-2zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h2v1h-2zM13 24h2v1h-2zM16 24h1v1h-1zM19 24h7v1h-7zM27 24h1v1h-1zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM8 25h2v1h-2zM12 25h5v1h-5zM18 25h1v1h-1zM20 25h2v1h-2zM23 25h1v1h-1zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM10 26h2v1h-2zM13 26h1v1h-1zM15 26h1v1h-1zM18 26h1v1h-1zM21 26h1v1h-1zM23 26h2v1h-2zM26 26h3v1h-3zM0 27h1v1h-1zM6 27h1v1h-1zM11 27h1v1h-1zM13 27h1v1h-1zM15 27h2v1h-2zM23 27h1v1h-1zM25 27h2v1h-2zM28 27h1v1h-1zM0 28h7v1h-7zM8 28h4v1h-4zM13 28h4v1h-4zM19 28h2v1h-2zM22 28h1v1h-1zM24 28h2v1h-2z" },
